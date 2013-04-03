@@ -6,4 +6,4 @@ Information about the firmware to be loaded onto the board ....
 
 # General system design of HDMI2USB
 
-## Table of People Who already have boards
+## People Who already have boards
