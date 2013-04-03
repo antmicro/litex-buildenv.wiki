@@ -1,6 +1,6 @@
 The HDMI2USB device has **two different** firmwares.
 
-### >>>[Current prebuild firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
+### >>>[Current prebuilt firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
 
 ## Cypress USB Chip Firmware
 
