@@ -1,8 +1,11 @@
+Congratulations on getting your Digilent Atlys board! We use this board as the basis of doing all development for the HDMI2USB project.
 
 ## Steps for using your Atlys Board as a HDMI2USB device
 
 Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board-Customization)
+
 Step 2 - [Downloading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Firmware)
+
 Step 3 - [Setting up Development Environment]()
 
 ## Extension / Addon Boards
