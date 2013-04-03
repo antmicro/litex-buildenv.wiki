@@ -1,10 +1,13 @@
-Instructions about how to modify your board so that you can ......
 
-Information about the firmware to be loaded onto the board ....
+## Steps for using your Atlys Board as a HDMI2USB device
 
-# Extension / Addon Boards
+Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board-Customization)
+Step 2 - [Downloading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Firmware)
+Step 3 - [Setting up Development Environment]()
 
-## Currently Avaliable
+## Extension / Addon Boards
+
+### Currently Avaliable
  * [VmodMIB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,870&Prod=VMOD-MIB) - Adds 4 extra HDMI connectors, uses HDMI-D connectors, so get some HDMI-D to HDMI cables.
  * [VmodBB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,847&Prod=VMOD-BB) - Adds a breadboard, useful for developing new Addon Boards
 
