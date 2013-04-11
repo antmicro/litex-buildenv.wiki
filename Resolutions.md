@@ -13,12 +13,12 @@ DVI is limited to the RGB color space. HDMI supports RGB, but also supports YCbC
 
 | Name       | Bits Per Pixel           |
 | ---------- | ------------------------ |
-| *Planar*   |                          |
+| **Planar** |                          |
 | RGB888     | 24                       |
 | ARGB888    | 32                       |
 | YV12^      | 12                       |
 | scRGB      | 48 or 64                 |
-| *Packed*   |                          |
+| **Packed** |                          |
 | YUV444^    | 24                       |
 | YUV422^    | 16 (32 bit per 2 pixels) |
 | YUV411^    | 12 (48 bit per 4 pixels) |
