@@ -1,4 +1,3 @@
-
 # Important Resolutions
 
 | Name    | Resolution  | Aspect Ratio | Common Refresh Rates | Color Spaces                  | Min Data Rate                       |
@@ -13,6 +12,7 @@
 DVI is limited to the RGB color space. HDMI supports RGB, but also supports YCbCr 4:4:4 and YCbCr 4:2:2.
 
 | Name       | Bits Per Pixel           |
+| ---------- | ------------------------ |
 | *Planar*   |                          |
 | RGB888     | 24                       |
 | ARGB888    | 32                       |
@@ -53,7 +53,6 @@ xvYCC-encoded video retains the same color primaries and white point as BT.709, 
 | 480p          | 800×480       | 5:3          |
 | 480p          | 720×480       | 3:2          |
 | 480p          | 854×480       | 16:9         |
-| ------------- | ------------- | ------------ |
 
 
 # HDMI
@@ -83,5 +82,4 @@ xvYCC-encoded video retains the same color primaries and white point as BT.709, 
 | SMPTE 372M    | Dual Link HD-SDI      | 2.970 Gbit/s, and 2.970/1.001 Gbit/s                  | 1080p                 |
 | SMPTE 424M    | 3G-SDI                | 2.970 Gbit/s, and 2.970/1.001 Gbit/s                  | 1080p                 |
 | TBA           | 6G-SDI                | TBA                                                   | 4K                    |
-| ------------- | --------------------- | ----------------------------------------------------- | --------------------- |
 
