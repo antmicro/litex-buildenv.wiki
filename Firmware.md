@@ -20,7 +20,7 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
 
 Use impact to program the hdmi2usb_onboard.bit device to the FPGA.
 
-Impact must be installed, along with the [Digilent ADEPT tools](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). To avoid having to use the Impact GUI, the following script can be used https://gist.github.com/shenki/5387626:
+Impact must be installed, along with the [Digilent ADEPT tools](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). To avoid having to use the Impact GUI, the following script can be used https://gist.github.com/shenki/5387626
 
 ```
 impact -batch download.cmd
