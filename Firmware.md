@@ -1,4 +1,3 @@
-
 ### >>>[Current prebuilt firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
 
 
@@ -35,6 +34,6 @@ You should also be able to use http://www.makestuff.eu/wordpress/software/fx2too
 
 Once programmed, you'll need to unplug the USB and plug it back in for the computer to see the new UVC camera device.
 
-<p style="text-color: red">!!!WARNING!!! - Only program to RAM</p> Programming to Flash/EEPROM will cause you to lose the ability to program to the FPGA permanently!
+**!!!WARNING!!! - Only program to RAM*.** Programming to Flash/EEPROM will cause you to lose the ability to program to the FPGA permanently!
 
 Once you program the Cypress Firmware you will be unable to program the FPGA without a power cycle.
