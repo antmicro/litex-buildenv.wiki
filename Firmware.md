@@ -10,7 +10,7 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
 
  * Step 0 - Turn on the power to the FPGA board
  * Step 1 - Program the Xilinx FPGA board (using the PROG port)
- * Step 2 - Program the FX2 chip<sup>1</sup>
+ * Step 2 - Program the FX2 chip<sup>1</sup>, this program runs instantly but *nothing changes* until you complete the following steps;
  * Step 3 - Pull USB plug out of the computer
  * Step 4 - Push the USB plug back into the computer, the device should appear as a UVC camera.
 
