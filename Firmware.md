@@ -1,8 +1,22 @@
-The HDMI2USB device has **two different** firmwares.
+
 
 ### >>>[Current prebuilt firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
 
+
+The HDMI2USB device has **two different** firmware, one for the FPGA and one for the Cypress FPGA chip.
+
+
 ![Firmware Diagram](https://docs.google.com/drawings/d/1P58VsKORP1Oz_vFs9JJhyA9552kZEnOq1pQ-ArjCa3g/pub?w=480&h=360)
+
+# Programming Firmware
+
+ * Step 0 - Turn on the power to the FPGA board
+ * Step 1 - Program the Xilinx FPGA board (using the PROG port)
+ * Step 2 - Program the FX2 chip<sup>1</sup>
+ * Step 3 - Pull USB plug out of the computer
+ * Step 4 - Push the USB plug back into the computer, the device should appear as a UVC camera.
+
+ <sup>1</sup> - You are programming the FX2 chip which runs the PROG port on the board. This means that you won't be able to reprogram the FPGA until power-cycle the FPGA board.
 
 ## Cypress USB Chip Firmware
 
