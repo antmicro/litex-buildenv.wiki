@@ -1,5 +1,4 @@
 
-
 ### >>>[Current prebuilt firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
 
 
@@ -18,6 +17,10 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
 
  <sup>1</sup> - You are programming the FX2 chip which runs the PROG port on the board. This means that you won't be able to reprogram the FPGA until power-cycle the FPGA board.
 
+## Xilinx Spartan FPGA Firmware
+
+Use impact to program the hdmi2usb_onboard.bit device to the FPGA.
+
 ## Cypress USB Chip Firmware
 
 libusb fxload comes from https://github.com/pbatard/fxload
@@ -30,6 +33,8 @@ You should also be able to use http://www.makestuff.eu/wordpress/software/fx2too
 ./fx2loader --vidpid=1443:0007 uvc.hex ram
 ```
 
-## Xilinx Spartan FPGA Firmware
+Once programmed, you'll need to unplug the USB and plug it back in for the computer to see the new UVC camera device.
 
-Use impact to program the hdmi2usb_onboard.bit device to the FPGA.
+<p style="text-color: red">!!!WARNING!!! - Only program to RAM</p> Programming to Flash/EEPROM will cause you to lose the ability to program to the FPGA permanently!
+
+Once you program the Cypress Firmware you will be unable to program the FPGA without a power cycle.
