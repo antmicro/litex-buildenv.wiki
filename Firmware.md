@@ -32,6 +32,7 @@ libusb fxload comes from https://github.com/pbatard/fxload
 ```
 ./fxload -vvv -t fx2 -D 1443:0007 -I uvc_bulk.hex
 ```
+Note: the fxload version that ships with Ubuntu, Debian and possibly other Linux distributions (0.0.20081013-1) does not support the `-D` syntax as above.
 
 You should also be able to use http://www.makestuff.eu/wordpress/software/fx2tools/
 ```
