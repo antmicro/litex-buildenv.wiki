@@ -8,4 +8,3 @@
 | LED[5] | (flagB)   | cypress chip fifo flags blinking shows activity between fpga and cypress chip.      |
 | LED[6] | (flagC)   | same as above                                                                       |
 | Led[7] |           | if high after toggling sw0 means external monitor is DVI if low means external monitor is HDMI |
-| ------ | --------- | ----------------------------------------------------------------------------------- |
