@@ -6,7 +6,7 @@ Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digi
 
 Step 2 - [Downloading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Firmware)
 
-Step 3 - [Setting up Development Environment]()
+Step 3 - [Setting up Development Environment](https://github.com/timvideos/HDMI2USB/wiki/Development-Environment)
 
 ## Extension / Addon Boards
 
