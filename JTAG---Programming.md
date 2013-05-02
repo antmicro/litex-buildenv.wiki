@@ -124,11 +124,13 @@ The Cypress FX2LP implementation is based on Dennis Muhlestein's fx2lib. It was 
 
 Port D on the Cypress FX2 is connected to the XC6LX45 (the FPGA)'s JTAG port:
 
+```
 | FX2 | FPGA JTAG |
 | PD0 | TDO |
 | PD2 | TDI |
 | PD3 | TMS |
 | PD4 | TCK |
+```
 
 ![FPGA](https://jms.id.au/~joel/atlys-jtag-fpga.png)
 ![FX2](https://jms.id.au/~joel/atlys-jtag-fx2.png)
