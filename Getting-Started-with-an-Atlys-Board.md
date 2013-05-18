@@ -2,6 +2,8 @@ Congratulations on getting your Digilent Atlys board! We use this board as the b
 
 ## Steps for using your Atlys Board as a HDMI2USB device
 
+Step 0 - [Buy Atlys Board from Digilent](http://www.digilentinc.com/ATLYS/)
+
 Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board-Customization)
 
 Step 2 - [Downloading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Firmware)
