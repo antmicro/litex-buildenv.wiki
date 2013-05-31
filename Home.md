@@ -1,9 +1,12 @@
-[[Getting Started with an Atlys Board]]
- * [[Development Environment]]
- * [[JTAG Programming]]
+## [[Getting Started with an Atlys Board]]
  * [[Digilent Atlys Board Customization]]
- * [[Status LED]]
+ * [[Firmware]] information
+ * [[Testing and Troubleshooting]]
+   * [[Status LED]]
+ * [[Development Environment]]
 
-[[Resolutions]]
 
+## General information
 
+ * [[Resolutions]]
+ * [[JTAG Programming]]
