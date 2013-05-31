@@ -14,4 +14,3 @@
 ## General information
 
  * [[Resolutions]]
- * [[JTAG Programming]]
