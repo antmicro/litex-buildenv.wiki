@@ -6,13 +6,22 @@ Step 0 - [Buy Atlys Board from Digilent](http://www.digilentinc.com/ATLYS/)
 
 <del>Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board-Customization)</del> - Customizing the board is currently not needed under Linux.
 
-Step 2 - [Downloading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Firmware)
+Step 2 - Downloading [[Firmware]]
 
-Step 3 - [Setting up Development Environment](https://github.com/timvideos/HDMI2USB/wiki/Development-Environment)
+Step 3 - [[Testing and Troubleshooting]]
+
+Step 4 - Setting up [[Development Environment]]
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 ## Extension / Addon Boards
 
-### Currently Avaliable
+### Currently Available
  * [VmodMIB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,870&Prod=VMOD-MIB) - Adds 4 extra HDMI connectors, uses HDMI-D connectors, so get some HDMI-D to HDMI cables.
  * [VmodBB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,847&Prod=VMOD-BB) - Adds a breadboard, useful for developing new Addon Boards
 
