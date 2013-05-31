@@ -10,7 +10,7 @@ Step 2 - Downloading [[Firmware]]
 
 Step 3 - [[Testing and Troubleshooting]]
 
-Step 4 - Setting up [[Development Environment]]
+Step 4 - Set up the [[Development Environment]]
 
 <br>
 <br>
