@@ -1,4 +1,14 @@
+<br>
+<br>
+<br>
+<br>
+
 **Using the "fxload" command on Linux system Digilent Atlys Board Customization can be skipped.**
+
+<br>
+<br>
+<br>
+<br>
 
 Digilent Atlys uses [Cypress EZ-USB FX2LP](http://www.cypress.com/?id=193) for FPGA configuration and other communication through Digilent Adept or Xilinx impact. Cypress EZ-USB is a microcontroller based USB peripheral controller. It can be configured as any USB peripheral the configuration required for this purpose is stored in EEPROM. If this configuration is not available in EEPROM or EEPROM is not connected to EZ-USB It boots as Cypress Vendor specific device. This Vendor specific device/driver can be used to reprogram the EEPROM connected with EZ-USB. Or it can also be used to reprogram RAM of EZ-USB to define it as any USB device. More information on booting process is given in Section 3 of [EZ-USB Technical Reference Manual](http://www.cypress.com/?docID=27095)
 
@@ -26,4 +36,3 @@ After following modifications use the listed process to configure Digilent Atlys
 7. Program the Cypress chip.
 8. Remove the USB cable.
 9. Plug the USB cable back into the computer, the device should appear as a UVC Camera.
-
