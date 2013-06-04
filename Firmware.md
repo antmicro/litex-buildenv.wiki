@@ -12,11 +12,14 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
 ![Firmware Diagram](https://docs.google.com/drawings/d/1P58VsKORP1Oz_vFs9JJhyA9552kZEnOq1pQ-ArjCa3g/pub?w=480&h=360)
 
 # General Process
- * *Step 0 - Progam the Cypress FX2 chip with firmware suitable for flashing the FPGA* 
- * Step 1 - Program the Xilinx Spartan-6 FPGA with HDMI2USB firmware
- * Step 2 - Program the Cypress FX2 chip with HDMI2USB firmware
+ * Step 0 - Turn on the power to the FPGA board
 
-*Step 0 is not needed if using the Digilent tools.*
+ * *Step 1 - Progam the Cypress FX2 chip with firmware suitable for flashing the FPGA*<sup>1</sup> 
+ * Step 2 - Program the Xilinx Spartan-6 FPGA with HDMI2USB firmware
+ * Step 3 - Program the Cypress FX2 chip with HDMI2USB firmware (*nothing changes* until you complete the following steps
+ * Step 3 - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
+
+<sup>1<sup>: *This step is not needed if using the Digilent tools.*
 
 # I just want to use the device - Digilent Tools
 
@@ -95,13 +98,7 @@ Once you program the Cypress Firmware you will be unable to program the FPGA wit
 
 
 
-# Programming Firmware
 
- * Step 0 - Turn on the power to the FPGA board
- * Step 1 - Program the Xilinx FPGA board (using the PROG port)
- * Step 2 - Program the FX2 chip<sup>1</sup>, this program runs instantly but *nothing changes* until you complete the following steps;
- * Step 3 - Pull USB plug out of the computer
- * Step 4 - Push the USB plug back into the computer, the device should appear as a UVC camera.
 
  <sup>1</sup> - You are programming the FX2 chip which runs the PROG port on the board. This means that you won't be able to reprogram the FPGA until power-cycle the FPGA board.
 
