@@ -19,7 +19,7 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
  * Step 3 - Program the Cypress FX2 chip with HDMI2USB firmware (*nothing changes* until you complete the following steps
  * Step 3 - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
 
-<sup>1<sup>: *This step is not needed if using the Digilent tools.*
+<sup>1</sup>: *This step is not needed if using the Digilent tools.*
 
 # I just want to use the device - Digilent Tools
 
