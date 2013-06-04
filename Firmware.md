@@ -5,13 +5,13 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
 
 ### >>>[Current prebuilt firmware](https://github.com/timvideos/HDMI2USB/tree/jahanzeb/release/R1/pre-build)<<<
 
-# Upgrading the firmware on production device
+## Upgrading the firmware on production device
 
 ```
 TBA
 ```
 
-# Loading HDMI2USB firmware onto your Digilent Atlys Board
+## Loading HDMI2USB firmware onto your Digilent Atlys Board
 
 See the [[Digilent Atlys Board: Loading Firmware]] page.
 
