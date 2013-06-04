@@ -66,10 +66,61 @@ $
 
 You have now completed Stage 1 - continue to Stage 2 to program the Cypress FX2 chip.
 
-### Stage 2 - Programming the Cypress FX2 chip.
+### Stage 2 - Programming the Cypress FX2 chip using `fxload`
+
+**WARNING: The version of fxload that comes with Ubuntu/Debian is too old***
+
+You can download `fxload` from https://github.com/pbatard/fxload or you can use a prebuilt version found at the same location as the prebuild hdmi2usb firmware.
+
+ * Step 1 - Check your `fxload` binary is new enough;
+
+**Too old**
+```bash
+$ fxload -V
+Jun  3 2010 (development)
+$
+```
+
+**Okay***
+```bash
+$ ./fxload -V
+Mar 12 2013 (development)
+$
+```
+
+ * Step 2 - Load the Cypress chip with the firmware using `./fxload -vvv -t fx2 -D 1443:0007 -I uvc_bulk.hex`. **This command will appear to return instantly!**
+
+ * Step 3 - Unplug the USB micro-cable connected to PROG. **DO NOT DISCONNECT THE POWER**
+
+ * Step 4 - Plug the USB micro-cable back into the PROG port.
+
+ * Step 5 - Check your kernel logs via `dmesg` to see if the device is found. It should look something like;
+```bash
+$ dmesg
+....
+[2248378.275226] USB Video Class driver (1.1.1)
+[2248383.716221] usb 2-1.2.2: USB disconnect, device number 8
+[2248386.504681] usb 2-1.2.2: new high-speed USB device number 9 using ehci_hcd
+[2248386.616200] uvcvideo: Found UVC 1.00 device HDMI2USB (fb9a:fb9a)
+[2248386.616463] uvcvideo: UVC non compliance - GET_DEF(PROBE) not supported. Enabling workaround.
+[2248386.617060] cdc_acm 2-1.2.2:1.2: This device cannot do calls on its own. It is not a modem.
+[2248386.617078] cdc_acm: probe of 2-1.2.2:1.2 failed with error -22
+```
+
+ * Step 6 - Use the device as required. 
+    * See [[Viewing]] for how to view the output on Linux.
+    * See [[Cabling]] for how to connect the cables to the device.
 
 
-libusb fxload comes from https://github.com/pbatard/fxload
+
+
+
+
+
+
+
+
+
 ```
 ./fxload -vvv -t fx2 -D 1443:0007 -I uvc_bulk.hex
 ```
