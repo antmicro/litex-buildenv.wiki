@@ -1,4 +1,3 @@
-
 There are multiple ways to load the Digilent Atlys board with firmware. 
 
 All these methods follow the general process listed below;
@@ -14,7 +13,7 @@ For each stage you must use at most *ONE* process.
 
 # Stage 0 
 
-## Digilent Tools
+## Digilent Tools *or* Xilinx IMPACT Tool
 
 You can skip this stage as the Digilent Atlys board already Adept compatible firmware already loaded on the Cypress FX2 chip's flash.
 
