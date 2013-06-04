@@ -1,5 +1,3 @@
-Congratulations on getting your Digilent Atlys board! We use this board as the basis of doing all development for the HDMI2USB project.
-
 ## Steps for using your Atlys Board as a HDMI2USB device
 
 Step 0 - [Buy Atlys Board from Digilent](http://www.digilentinc.com/ATLYS/)
