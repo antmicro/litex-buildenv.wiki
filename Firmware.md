@@ -15,7 +15,7 @@ The HDMI2USB device has **two different** firmware, one for the FPGA and one for
  * Step 0 - Connect up and power on the Digilent board
  * *Step 1 - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA*<sup>1</sup> 
  * Step 2 - Flash the Xilinx Spartan-6 FPGA with HDMI2USB firmware
- * Step 3 - Flash the Cypress FX2 chip with HDMI2USB firmware (*nothing changes* until you complete the following steps
+ * Step 3 - Flash the Cypress FX2 chip with HDMI2USB firmware *(nothing happens until you complete the following steps)*
  * Step 4 - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
 
 <sup>1</sup>: *This step is not needed if using the Digilent tools.*
