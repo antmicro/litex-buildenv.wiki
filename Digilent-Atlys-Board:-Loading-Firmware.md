@@ -132,20 +132,3 @@ $ dmesg
  * Step 4 - Use the device as required. 
     * See [[Viewing]] for how to view the output on Linux.
     * See [[Cabling]] for how to connect the cables to the device.
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Xilinx Spartan FPGA Firmware
-
-
-## Cypress USB Chip Firmware
