@@ -76,9 +76,9 @@ impact -batch download.cmd
 ```
 
 
-# Stage 3
+# Stage 2
 
-Once you complete Stage 3 you be unable to go back to Stage 2 without a power cycle.
+Once you complete Stage 2 you be unable to go back to Stage 1 without a power cycle.
 
 ## fxload
 
@@ -111,7 +111,7 @@ You should also be able to use http://www.makestuff.eu/wordpress/software/fx2too
 ./fx2loader --vidpid=1443:0007 uvc.hex ram
 ```
 
-# Stage 4
+# Stage 3
 
  * Step 1 - Unplug the USB micro-cable connected to PROG. **DO NOT DISCONNECT THE POWER**
  * Step 2 - Plug the USB micro-cable back into the PROG port.
