@@ -22,12 +22,15 @@ local storage - 1t laptop drive.
 small display, maybe even touch screen.
 small keyboard and mouse. 
 
+power strip? No, because of different plugs in different countries.  And it may cross some line about dangerous safety hazzard.  
+
 I can see something about the size of the twinpact.  
 
-I am torn about how to handle the IO connectors - like usb and cat5.  
+I am torn about how to handle the IO connectors - like usb and cat5.  I should sketch out the components and cabling - this may be a non issue.
 
 I 'think' what makes sense, especially for the fist run: keep all the boards separate, but all in the same case with little cables (6" or whatever we can find) that stay hooked up unless we realise later we need to reconfigure, then we have the option of using each component as we wish.
 
 I am also wondering if I want all the connectors exposed to the outside of the case, but then the cables would have to be un/plugged at part of packing/setup.
 
 I have some vision of keeping the connectors internal, but have the case be easy to open so that if we want to use a high powered desktop box instead it is easy to open,  unplug the usb cable that is inside the box, plug in a long one, break away one of the little notches in the side of the case, lay the usb cable in the notch, close the case back up.
+
