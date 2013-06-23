@@ -29,7 +29,7 @@ The idea would be
  Presenter's computer ----> HDMI Input 1 /          \ HDMI Output 1 ---> Speaker confidence screen
                                          | HDMI2USB |
  Podium computer      ----> HDMI Input 2 \          / HDMI Output 2 ---> In room projector
-``
+```
 This allows you to switch the in room projector to display something when not presenting. It could have details about the room (IE name, what is up next, etc) or something similar.
 
 ### What kind of USB device does it present to the host?
