@@ -7,6 +7,17 @@
 | 1080p   | 1920×1080   | 16:9         | 24, 25, 30, 50, 60   | RGB888, YUV444, YUV422, xvYCC | 1920*1080*24*12/1e6 ~= **597 Mbit/sec** |
 
 
+```
+Horizontal Resolution	Vertical Resolution	Bits per Pixels	Framerate	Bytes / Second	Megabytes / Second	Megabits / Second	Compression Ratio of MJPEG	Megabits / Second
+1024	768	24	85	200540160	200.54	1,604.32	15.00	106.95
+1024	768	24	60	141557760	141.56	1,132.46	15.00	75.50
+1280	720	24	30	82944000	82.94	663.55	15.00	44.24
+1920	1080	24	30	186624000	186.62	1,492.99	15.00	99.53
+1600	900	24	60	259200000	259.20	2,073.60	15.00	138.24
+1680	1050	24	60	317520000	317.52	2,540.16	15.00	169.34
+1366	768	24	60	188835840	188.84	1,510.69	15.00	100.71
+```
+
 # Colorspaces
 
 DVI is limited to the RGB color space. HDMI supports RGB, but also supports YCbCr 4:4:4 and YCbCr 4:2:2.
@@ -82,4 +93,3 @@ xvYCC-encoded video retains the same color primaries and white point as BT.709, 
 | SMPTE 372M    | Dual Link HD-SDI      | 2.970 Gbit/s, and 2.970/1.001 Gbit/s                  | 1080p                 |
 | SMPTE 424M    | 3G-SDI                | 2.970 Gbit/s, and 2.970/1.001 Gbit/s                  | 1080p                 |
 | TBA           | 6G-SDI                | TBA                                                   | 4K                    |
-
