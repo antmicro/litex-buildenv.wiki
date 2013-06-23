@@ -4,7 +4,7 @@ The base board only supports digital signals (mainly because the development boa
 
 The board includes a powerful extension port which we will be developing daughterboards for. We currently have a VGA daughterboard in development, but yet to actually get anything like results yet.
 
-### Does it produce compressed video?
+### Does it produce compressed video or raw video?
 
 It produces both;
  * mjpeg compressed video - Best for capture from a continuous source such as a camera.
