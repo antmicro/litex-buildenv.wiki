@@ -34,6 +34,6 @@ This allows you to switch the in room projector to display something when not pr
 
 ### What kind of USB device does it present to the host?
 
-The device appears as 
+The device appears as:
  * UVC Webcam - This device is very common (pretty much every web-cam under the sun uses this format) and well supported under Linux.
  * CDC Serial Port - This device allows you to control the various options of the HDMI2USB and get status about which ports have active inputs, get hot plug events and such.
