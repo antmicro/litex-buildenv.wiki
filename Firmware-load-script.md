@@ -3,8 +3,8 @@ Script to get and load the firmware.
 ```#!/bin/bash -ex
 # fl.sh - Firmware Load
 
-wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb.bit
-wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb.hex
+wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb_mjpeg.bit
+wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb_mjpeg.hex
 
 djtgcfg init -d Atlys
 djtgcfg prog -d Atlys -i 0 -f \
