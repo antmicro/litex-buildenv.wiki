@@ -8,10 +8,10 @@ wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdm
 
 djtgcfg init -d Atlys
 djtgcfg prog -d Atlys -i 0 -f \
-    hdmi2usb.bit
+    hdmi2usb_mjpeg.bit
 
 ./libusbx/examples/fxload -vvv -t fx2 -d 1443:0007 -I \
-    hdmi2usb.hex
+    hdmi2usb_mjpeg.hex
 
 # grab 2 pngs - 2 becuase my cam often gives garbage on the first frame
 mplayer -tv device=/dev/video1 tv://  -frames 2 -vo png
