@@ -1,6 +1,6 @@
 Script to get and load the firmware. 
 
-'''
+```
 #!/bin/bash -ex
 # fl.sh - Firmware Load
 
@@ -15,4 +15,4 @@ djtgcfg prog -d Atlys -i 0 -f \
     ./HDMI2USB/development/Phase2/cypress/uvc+cdc/hdmi2usb.hex
 
 echo camorama -d /dev/video1
-'''
+```
