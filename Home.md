@@ -8,6 +8,7 @@
  * [[Viewing]]
  * [[Testing and Troubleshooting]]
    * [[Status LED]]
+ * [[Docs]]
 
 <br>
 <br>
