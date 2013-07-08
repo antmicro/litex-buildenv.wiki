@@ -30,7 +30,7 @@ No devices found
 $
 ```
  * Step 4 - Toggle the POWER switch to the ON position
- * Step 5 - Run `djtcfg enum`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 5 - Run `djtgcfg enum`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg enum
 Found 1 device(s)
@@ -41,7 +41,7 @@ Device: Atlys
     Serial Number:  210178440327
 $
 ```
- * Step 6 - Run `djtcfg init -d Atlys`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 6 - Run `djtgcfg init -d Atlys`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg init -d Atlys
 Initializing scan chain...
@@ -50,7 +50,7 @@ Found Device ID: 44008093
 Found 1 device(s):
     Device 0: XC6SLX45
 ```
- * Step 7 - Run `djcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 7 - Run `djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit 
 Programming device. Do not touch your board. This may take a few minutes...
