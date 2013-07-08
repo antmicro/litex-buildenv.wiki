@@ -23,15 +23,14 @@ To use this method you must have the [Adept 2.XX.XX Utilities](http://www.digile
 
  * Step 1 - Plug the power from your power pack into the POWER port.
  * Step 2 - Plug the micro-USB cable from your computer into the PROG port.
- * Step 3 - Flick the power switch on the board, next to the POWER port.
- * Step 4 - Run `djtgcfg enum`, output should be as follows;
+ * Step 3 - Run `djtgcfg enum`, output should be as follows;
 ```bash
 $ djtgcfg enum
 No devices found
 $
 ```
- * Step 5 - Toggle the POWER switch to the ON position
- * Step 6 - Run `djtcfg enum`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 4 - Toggle the POWER switch to the ON position
+ * Step 5 - Run `djtcfg enum`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg enum
 Found 1 device(s)
@@ -42,7 +41,7 @@ Device: Atlys
     Serial Number:  210178440327
 $
 ```
- * Step 7 - Run `djtcfg init -d Atlys`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 6 - Run `djtcfg init -d Atlys`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg init -d Atlys
 Initializing scan chain...
@@ -51,14 +50,14 @@ Found Device ID: 44008093
 Found 1 device(s):
     Device 0: XC6SLX45
 ```
- * Step 8 - Run `djcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
+ * Step 7 - Run `djcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
 $ djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit 
 Programming device. Do not touch your board. This may take a few minutes...
 Programming succeeded.
 $
 ```
- * Step 9 - The DONE light near the red RESET button should light up. 
+ * Step 8 - The DONE light near the red RESET button should light up. 
 
 You have now completed Stage 1 - continue to Stage 2 to program the Cypress FX2 chip.
 
