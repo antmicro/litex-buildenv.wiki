@@ -1,5 +1,3 @@
-<br>
-<br>
 
 ## General information
  * [[Firmware]]
@@ -12,22 +10,9 @@
 
 <br>
 <br>
-<br>
-<br>
-
 
 ## [[Digilent Atlys Board: Getting Started]]
- * [[Digilent Atlys Board: Customization]]
- * [[Digilent Atlys Board: Loading Firmware]]
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 <br>
 <br>
 <br>
