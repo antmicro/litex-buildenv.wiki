@@ -9,6 +9,8 @@ For each stage you must use at most *ONE* process.
 
 <sup>1</sup>: *This Stage 0 is not needed if using the Digilent tools.*
 
+Prebuilt firmware for the HDMI2USB can be found in the (https://github.com/timvideos/HDMI2USB-firmware-prebuilt repository.)[HDMI2USB-firmware-prebuilt] repository.
+
 # Stage 0 
 
 ## Digilent Tools *or* Xilinx IMPACT Tool
