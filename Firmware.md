@@ -1,4 +1,3 @@
-# Firmware
 
 The HDMI2USB device has **two different** firmware, one for the FPGA and one for the Cypress FPGA chip.
 ![Firmware Diagram](https://docs.google.com/drawings/d/1P58VsKORP1Oz_vFs9JJhyA9552kZEnOq1pQ-ArjCa3g/pub?w=480&h=360)
