@@ -12,6 +12,7 @@ More information about the device can be found in the [wiki @ https://github.com
    * [[Viewing]] - How to view the output of the HDMI2USB device.
    * [[Cabling]] - How to connect cables to the HDMI2USB device.
    * [[Status LED]] - What the status LEDs on the board mean.
+   * [[Bug Report Script]] - Script to generate all the information we need in a bug report.
 
  * [[Expansion Boards]] - Extra boards which can make your HDMI2USB even more awesome!
 
