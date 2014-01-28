@@ -117,10 +117,10 @@ http://fpga4u.epfl.ch/wiki/FX2
 http://www.makestuff.eu/wordpress/software/nerojtag/
 NeroJTAG is a simple USB JTAG adaptor. The idea is to define an open JTAG-over-USB protocol that can be implemented by several different hardware platforms.
 
-#### FX2LP Implementation
+### FX2LP Implementation
 The Cypress FX2LP implementation is based on Dennis Muhlestein's fx2lib. It was designed to be hardware-compatible with the Digilent Nexys2. The FX2LP's support for HiSpeed USB makes it a good choice for communicating with FPGA designs, so the FX2LP implementation of NeroJTAG is part of a larger project, FPGALink. If you have a standalone FX2LP, you need to connect it like this (again, if you're paranoid, connect via 100Ω resistors):
 
-# Pinout
+#### Pinout
 
 Port D on the Cypress FX2 is connected to the XC6LX45 (the FPGA)'s JTAG port:
 
