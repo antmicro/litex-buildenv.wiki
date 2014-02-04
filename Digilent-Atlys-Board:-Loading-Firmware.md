@@ -13,13 +13,24 @@ Prebuilt firmware for the HDMI2USB can be found in the [HDMI2USB-firmware-prebui
 
 # Stage 0 
 
-## Digilent Tools *or* Xilinx IMPACT Tool
+
 
 You can skip this stage as the Digilent Atlys board already Adept compatible firmware already loaded on the Cypress FX2 chip's flash.
 
 # Stage 1
 
-## Digilent Tools
+You must install either;
+* The [Digilent Adept Tools](#digilent-adept-tools) -- Follow these instructions if you are just using/testing a HDMI2USB.
+
+**or**
+
+* The [Xilinx IMPACT Tool](#xilinx-impact-tool) -- Follow these instructions if you are developing HDMI2USB firmware.
+
+***
+
+## Digilent Adept Tools
+
+_Follow either this section **or** the [Xilinx IMPACT Tool](#xilinx-impact-tool) section_
 
 To use this method you must have the [Adept 2.XX.XX Utilities](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) installed and [Adept 2.XX.XX Runtime](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) installed.
 
@@ -63,19 +74,28 @@ $
 
 You have now completed Stage 1 - continue to Stage 2 to program the Cypress FX2 chip.
 
+***
+
 ## Xilinx IMPACT Tool
+
+_Follow either the [Digilent Adept Tools](#digilent-adept-tools) section **or** this section_
+
+The Xilinx IMPACT tool is useful if you are developing HDMI2USB firmware, so you can do one click download in the Xilinx Design tools.
 
 IMPACT must be installed from the Xilinx Design Tools suite.
 The [Digilent ADEPT tools](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) must also be installed.
 
 ### Using the GUI
 
+FIXME: Add content
 
 ### Using the command line
 To avoid having to use the Impact GUI, the following script can be used https://gist.github.com/shenki/5387626
 ```
 impact -batch download.cmd
 ```
+
+***
 
 
 # Stage 2
