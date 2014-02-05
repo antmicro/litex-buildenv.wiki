@@ -13,8 +13,6 @@ There are multiple ways to load the Digilent Atlys board with firmware. The load
 
 For each stage you must use at most **ONE** of the options.
 
-<sup>1</sup>: *Stage 0 is not needed if using the [Digilent Atlys Board] with Digilent firmware loaded.*
-
 Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
 
 # Stage 0 
