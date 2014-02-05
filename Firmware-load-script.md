@@ -20,7 +20,13 @@ echo camorama -d /dev/video1
 
 ```
 
-https://github.com/pbatard/fxload "Oh man, are people actually using that old code?  This is no longer maintained and has been superseded by the fxload app in the libusbx directory. - pbatard
+https://github.com/pbatard/fxload "Oh man, are people actually using that old code?  
+This is no longer maintained and has been superseded by the fxload app in the libusbx directory.
+    I would strongly suggest that you:
+    - pick the latest version of libusbx from git://github.com/libusbx/libusbx.git
+    - Use the fxload application from the examples directory there
+instead of the old version from pbatard 
+ - pbatard
 
 Turns out he removed functionality needed in the latest versions. - 
 The udev script needs the ability to specify a USB device in /sys for when you have two devices with the same vid:pid (IE you plug in two devices)
