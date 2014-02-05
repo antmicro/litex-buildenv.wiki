@@ -6,7 +6,7 @@
 
 There are multiple ways to load the Digilent Atlys board with firmware. The loading process occurs in 3 stages;
 
- * *[Stage 0] - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA*<sup>1</sup> 
+ * [Stage 0] - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA
  * [Stage 1] - Flash the Xilinx Spartan-6 FPGA with HDMI2USB firmware
  * [Stage 2] - Flash the Cypress FX2 chip with HDMI2USB firmware *(nothing happens until you complete the following steps)*
  * [Stage 3] - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
@@ -18,6 +18,8 @@ Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-
 # Stage 0 
 
 The Digilent Atlys board has Adept compatible firmware already loaded on the Cypress FX2 chip's flash out of the factory. If your Digilent Atlys still has factory firmware (you haven't written anything to the Cypress FX2's flash) you can skip this stage.
+
+***FIXME: Write instructions if you have changed the Cypress FX chip's flash.***
 
 # Stage 1
 
