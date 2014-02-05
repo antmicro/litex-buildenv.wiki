@@ -27,8 +27,6 @@ Step 4 - Set up the [[Development Environment]]
 
  * VmodVGA - Adds a VGA pass thru port. Being developed by Jahanzeb Ahmad
 
-# General system design of HDMI2USB
-
 ## People Who already have boards
 
 | Username      | Board Type     | Addons  |
