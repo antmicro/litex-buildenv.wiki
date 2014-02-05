@@ -26,7 +26,7 @@ More information about the device can be found in the [wiki @ https://github.com
 
 Do you have a Digilent Atlys Board and want to use it for HDMI2USB development? Go to the following page:
 
-### [[Digilent Atlys Board: Getting Started]]
+### [[Digilent Atlys Board]]
 
  * [[Digilent Atlys Board: Getting Started]]
  * [[Digilent Atlys Board: Customization]]
