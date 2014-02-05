@@ -1,3 +1,5 @@
+*If you are an testing user, please try our [quick setup script](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/blob/master/setup.sh) from the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt).*
+
 There are multiple ways to load the Digilent Atlys board with firmware. The loading process occurs in 3 stages;
 
  * *[Stage 0] - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA*<sup>1</sup> 
@@ -5,26 +7,30 @@ There are multiple ways to load the Digilent Atlys board with firmware. The load
  * [Stage 2] - Flash the Cypress FX2 chip with HDMI2USB firmware *(nothing happens until you complete the following steps)*
  * [Stage 3] - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
 
-For each stage you must use at most *ONE* process.
+For each stage you must use at most **ONE** of the options.
 
 <sup>1</sup>: *Stage 0 is not needed if using the [Digilent Atlys Board] with Digilent firmware loaded.*
 
-Prebuilt firmware for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
+Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
 
 # Stage 0 
 
-
-
-You can skip this stage as the Digilent Atlys board already Adept compatible firmware already loaded on the Cypress FX2 chip's flash.
+The Digilent Atlys board has Adept compatible firmware already loaded on the Cypress FX2 chip's flash out of the factory. If your Digilent Atlys still has factory firmware (you haven't written anything to the Cypress FX2's flash) you can skip this stage.
 
 # Stage 1
 
-You must install either;
+You must install **either**;
 * The [Digilent Adept Tools](#digilent-adept-tools) -- Follow these instructions if you are just using/testing a HDMI2USB.
 
 **or**
 
 * The [Xilinx IMPACT Tool](#xilinx-impact-tool) -- Follow these instructions if you are developing HDMI2USB firmware.
+
+#### Firmware Needed - hdmi2usb.**bit**
+
+In both cases, you will need the hdmi2usb.**bit** file for this stage. Prebuilt firmware blob can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
+ * [Quick link to latest stable firmware](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/raw/master/hdmi2usb.bit).
+ * [Quick link to latest testing firmware](https://FIXME).
 
 ***
 
@@ -102,6 +108,21 @@ impact -batch download.cmd
 
 Once you complete Stage 2 you be unable to go back to Stage 1 without a power cycle.
 
+You must **either** use;
+* The [fxload](#fxload) 
+
+**or**
+
+* The [fx2loader](#fx2loader)
+
+#### Firmware Needed - hdmi2usb.**hex**
+
+In both cases, you will need the hdmi2usb.**hex** file for this stage. Prebuilt firmware blob can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
+ * [Quick link to latest stable firmware](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/raw/master/hdmi2usb.hex).
+ * [Quick link to latest testing firmware](https://FIXME).
+
+***
+
 ## fxload
 
 **WARNING: The version of fxload that comes with Ubuntu/Debian is too old***
@@ -124,14 +145,18 @@ Mar 12 2013 (development)
 $
 ```
 
- * Step 2 - Load the Cypress chip with the firmware using `./fxload -vvv -t fx2 -D 1443:0007 -I uvc_bulk.hex`. **This command will appear to return instantly!**
+ * Step 2 - Load the Cypress chip with the firmware using `./fxload -vvv -t fx2 -D 1443:0007 -I hdmi2usb.hex`. **This command will appear to return instantly!**
+
+***
 
 ## fx2loader
 
 You should also be able to use http://www.makestuff.eu/wordpress/software/fx2tools/
 ```
-./fx2loader --vidpid=1443:0007 uvc.hex ram
+./fx2loader --vidpid=1443:0007 hdmi2usb.hex ram
 ```
+
+***
 
 # Stage 3
 
@@ -149,9 +174,11 @@ $ dmesg
 [2248386.617060] cdc_acm 2-1.2.2:1.2: This device cannot do calls on its own. It is not a modem.
 [2248386.617078] cdc_acm: probe of 2-1.2.2:1.2 failed with error -22
 ```
+
  * Step 4 - Use the device as required. 
     * See [[Viewing]] for how to view the output on Linux.
     * See [[Cabling]] for how to connect the cables to the device.
 
+# Extra resources
 
-[[Firmware Load Script]]
+ * [[Firmware Load Script]]
