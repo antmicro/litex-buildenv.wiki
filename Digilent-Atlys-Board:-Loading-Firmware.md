@@ -1,4 +1,8 @@
+***
+
 *FIXME(write script!) If you are an testing user, please try our [quick setup script](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/blob/master/setup.sh) from the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.*
+
+***
 
 There are multiple ways to load the Digilent Atlys board with firmware. The loading process occurs in 3 stages;
 
