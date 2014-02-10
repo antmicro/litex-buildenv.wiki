@@ -1,3 +1,5 @@
+This page lists various alternatives to the HDMI2USB device and their pro/cons.
+
 # USB Based Capture Devices
 
 ##  Magewell XI100DUSB-HDMI
