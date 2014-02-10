@@ -33,7 +33,7 @@ Please fill out
 
 # Ethernet Capture Devices
 
-## HDMI over IP extender
+## Lenkeng HDMI over IP extender
 
 *WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
@@ -53,7 +53,7 @@ http://danman.eu/blog/?p=110
 
 **Cons**
  * Uses broken IP implementation (size is wrong!)
- * No designed for this usage
+ * No designed for this usage, internals could change any time.
  * Does 1080p at ~18ps
 
 ### More info 
