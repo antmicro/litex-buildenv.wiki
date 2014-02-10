@@ -1,28 +1,44 @@
-
 # USB Based Capture Devices
 
 ##  Magewell XI100DUSB-HDMI
 
-*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
 http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-hdmi_features.html?lang=en
 
-Where to buy
+### Evaluation
+
+**Pros**
+ * USB3.0 interface, should support full 1080p @ full frame rate
+ * Appears as a UVC webcam, no driver should be needed
+ * Price range is under $USD400
+
+**Cons**
+ * Not a pass-through device, needs a splitter in front of it.
+
+### Specifications
+
+Please fill out
+
+### Where to buy
+
  * http://www.oupree.com/OPR-XI100D-USB3.0-1080P-60FPS-HDMI-Capture-Dongle.html
  * http://www.vd-shop.de/hdmi-video-capture-for-usb-imageprocessing-and-capture-19201200p60-p-561.html
 
-
-
 ## Blackmagic Design Intensity Shuttle
 
-*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
+
+## Blackmagic Design  Intensity Extreme
+
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
 
 # Ethernet Capture Devices
 
 ## HDMI over IP extender
 
-*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
 
 There's a HDMI extender device, Lenkeng LKV373, which captures HDMI, and transcodes the video into MJPEG (much like HDMI2USB) and outputs the stream over multicast UDP.
