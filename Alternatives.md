@@ -60,6 +60,7 @@ http://danman.eu/blog/?p=110
 ### Specifications
 
  * Video capture: ???
+ * Speed: Ethernet 100Mbps
  * Input cable length: ≤5m (AWG26 HDMI1.3 standard cable)
  * Output cable length: ≤5m (AWG26 HDMI1.3 standard cable)
 
