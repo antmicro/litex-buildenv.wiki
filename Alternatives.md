@@ -31,11 +31,6 @@ Please fill out
 
 *WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
-## Blackmagic Design  Intensity Extreme
-
-*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
-
-
 # Ethernet Capture Devices
 
 ## HDMI over IP extender
@@ -43,11 +38,25 @@ Please fill out
 *WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
 
-There's a HDMI extender device, Lenkeng LKV373, which captures HDMI, and transcodes the video into MJPEG (much like HDMI2USB) and outputs the stream over multicast UDP.
+
+
+There's a HDMI extender device, Lenkeng LKV373, which captures HDMI, and transcodes the video into MJPEG and outputs the stream over multicast UDP.
 
 They're designed to run as a pair of sender + receiver, but someone has reverse engineered the wire protocol, and written some notes on reverse engineering the units:
 
 http://danman.eu/blog/?p=110
+
+### Evaluation
+
+**Pros**
+ * Uses Ethernet rather than USB, meaning no capture PC needed at Podium
+
+**Cons**
+ * Uses broken IP implementation (size is wrong!)
+ * No designed for this usage
+ * Does 1080p at ~18ps
+
+### More info 
 
 In the comments there seems to be notes about a TTL serial interface which allows control of encoder parameters. It streams 1080p video at about 18fps -- more than adequate for capturing slides.
 
@@ -66,3 +75,4 @@ http://www.ebay.com.au/itm/2013-New-HDMI-TCP-IP-Extender-100-120-meters-Over-Cat
 
 
 # ExpressCard Devices
+
