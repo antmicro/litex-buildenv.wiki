@@ -39,8 +39,7 @@ Please fill out
 
 *WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
 
-
-
+http://www.lenkeng.biz/ProductDetails_HDMI+EXTENDER_61.html
 
 There's a HDMI extender device, Lenkeng LKV373, which captures HDMI, and transcodes the video into MJPEG and outputs the stream over multicast UDP.
 
@@ -57,6 +56,12 @@ http://danman.eu/blog/?p=110
  * Uses broken IP implementation (size is wrong!)
  * No designed for this usage, internals could change any time.
  * Does 1080p at ~18ps
+
+### Specifications
+
+ * Video capture: ???
+ * Input cable length: ≤5m (AWG26 HDMI1.3 standard cable)
+ * Output cable length: ≤5m (AWG26 HDMI1.3 standard cable)
 
 ### More info 
 
