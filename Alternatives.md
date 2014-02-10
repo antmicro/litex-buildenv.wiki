@@ -45,7 +45,6 @@ http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-
  * Input cable length: ???
  * Output cable length: N/A
 
-
 ### Evaluation
 
 **Pros**
@@ -54,6 +53,9 @@ http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-
 **Cons**
  * Needs proprietary drivers, no Linux support.
 
+### Buy
+
+ * $USD189.05 -- http://www.bhphotovideo.com/c/product/686585-REG/Blackmagic_Design_BINTSSHU_Intensity_Shuttle.html
 
 # Ethernet Capture Devices
 
@@ -73,6 +75,7 @@ http://danman.eu/blog/?p=110
 
 **Pros**
  * Uses Ethernet rather than USB, meaning no capture PC needed at Podium
+ * Cheap! Cheap! Cheap!
 
 **Cons**
  * Uses broken IP implementation (size is wrong!)
