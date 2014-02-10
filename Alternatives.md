@@ -11,7 +11,7 @@ http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-
 ### Evaluation
 
 **Pros**
- * USB3.0 interface, should support full 1080p @ full frame rate
+ * 1080p@60Hz - Full frame rate capture
  * Appears as a UVC webcam, no driver should be needed
  * Price range is under $USD400
 
@@ -20,7 +20,10 @@ http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-
 
 ### Specifications
 
-Please fill out
+ * Video capture resolution: 1080p@60Hz
+ * Interface Speed: Theoretical 5.0Gbit/s, Actual 3.2 Gbit/s
+ * Input cable length: ???
+ * Output cable length: N/A
 
 ### Where to buy
 
@@ -32,6 +35,25 @@ Please fill out
 ## Blackmagic Design Intensity Shuttle
 
 *WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
+
+### Specifications
+
+ * Video capture resolution: 1080p@60Hz
+ * Format: H.264
+ * HDCP Support: ???
+ * Interface Speed: Theoretical 5.0Gbit/s, Actual 3.2 Gbit/s
+ * Input cable length: ???
+ * Output cable length: N/A
+
+
+### Evaluation
+
+**Pros**
+ * 1080p@60Hz - Full frame rate capture
+
+**Cons**
+ * Needs proprietary drivers, no Linux support.
+
 
 # Ethernet Capture Devices
 
@@ -59,8 +81,9 @@ http://danman.eu/blog/?p=110
 
 ### Specifications
 
- * Video capture: ???
+ * Video capture resolution: ???
  * Format: MJPEG
+ * HDCP Support: Yes
  * Speed: Ethernet 100Mbps
  * Input cable length: ≤5m (AWG26 HDMI1.3 standard cable)
  * Output cable length: ≤5m (AWG26 HDMI1.3 standard cable)
