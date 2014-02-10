@@ -1,0 +1,50 @@
+
+# USB Based Capture Devices
+
+##  Magewell XI100DUSB-HDMI
+
+*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+
+http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-hdmi_features.html?lang=en
+
+Where to buy
+ * http://www.oupree.com/OPR-XI100D-USB3.0-1080P-60FPS-HDMI-Capture-Dongle.html
+ * http://www.vd-shop.de/hdmi-video-capture-for-usb-imageprocessing-and-capture-19201200p60-p-561.html
+
+
+
+## Blackmagic Design Intensity Shuttle
+
+*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+
+
+# Ethernet Capture Devices
+
+## HDMI over IP extender
+
+*WARNING*: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.
+
+
+There's a HDMI extender device, Lenkeng LKV373, which captures HDMI, and transcodes the video into MJPEG (much like HDMI2USB) and outputs the stream over multicast UDP.
+
+They're designed to run as a pair of sender + receiver, but someone has reverse engineered the wire protocol, and written some notes on reverse engineering the units:
+
+http://danman.eu/blog/?p=110
+
+In the comments there seems to be notes about a TTL serial interface which allows control of encoder parameters. It streams 1080p video at about 18fps -- more than adequate for capturing slides.
+
+In a real-world setup, you would still use the receiver hardware, in order to output the video to a projector. As they output to ethernet, there would be no need to have the "projector laptop" as in a typical capture scenario, or that would be needed with HDMI2USB. With some gstreamer trickery, this could appear as a source.
+
+I can see these on places like Aliexpress for about 80 USD in lots of 1 (of both sender + receiver). I haven't yet ordered one but it looks promising.
+
+http://www.lenkeng.biz/ProductDetails_HDMI+EXTENDER_61.html
+
+ * http://danman.eu/blog/?p=110
+
+Which is this device:
+http://www.ebay.com.au/itm/2013-New-HDMI-TCP-IP-Extender-100-120-meters-Over-Cat5-Cat6-1080P-for-HD-STB-DV-/131034362578?pt=AU_Television_Accessories&hash=item1e8241b2d2&_uhb=1
+
+# PCI-Express Capture Devices
+
+
+# ExpressCard Devices
