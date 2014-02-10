@@ -22,8 +22,10 @@ Please fill out
 
 ### Where to buy
 
- * http://www.oupree.com/OPR-XI100D-USB3.0-1080P-60FPS-HDMI-Capture-Dongle.html
- * http://www.vd-shop.de/hdmi-video-capture-for-usb-imageprocessing-and-capture-19201200p60-p-561.html
+ * ???? -- http://www.oupree.com/OPR-XI100D-USB3.0-1080P-60FPS-HDMI-Capture-Dongle.html
+ * €EUR285.00 (~$USD388.71) -- http://www.vd-shop.de/hdmi-video-capture-for-usb-imageprocessing-and-capture-19201200p60-p-561.html
+ * $USD299.99 -- http://www.sabrepc.com/magewell-xi100dusb-hdmi-hd-hdmi-to-usb-3-0-video-capture-dongle.html (same supplier as the Amazon link)
+ * $USD329.99 -- http://www.amazon.com/Magewell-XI100DUSB-HDMI-Video-Capture-Dongle/dp/B00I16VQOY/ref=sr_1_1?s=pc&ie=UTF8&qid=1392027895&sr=1-1
 
 ## Blackmagic Design Intensity Shuttle
 
