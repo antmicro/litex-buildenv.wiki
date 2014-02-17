@@ -80,7 +80,7 @@ http://danman.eu/blog/?p=110
 **Cons**
  * Uses broken IP implementation (size is wrong!)
  * No designed for this usage, internals could change any time.
- * Does 1080p at ~18ps
+ * Does 1080p at ~18fps
 
 ### Specifications
 
