@@ -111,3 +111,15 @@ http://www.ebay.com.au/itm/2013-New-HDMI-TCP-IP-Extender-100-120-meters-Over-Cat
 
 # ExpressCard Devices
 
+
+
+# VGA Capture Devices
+
+## TwinPact100
+
+* http://www.bhphotovideo.com/c/product/312383-REG/Grass_Valley_602128_TwinPact_100_Bi_Directional_Media.html
+
+## grabor
+
+ * https://github.com/desaster/grabor
+
