@@ -1,4 +1,23 @@
-Script to get and load the firmware. 
+Scripts to get the dependencies and load the firmware. 
+
+# Dependencies:
+Install Runtime and Utilities from
+http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2
+
+```
+#!/bin/bash -ex
+# setup.sh - get and install utils
+
+wget http://www.digilentinc.com/Data/Products/ADEPT2/digilent.adept.runtime_2.15.3-x86_64.tar.gz
+tar xvf digilent.adept.runtime_2.15.3-x86_64.tar.gz
+cd digilent.adept.runtime_2.15.3-x86_64
+sudo ./install.sh
+
+wget http://www.digilentinc.com/Data/Products/ADEPT2/digilent.adept.utilities_2.1.1-x86_64.tar.gz
+tar xvf digilent.adept.utilities_2.1.1-x86_64.tar.gz
+cd digilent.adept.utilities_2.1.1-x86_64
+sudo ./install.sh
+```
 
 ```
 #!/bin/bash -ex
