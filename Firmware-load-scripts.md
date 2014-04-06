@@ -50,5 +50,11 @@ instead of the old version from pbatard
 Turns out he removed functionality needed in the latest versions. - 
 The udev script needs the ability to specify a USB device in /sys for when you have two devices with the same vid:pid (IE you plug in two devices)
 
+The are two different fxload programs: (I gave up trying to figure out if they had any common roots, and it doesn't matter)
+
+http://linux-hotplug.cvs.sourceforge.net/viewvc/linux-hotplug/fxload/  which is packaged 
+https://packages.debian.org/squeeze/fxload http://packages.ubuntu.com/trusty/fxload
+
+and https://github.com/libusb/libusb/blob/master/examples/fxload.c 
 
 
