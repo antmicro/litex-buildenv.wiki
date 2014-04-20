@@ -40,3 +40,20 @@ VIRTUAL1 disconnected (normal left inverted right x axis y axis)
 # 
 ```
 
+# Raspberry Pi
+
+The Raspberry Pi is a little complicated as the display isn't renegotiated properly. 
+
+You need to boot the Pi while connected to the HDMI2USB so it detects the correct resolution. 
+
+You can force the Raspberry Pi into the right resolution otherwise with XXXXX boot options. FIXME: Add more information here.
+
+
+```
+pi@raspberrypi ~ $ DISPLAY=:0.0 xrandr
+xrandr: Failed to get size of gamma for output default
+Screen 0: minimum 1024 x 768, current 1024 x 768, maximum 1024 x 768
+default connected 1024x768+0+0 0mm x 0mm
+   1024x768        0.0*
+pi@raspberrypi ~ $
+```
