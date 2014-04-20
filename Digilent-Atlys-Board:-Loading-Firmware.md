@@ -101,8 +101,7 @@ _Follow either the [Digilent Adept Tools](#digilent-adept-tools) section **or** 
 
 The Xilinx IMPACT tool is useful if you are developing HDMI2USB firmware, so you can do one click download in the Xilinx Design tools.
 
-IMPACT must be installed from the Xilinx Design Tools suite.
-The [Digilent ADEPT tools](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) must also be installed.
+IMPACT must be installed from the Xilinx Design Tools suite. Follow the [[Digilent Atlys Board: Adept Setup for Xilinx ISE]] for complete install instructions.
 
 ### Using the GUI
 
