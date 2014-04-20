@@ -1,4 +1,3 @@
-
 # read-edid
 
  * [get-edid man page](http://manpages.ubuntu.com/manpages/oneiric/man1/get-edid.1.html)
