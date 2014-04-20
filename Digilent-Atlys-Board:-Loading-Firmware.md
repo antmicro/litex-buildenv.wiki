@@ -107,6 +107,14 @@ impact -batch download.cmd
 
 ***
 
+## Checking Stage 1
+
+Once Stage 1 has been loaded onto the Atlys board, the HDMI matrix will be initialized. 
+
+The HDMI output ports should be showing the following graphic:
+ FIXME: Put graphic here XXXX.
+
+If you plug a device into the HDMI input ports, it should successfully detect a 1024x768 screen input. You should be able to switch to it via the buttons. See [[Digilent Atlys Board: Switches, Buttons and Status LEDs]] page for more information.
 
 # Stage 2
 
