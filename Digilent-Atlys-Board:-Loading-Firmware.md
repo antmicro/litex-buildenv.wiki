@@ -15,6 +15,8 @@ For each stage you must use at most **ONE** of the options.
 
 Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
 
+<img src="https://docs.google.com/drawings/d/1DTWLqliTIxwiDRj7pmoYrW_TgtqNukXJaZddgkvEMb0/pub?w=996&amp;h=504">
+
 # Stage 0 
 
 Out of the factory the Digilent Atlys board has Adept compatible firmware loaded. If you haven't written anything to the Cypress FX2's **flash** you can skip this stage.
