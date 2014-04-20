@@ -138,7 +138,7 @@ In both cases, you will need the hdmi2usb.**hex** file for this stage. Prebuilt 
 
 ## fxload
 
-**WARNING: The version of fxload that comes with Ubuntu/Debian is too old***
+**WARNING: The version of fxload that comes with Ubuntu/Debian is too old**
 
 You can download `fxload` from https://github.com/pbatard/fxload or you can use a prebuilt version found at the same location as the prebuild hdmi2usb firmware.
 
