@@ -15,3 +15,13 @@ cd libCseDigilent_2.5.2-x86_64/ISE14x
 sudo mkdir -p /opt/Xilinx/14.4/ISE_DS/ISE/lib/lin64/plugins/Digilent/libCseDigilent/
 sudo cp plugin/* /opt/Xilinx/14.4/ISE_DS/ISE/lib/lin64/plugins/Digilent/libCseDigilent/
 ```
+
+Running IMPACT
+```bash
+. /opt/Xilinx/14.4/ISE_DS/settings64.sh
+impact
+```
+
+If you get errors like `WARNING:iMPACT - Module windrvr6 is not loaded. Please reinstall the cable drivers. See Answer Record 22648.` or `WARNING:iMPACT:923 - Can not find cable, check cable setup !` then the Digilent Adept plugin is not been successfully found. Try following the install instructions again.
+
+You should get an image which looks like this;
