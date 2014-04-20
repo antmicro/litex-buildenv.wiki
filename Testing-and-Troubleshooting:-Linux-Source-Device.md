@@ -14,7 +14,7 @@ $ sudo get-edid | parse-edid
 
 On Linux you can use xrandr to see if the display is correctly detected.
 
-## xrandr example output
+#### xrandr example output
 
 In the below example the LVDS1 is the internal screen. 
 
