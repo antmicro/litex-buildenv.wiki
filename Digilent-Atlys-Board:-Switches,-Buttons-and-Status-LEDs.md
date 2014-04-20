@@ -15,7 +15,7 @@ section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a
 
 ???
 
- * Resolution mode - 720p or 1024x768
+ * Resolution mode - 720p (HDMI mode) or 1024x768 (DVI mode)
  * UVC output mode - RAW or MJPEG
 
 
