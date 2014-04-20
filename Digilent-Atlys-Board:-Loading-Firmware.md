@@ -26,11 +26,17 @@ Out of the factory the Digilent Atlys board has Adept compatible firmware loaded
 # Stage 1
 
 You must install **either**;
-* The [Digilent Adept Tools](#digilent-adept-tools) -- Follow these instructions if you are just using/testing a HDMI2USB.
+
+* TODO: The [libFPGAlink tool](#libfpgalink-tool) -- Follow these instructions if you are just using/testing a HDMI2USB.
 
 **or**
 
 * The [Xilinx IMPACT Tool](#xilinx-impact-tool) -- Follow these instructions if you are developing HDMI2USB firmware.
+
+**or**
+
+* The [Digilent Adept Tools](#digilent-adept-tools) -- Follow these instructions if you are just using/testing a HDMI2USB and already have the Digilent Adept Tools installed or wish to use one of their special features.
+
 
 #### Firmware Needed - hdmi2usb.**bit**
 
