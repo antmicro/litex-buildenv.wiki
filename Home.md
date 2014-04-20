@@ -13,6 +13,8 @@ More information about the device can be found in the [wiki @ https://github.com
    * [[Cabling]] - How to connect cables to the HDMI2USB device.
    * [[Status LED]] - What the status LEDs on the board mean.
    * [[Bug Report Script]] - Script to generate all the information we need in a bug report.
+   * Specific operating system debug information:
+     * [[Testing and Troubleshooting: Linux Source Device]]
 
  * [[Expansion Boards]] - Extra boards which can make your HDMI2USB even more awesome!
 
@@ -31,6 +33,7 @@ Do you have a Digilent Atlys Board and want to use it for HDMI2USB development? 
  * [[Digilent Atlys Board: Getting Started]]
  * [[Digilent Atlys Board: Customization]]
  * [[Digilent Atlys Board: Loading Firmware]]
+ * [[Digilent Atlys Board: Switches, Buttons and Status LEDs]]
 
 <br>
 <br>
