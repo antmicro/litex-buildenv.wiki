@@ -1,5 +1,12 @@
 These instructions are for setting up Adept tools for usage with Digilent Atlys board and the Xilinx ISE tools.
 
+Download Xilinx ISE. The current version is 14.7 and released on the Oct 23, 2013.
+```
+http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/design-tools.html
+"Full Installer for Linux (TAR/GZIP - 6.09 GB)"
+MD5 SUM Value: e8065b2ffb411bb74ae32efa475f9817
+```
+
 These instructions are based off of the instructions found at http://lighttomorrow.wordpress.com/2011/12/18/how-to-install-digilent-cable-driver-for-xilinx-design-suite-on-ubuntu-11-10/ and http://wiki.gentoo.org/wiki/Xilinx_USB_JTAG_Programmers#Digilent_Xilinx_USB_JTAG_cable but updated to use the latest Adept information.
 
 ```
