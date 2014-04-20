@@ -72,6 +72,7 @@ Found Device ID: 44008093
 
 Found 1 device(s):
     Device 0: XC6SLX45
+$
 ```
  * Step 7 - Run `djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
