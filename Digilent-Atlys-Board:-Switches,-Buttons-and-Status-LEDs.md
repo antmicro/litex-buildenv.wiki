@@ -1,5 +1,5 @@
 This information is copied from the [Status LEDs, Push buttons and Jumpers
-section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a/mithis.com/document/d/1sEhcLmseSLfqr2kH5UtSyMhg5yaNTnCkdNkSvA_ayq4/edit#heading=h.1rpnsf47mqjp)". Make sure they in sync!
+section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a/mithis.com/document/d/1sEhcLmseSLfqr2kH5UtSyMhg5yaNTnCkdNkSvA_ayq4/edit#heading=h.1rpnsf47mqjp)". Make sure they are kept in sync!
 
 # Buttons
 
@@ -30,6 +30,15 @@ section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a
 | LED4 | Flab C (Empty Flag) of cypress USB device. 
 | LED5 | SLWR signal to cypress USB device. 
 | LED7:6 | Combination of LED7 and 6 tells which input source is selected as output to HDMI matrix and USB.
+
+## Expected Status
+
+ * LED0 should be on if a HDMI source is connected to HDMI port 0.
+ * LED1 should be on if a HDMI source is connected to HDMI port 1.
+ * LED2 - ???
+ * LED3 should remain off at all times when USB is capturing.
+ * LED4 should be DIM when USB is capturing.
+ * LED5 - ????
 
 ## Selected Input Source
 
