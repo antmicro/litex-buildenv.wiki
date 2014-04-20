@@ -186,13 +186,16 @@ You should also be able to use http://www.makestuff.eu/wordpress/software/fx2too
 ```bash
 $ dmesg
 ....
-[2248378.275226] USB Video Class driver (1.1.1)
-[2248383.716221] usb 2-1.2.2: USB disconnect, device number 8
-[2248386.504681] usb 2-1.2.2: new high-speed USB device number 9 using ehci_hcd
-[2248386.616200] uvcvideo: Found UVC 1.00 device HDMI2USB (fb9a:fb9a)
-[2248386.616463] uvcvideo: UVC non compliance - GET_DEF(PROBE) not supported. Enabling workaround.
-[2248386.617060] cdc_acm 2-1.2.2:1.2: This device cannot do calls on its own. It is not a modem.
-[2248386.617078] cdc_acm: probe of 2-1.2.2:1.2 failed with error -22
+[150303.829773] usb 2-1.1: config 1 interface 2 altsetting 0 endpoint 0x81 has an invalid bInterval 17, changing to 8
+[150303.830657] usb 2-1.1: New USB device found, idVendor=fb9a, idProduct=fb9a
+[150303.830668] usb 2-1.1: New USB device strings: Mfr=2, Product=1, SerialNumber=1
+[150303.830674] usb 2-1.1: Product: HDMI2USB
+[150303.830678] usb 2-1.1: Manufacturer: JANI
+[150303.830683] usb 2-1.1: SerialNumber: HDMI2USB
+[150303.832191] uvcvideo: Found UVC 1.00 device HDMI2USB (fb9a:fb9a)
+[150303.832561] uvcvideo: UVC non compliance - GET_DEF(PROBE) not supported. Enabling workaround.
+[150303.833719] cdc_acm 2-1.1:1.2: This device cannot do calls on its own. It is not a modem.
+[150303.833885] cdc_acm 2-1.1:1.2: ttyACM0: USB ACM device
 ```
 
  * Step 4 - Use the device as required. 
