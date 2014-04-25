@@ -1,7 +1,6 @@
 
-
  * 7 June 2013 - Start work with Numato on HDMI2USB production board
  * 27 April 2013 - Tim talks Numato about creating a production board
- * Oct 09, 2012 - First firmware from Jahanzeb
+ * 9 October, 2012 - First firmware from Jahanzeb
  * 26 August 2012 - Tim started commissioning of HDMI2USB board
  * ??? - Tim sees the NeTV project.
