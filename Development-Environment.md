@@ -11,3 +11,8 @@ http://www.xilinx.com/support/download
 Download and install the Digilent ADEPT tools so that the FPGA can be programmed from Xilinx iMPACT.
 
 http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2
+
+# Cypress Tools
+
+Instructions on how to set up tools to compile the environment for the Cypress can be found at https://github.com/timvideos/HDMI2USB/blob/master/cypress/README.md
+
