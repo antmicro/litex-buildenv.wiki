@@ -11,15 +11,3 @@ http://www.xilinx.com/support/download
 Download and install the Digilent ADEPT tools so that the FPGA can be programmed from Xilinx iMPACT.
 
 http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2
-
-## Cypress FX2 Tools
-
-### fxload
-The fxload that comes with Ubuntu, Debian and Fedora does not support the -D VID:PID syntax. It is recommended that you use the one from git. You must have the development headers for libusb-1.0 installed.
-
-```
-$ git clone https://github.com/pbatard/fxload
-$ cd fxload
-$ make
-$ sudo make install
-```
