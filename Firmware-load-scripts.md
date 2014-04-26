@@ -17,6 +17,8 @@ wget http://www.digilentinc.com/Data/Products/ADEPT2/digilent.adept.utilities_2.
 tar xvf digilent.adept.utilities_2.1.1-x86_64.tar.gz
 cd digilent.adept.utilities_2.1.1-x86_64
 sudo ./install.sh
+
+sudo apt-get install fxload
 ```
 
 ```
@@ -27,11 +29,9 @@ wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdm
 wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb_mjpeg.hex
 
 djtgcfg init -d Atlys
-djtgcfg prog -d Atlys -i 0 -f \
-    hdmi2usb_mjpeg.bit
+djtgcfg prog -d Atlys -i 0 -f hdmi2usb_mjpeg.bit
 
-./libusbx/examples/fxload -vvv -t fx2 -d 1443:0007 -I \
-    hdmi2usb_mjpeg.hex
+fxload -t fx2 -d something/someting -I hdmi2usb_mjpeg.hex
 
 # grab 2 pngs - 2 becuase my cam often gives garbage on the first frame
 mplayer -tv device=/dev/video1 tv://  -frames 2 -vo png
