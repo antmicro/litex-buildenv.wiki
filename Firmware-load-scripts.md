@@ -25,8 +25,9 @@ sudo apt-get install fxload
 #!/bin/bash -ex
 # fl.sh - Firmware Load
 
-wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb_mjpeg.bit
-wget -N https://github.com/jahanzeb/HDMI2USB/raw/master/release/R2/pre-build/hdmi2usb_mjpeg.hex
+base=https://github.com/timvideos/HDMI2USB-firmware-prebuilt/raw/master
+wget $base/hdmi2usb.bit
+wget $base/hdmi2usb.hex
 
 djtgcfg init -d Atlys
 djtgcfg prog -d Atlys -i 0 -f hdmi2usb_mjpeg.bit
