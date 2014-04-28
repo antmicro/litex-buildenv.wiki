@@ -1,4 +1,3 @@
-
 ## Build libFPGAlink
 
 ```bash
@@ -55,6 +54,9 @@ $fx2loader -v 1d50:602b HDMI2USB-firmware-prebuilt/hdmi2usb.hex ram
 ```
 
 ### Second time
+
+This requires the patch at https://github.com/makestuff/libusbwrap/pull/1
+
 ```bash
 flcli=makestuff/apps/flcli/lin.x64/rel/flcli
 fx2loader=makestuff/apps/fx2loader/lin.x64/rel/fx2loader
