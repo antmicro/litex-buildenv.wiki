@@ -27,7 +27,7 @@ Out of the factory the Digilent Atlys board has Adept compatible firmware loaded
 
 You must install **either**;
 
-* TODO: The [libFPGAlink tool](#libfpgalink-tool) -- Follow these instructions if you are just using/testing a HDMI2USB.
+* TODO: The [[libFPGAlink]] tool -- Follow these instructions if you are just using/testing a HDMI2USB.
 
 **or**
 
