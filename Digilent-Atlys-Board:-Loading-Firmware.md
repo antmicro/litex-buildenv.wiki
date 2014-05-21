@@ -6,6 +6,7 @@
 
 There are multiple ways to load the Digilent Atlys board with firmware. The loading process occurs in 3 stages;
 
+ * [Stage -1] - Set jumpers on the FPGA correctly.
  * [Stage 0] - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA
  * [Stage 1] - Flash the Xilinx Spartan-6 FPGA with HDMI2USB firmware
  * [Stage 2] - Flash the Cypress FX2 chip with HDMI2USB firmware *(nothing happens until you complete the following steps)*
@@ -16,6 +17,10 @@ For each stage you must use at most **ONE** of the options.
 Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
 
 <img src="https://docs.google.com/drawings/d/1DTWLqliTIxwiDRj7pmoYrW_TgtqNukXJaZddgkvEMb0/pub?w=996&amp;h=504">
+
+# Stage -1
+
+***FIXME: Write instructions for the correct jumper configuration of the board.***
 
 # Stage 0 
 
