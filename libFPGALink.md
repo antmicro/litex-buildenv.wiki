@@ -2,7 +2,8 @@
 
 ```bash
 # Install prerequisites:
-sudo apt-get install build-essential libreadline-dev libusb-1.0-0-dev python-yaml
+sudo apt-get install \
+  build-essential libreadline-dev libusb-1.0-0-dev python-yaml
 wget -qO- http://makestuff.eu/bil | tar zxf -
 
 # Fetch flcli/fx2loader
