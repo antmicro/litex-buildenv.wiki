@@ -22,6 +22,13 @@ Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-
 
 ***FIXME: Write instructions for the correct jumper configuration of the board.***
 
+As the HDMI2USB firmware manipulates the EDID information the following jumpers must be removed;
+ * JP2 (which connects the EDID lines from J1/HDMI IN to JA/HDMI OUT).
+ * JP6 and JP7 (which connects the EDID lines from J3/HDMI IN to J2/HDMI OUT).
+
+This is described in the [Atlys™ Board Reference Manual](http://www.digilentinc.com/Data/Products/ATLYS/Atlys_rm_V2.pdf) on "Video Input and Output (HDMI Ports)" (page 13).
+
+
 # Stage 0 
 
 Out of the factory the Digilent Atlys board has Adept compatible firmware loaded. If you haven't written anything to the Cypress FX2's **flash** you can skip this stage.
