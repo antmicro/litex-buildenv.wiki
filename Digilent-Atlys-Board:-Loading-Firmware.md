@@ -22,7 +22,7 @@ Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-
 
 ***FIXME: Write instructions for the correct jumper configuration of the board.***
 
-As the HDMI2USB firmware manipulates the EDID information the following jumpers must be removed;
+As the HDMI2USB firmware manipulates the EDID information the following jumpers must be **removed**;
  * JP2 (which connects the EDID lines from J1/HDMI IN to JA/HDMI OUT).
  * JP6 and JP7 (which connects the EDID lines from J3/HDMI IN to J2/HDMI OUT).
 
