@@ -110,7 +110,7 @@ http://www.ebay.com.au/itm/2013-New-HDMI-TCP-IP-Extender-100-120-meters-Over-Cat
 ## Epiphan VGADVI Broadcaster
 http://www.epiphan.com/products/broadcasting/vgadvi-broadcaster/
 
-> $1000 
+Price: >$1000 
 
 # PCI-Express Capture Devices
 maybe copy content from https://c3voc.de/wiki/shopping:framegrabber-alternativen
