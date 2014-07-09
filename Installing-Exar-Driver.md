@@ -1,0 +1,20 @@
+The Atlys board includes a USB-UART bridge(Exar XR21V1410) which allows serial communication between FPGA and Host. The driver provided by Exar is outdated and does not work on newer Linux Kernel.
+Driver compatible with latest linux kernel can be found [here](https://github.com/shenki/exar-uart-driver).
+
+Download driver
+```bash
+git clone https://github.com/shenki/exar-uart-driver.git
+```
+To install first remove old driver. Disconnect the USB-UART if it is already connected.
+```bash
+sudo rmmod cdc-acm
+sudo rmmod vizzini
+sudo modprobe -r usbserial
+```
+
+Install Drivers
+```bash
+cd exar-uart-driver
+sudo modprobe usbserial
+sudo insmod ./vizzini.ko
+```
