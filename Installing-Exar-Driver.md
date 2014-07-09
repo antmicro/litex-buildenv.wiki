@@ -18,3 +18,5 @@ cd exar-uart-driver
 sudo modprobe usbserial
 sudo insmod ./vizzini.ko
 ```
+
+Connect the UART-USB bridge. The device should enumerated as dev/ttyUSBx.
