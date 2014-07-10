@@ -20,3 +20,14 @@ sudo insmod ./vizzini.ko
 ```
 
 Connect the UART-USB bridge. The device should enumerated as dev/ttyUSBx.
+
+To check whether the driver is successfully installed:
+```bash
+dmesg | grep -i tty
+```
+Ouput
+```bash
+......
+[10118.569307] vizzini 3-2.3:1.0: ttyUSB0: XR21v14x usb uart device
+.....
+```
