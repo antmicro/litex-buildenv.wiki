@@ -71,6 +71,12 @@ $fx2loader -v 1d50:602b HDMI2USB-firmware-prebuilt/hdmi2usb.hex ram
 
 
 
+
+
+
+
+
+
 ***
 
 ***
