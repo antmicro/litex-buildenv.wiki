@@ -13,7 +13,9 @@ section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a
 
 # Switches
 
-???
+| SWITCH | DESCRIPTION|
+| ------ | --------------|
+| SW 0   | Turns on/off heart beat pixels
 
  * Resolution mode - 720p (HDMI mode) or 1024x768 (DVI mode)
  * UVC output mode - RAW or MJPEG
