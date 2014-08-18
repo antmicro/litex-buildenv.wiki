@@ -1,4 +1,4 @@
-**Before starting USB streaming, press the reset button once**
+**Before starting USB streaming, press the reset button once.**
 ```
 mplayer -tv device=/dev/video0 tv://
 ```
