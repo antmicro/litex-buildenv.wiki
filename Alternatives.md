@@ -157,6 +157,30 @@ Which is this device:
 http://www.ebay.com.au/itm/2013-New-HDMI-TCP-IP-Extender-100-120-meters-Over-Cat5-Cat6-1080P-for-HD-STB-DV-/131034362578?pt=AU_Television_Accessories&hash=item1e8241b2d2&_uhb=1
 
 
+## Auvidea E110: H.264 HDMI encoder and decoder
+
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
+
+http://www.auvidea.com/index.php/theme-styles/2013-06-22-21-23-36/encoder-e110
+
+### Evaluation
+
+**Pros**
+ * Can be used as capture or as playback device
+ * Can also record to USB mass storage
+ * Can be extended to stream via WiFi
+
+### Specifications
+ * Video resolution: 720p50/60, 1080i50/60 or 1080p24/25/30
+ * Format: H264, RTSP
+ * HDCP Support: No
+ * Extensive specs on product's homepage
+
+### Where to buy
+ * 299€ -- http://www.auvidea.com/index.php/purchase
+ * 369€ -- same page - with WiFi option
+
+
 ## Epiphan VGADVI Broadcaster
 http://www.epiphan.com/products/broadcasting/vgadvi-broadcaster/
 
