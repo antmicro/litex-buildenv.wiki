@@ -57,6 +57,33 @@ http://www.magewell.com/hardware/usb3-0-capture-dongle/xi100dusb-hdmi/xi100dusb-
 
  * $USD189.05 -- http://www.bhphotovideo.com/c/product/686585-REG/Blackmagic_Design_BINTSSHU_Intensity_Shuttle.html
 
+##  StarTech USB2HDCAP (USB 2.0 HD PVR Gaming and Video Capture Device – 1080p HDMI / Component)
+
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
+
+http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Capture-Device-1080p-HDMI-Component~USB2HDCAP
+
+### Evaluation
+
+ * Might be supported by Linux (some shops like http://direkt.jacob-computer.de/startech.com-usb2.0-hd-pvr-gaming-and-video-capture-device-artnr-1889919.html (in german) and http://www.notebooksbilliger.de/startechcom+usb2hdcap+video+capture+board (also in german)) say so.
+ * Might not be supported by Linux: http://www.gossamer-threads.com/lists/mythtv/users/575510?page=last
+
+**Pros**
+ * HDMI pass-through
+ * Also supports component video for older pro hardware
+
+### Specifications
+
+ * Video capture resolution: 1080i/p. Framerate should be okay due to hardware H264 encoding
+ * USB 2.0 interface
+
+### Where to buy
+
+ * 152€ -- http://direkt.jacob-computer.de/startech.com-usb2.0-hd-pvr-gaming-and-video-capture-device-artnr-1889919.html
+ * 140,91€ -- http://www.notebooksbilliger.de/startechcom+usb2hdcap+video+capture+board
+ * $189.99 -- http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Capture-Device-1080p-HDMI-Component~USB2HDCAP
+ * $141.99 --  http://www.amazon.com/StarTech-com-USB2HDCAP-Digital-Capture-Component/dp/B00DVS8TL0
+
 # Ethernet Capture Devices
 
 ## Lenkeng HDMI over IP extender
