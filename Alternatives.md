@@ -71,10 +71,14 @@ http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Captur
 **Pros**
  * HDMI pass-through
  * Also supports component video for older pro hardware
+ * USB powered - no external power supply needed
+
+**Cons**
+ * No support for HDCP encrypted sources
 
 ### Specifications
 
- * Video capture resolution: 1080i/p. Framerate should be okay due to hardware H264 encoding
+ * Video capture resolution: 1080i/p. Framerate should be okay due to hardware MPEG-4/H264 encoding
  * USB 2.0 interface
 
 ### Where to buy
@@ -83,6 +87,25 @@ http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Captur
  * 140,91€ -- http://www.notebooksbilliger.de/startechcom+usb2hdcap+video+capture+board
  * $189.99 -- http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Capture-Device-1080p-HDMI-Component~USB2HDCAP
  * $141.99 --  http://www.amazon.com/StarTech-com-USB2HDCAP-Digital-Capture-Component/dp/B00DVS8TL0
+
+##  Device in development by Auvidea ("Raspberry Pi HDMI in, 2nd Generation" (product numbers 36079 and 38082))
+
+*WARNING: This device has not been tested by Tim Videos team, all information is based on manufacturer specifications.*
+
+http://www.auvidea.com/index.php/theme-styles/2013-06-22-21-23-34/raspberry-pi-hdmi-in
+
+Started as kickstarter campaign (https://www.kickstarter.com/projects/1419380698/connect-your-hd-camcorder-to-your-raspberry-pi) to interface HDMI video to the RaspberryPi board via its MIPI/CSI interface but was stopped due to technical reasons. Now the plan B is to use a hardware H264 encoder and interface it to the Pi via USB. A "standalone" version is also planned to use it as HDMI to USB converter with H264 encoding.
+
+### Evaluation
+
+**Pros**
+ * Will be supported by Linux
+ * HDMI pass-through (not in all versions?)
+ * USB powered - no external power supply needed
+
+**Cons**
+ * No support for HDCP encrypted sources
+ * Not yet available and might be expensive then
 
 # Ethernet Capture Devices
 
