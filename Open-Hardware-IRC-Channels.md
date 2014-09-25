@@ -20,8 +20,8 @@
 
   * [irc.freenode.net #opencores](irc://irc.freenode.net/#opencores) - Repository of open source HDL cores.
   * [irc.freenode.net #opencores](irc://irc.freenode.net/#openrisc) - "Fully Open CPU".
-  * [irc.freenode.net ##fpga](irc://irc.freenode.net/##fpga] - General FPGA development discussion (Note the double hash!)
-  * [irc.freenode.net #mydhl](irc://irc.freenode.net/#mydhl] - MyHDL programming (mostly empty)
+  * [irc.freenode.net ##fpga](irc://irc.freenode.net/##fpga) - General FPGA development discussion (Note the double hash!)
+  * [irc.freenode.net #mydhl](irc://irc.freenode.net/#mydhl) - MyHDL programming (mostly empty)
 
 # Hardware PCB / Schematic Creation
 
