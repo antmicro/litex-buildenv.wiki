@@ -16,7 +16,7 @@
 
 # FPGA firmware Related
 
-## FreeNode
+### FreeNode
 
   * [irc.freenode.net #opencores](irc://irc.freenode.net/#opencores) - Repository of open source HDL cores.
   * [irc.freenode.net #opencores](irc://irc.freenode.net/#openrisc) - "Fully Open CPU".
@@ -25,14 +25,14 @@
 
 # Hardware PCB / Schematic Creation
 
-## FreeNode
+### FreeNode
 
   * [irc.freenode.net #kicad](irc://irc.freenode.net/#kicad) - Best currently free schematic / PCB tool.
   * [irc.freenode.net #hackvana](irc://irc.freenode.net/#hackvana) - Cheap place to get PCBs done.
 
 # Hacker Spaces
 
-## FreeNode
+### FreeNode
 
   * [irc.freenode.net #technest](irc://irc.freenode.net/#technest) - Adelaide Hackerspace
   * [irc.freenode.net #robodino](irc://irc.freenode.net/#robodino) - Sydney Hackerspace
