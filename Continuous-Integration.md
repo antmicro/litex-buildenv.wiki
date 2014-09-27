@@ -21,3 +21,20 @@ source /opt/Xilinx/14.7/ISE_DS/settings64.sh
 make
 echo `date +'%Y-%m-%d %H:%M:%S'`" Build complete"
 ```
+
+# Configuration
+
+```
+ssh -X server
+sudo apt-get install vim git libgtk2.0-0 xserver-common
+tar xf Xilinx_ISE_DS_Lin_14.7_1015_1.tar
+cd Xilinx_ISE_DS_Lin_14.7_1015_1
+sudo mkdir /opt/Xilinx && sudo chown $USER /opt/Xilinx
+./xsetup
+```
+
+After setup has completed
+
+```
+sudo chown -R root /opt/Xilinx
+```
