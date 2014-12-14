@@ -16,3 +16,9 @@ The [Openmoko project](http://wiki.openmoko.org/wiki/USB_Product_IDs#Assigned.2F
 | 0x1d50    | 0x60b8     | TimVideos' HDMI2USB (Soft+UTMI) - Unconfigured device
 | 0x1d50    | 0x60b9     | TimVideos' HDMI2USB (Soft+UTMI) - Firmware upgrade
 | 0x1d50    | 0x60ba     | TimVideos' HDMI2USB (Soft+UTMI) - HDMI/DVI Capture Device
+
+# Devices
+
+ * **FX2** - Device using a Cypress FX2 chipset for the USB interface. This is the IC used on the Digilent Atlys board.
+
+ * **Soft+UTMI** - Devices uses a low cost UTMI IC coupled with a "Soft USB core" running on the FPGA.
