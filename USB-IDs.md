@@ -1,0 +1,10 @@
+The [Openmoko project](http://wiki.openmoko.org/wiki/USB_Product_IDs#Assigned.2FAllocated_Openmoko_USB_Product_IDs) has provided the HDMI2USB with the following real USB IDs;
+
+| Vendor ID | Product ID | Description 
+| --------- | ---------- | ---------------------------------------------------------------
+| 0x1d50    | 0x60b5     | TimVideos' HDMI2USB (FX2) - Unconfigured device
+| 0x1d50    | 0x60b6     | TimVideos' HDMI2USB (FX2) - Firmware load/upgrade
+| 0x1d50    | 0x60b7     | TimVideos' HDMI2USB (FX2) - HDMI/DVI Capture Device
+| 0x1d50    | 0x60b8     | TimVideos' HDMI2USB (Soft+UTMI) - Unconfigured device
+| 0x1d50    | 0x60b9     | TimVideos' HDMI2USB (Soft+UTMI) - Firmware upgrade
+| 0x1d50    | 0x60ba     | TimVideos' HDMI2USB (Soft+UTMI) - HDMI/DVI Capture Device
