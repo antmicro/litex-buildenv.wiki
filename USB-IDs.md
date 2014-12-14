@@ -1,3 +1,11 @@
+### Modes
+
+ * Unconfigured - The board has booted without any firmware and just read the initial USB IDs
+ * Firmware load/upgrade - The board has been loaded with firmware (via the PC, or from Flash/EEPROM) for programming the FPGA / flash / eeprom.
+ * Normal operation - The board has been loaded with firmware (via the PC, or from Flash/EEPROM) for HDMI capture (appearing as a multifunction UVC and CDC class device)
+
+### USB ID table
+
 The [Openmoko project](http://wiki.openmoko.org/wiki/USB_Product_IDs#Assigned.2FAllocated_Openmoko_USB_Product_IDs) has provided the HDMI2USB with the following real USB IDs;
 
 | Vendor ID | Product ID | Description 
