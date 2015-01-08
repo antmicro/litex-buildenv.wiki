@@ -8,10 +8,11 @@ wget -qO- http://tiny.cc/msbil | tar zxf -
 
 # Fetch flcli/fx2loader
 cd makestuff
-./scripts/msgit.sh makestuff/common
+# ./scripts/msgit.sh makestuff/common  ---  'msgit' is for developers, need ssh keys.  'get' is for people
+./scripts/msget.sh makestuff/common
 cd apps
-../scripts/msgit.sh makestuff/flcli
-../scripts/msgit.sh makestuff/fx2loader
+../scripts/msget.sh makestuff/flcli
+../scripts/msget.sh makestuff/fx2loader
 
 # Build flcli/fx2loader
 cd flcli
