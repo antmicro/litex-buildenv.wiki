@@ -45,7 +45,7 @@ udevadm control --reload-rules
 ## Load the firmware
 
 ```bash
-git clone git://github.com/timvideos/HDMI2USB-firmware-prebuilt
+git clone https://github.com/timvideos/HDMI2USB-firmware-prebuilt
 ```
 
 ### First Time
