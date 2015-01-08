@@ -37,6 +37,9 @@ ATTR{idVendor}=="fb9a", MODE:="666"
 
 # Grant permissions to unconfigured cypress chips.
 ATTR{idVendor}=="04b4", MODE:="666"
+
+# Grant permissions to Digilent Development board JTAG
+ATTR{idVendor}=="1443", MODE:="666"
 EOF
 
 udevadm control --reload-rules
