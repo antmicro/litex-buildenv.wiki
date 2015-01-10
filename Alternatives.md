@@ -67,6 +67,7 @@ http://www.startech.com/AV/Converters/Audio/USB-2-HD-PVR-Gaming-and-Video-Captur
 
  * Might be supported by Linux (some shops like http://direkt.jacob-computer.de/startech.com-usb2.0-hd-pvr-gaming-and-video-capture-device-artnr-1889919.html (in german) and http://www.notebooksbilliger.de/startechcom+usb2hdcap+video+capture+board (also in german)) say so.
  * Might not be supported by Linux: http://www.gossamer-threads.com/lists/mythtv/users/575510?page=last
+ * I have tested it [SteveBz] or at least collaborated with a demonstration.  It is blindingly fast on Windows, but the Linux compatibility is overstated.  It did have some old kernel code available, but the help desk denies it has any Linux compatibility at all.  One distributer said they would work with a buyer to update the code, but that it would be a few months work.  I would love to see it working and I'd collaborate with anyone who wanted to work with me on it.*
 
 **Pros**
  * HDMI pass-through
