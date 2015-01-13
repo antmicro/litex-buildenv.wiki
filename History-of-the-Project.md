@@ -7,3 +7,4 @@
  * 9 October, 2012 - First firmware from Jahanzeb
  * 26 August 2012 - Tim started commissioning of HDMI2USB board
  * ??? - Tim sees the NeTV project.
+ * LCA 2012 - Tim gives talk about building the portable "conference in a box".
