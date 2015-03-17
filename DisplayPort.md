@@ -21,3 +21,7 @@ And from the [Spartan-6 FPGA Data Sheet: DC and Switching Characteristics](http:
 The only thing we need to be careful of, both the RX and TX DisplayPort AUX channels require a LVDS output and a LVDS input and that LVDS outputs can only be placed on banks 0 and 2 (LVDS inputs can be placed anywhere).
 
 Do note that the GTP transceiver still needs to be drive by the 2.5V supply and set to LVDS_25 standard.
+
+-------
+
+Asked to find out more information at http://forums.xilinx.com/t5/Connectivity/Correct-electrical-connection-for-unidirectional-LVDS-signals/m-p/570403#M7709
