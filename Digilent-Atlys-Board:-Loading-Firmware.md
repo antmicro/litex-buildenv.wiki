@@ -217,4 +217,4 @@ $ dmesg
 
 # Extra resources
 
- * [[Firmware Load Script]]
+ * [[Firmware Load Scripts]]
