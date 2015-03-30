@@ -57,8 +57,8 @@ flcli=makestuff/apps/flcli/lin.x64/rel/flcli
 fx2loader=makestuff/apps/fx2loader/lin.x64/rel/fx2loader
 
 $flcli -v 1d50:602b:9994 -i 1443:0007
-$flcli -v 1d50:602b:9994 -p J:D0D2D3D4:HDMI2USB-firmware-prebuilt/hdmi2usb.xsvf
-$fx2loader -v 1d50:602b HDMI2USB-firmware-prebuilt/hdmi2usb.hex ram
+$flcli -v 1d50:602b:9994 -p J:D0D2D3D4:HDMI2USB-firmware-prebuilt/unstable/hdmi2usb.xsvf
+$fx2loader -v 1d50:602b HDMI2USB-firmware-prebuilt/unstable/hdmi2usb.hex ram
 ```
 
 ### Second time
