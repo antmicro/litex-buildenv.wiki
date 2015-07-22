@@ -6,7 +6,9 @@ There are a bunch of other Open Source projects which all work on manipulating E
 
  * VOC's EDID Injector - https://github.com/datenwolf/vgaedidinjector (which I have a low cost version in progress for HDMI at https://github.com/mithro/timvideos-edid-injector)
 
- * Hamsterworks projects - http://hamsterworks.co.nz/mediawiki/index.php/HDMI_Input (with lots more at http://hamsterworks.co.nz/mediawiki/index.php/FPGA_Projects )
+ * Hamsterworks projects (with lots more at http://hamsterworks.co.nz/mediawiki/index.php/FPGA_Projects )
+   * HDMI Input - http://hamsterworks.co.nz/mediawiki/index.php/HDMI_Input 
+   * EDID ROM - http://hamsterworks.co.nz/mediawiki/index.php/EDID_ROM
 
  * misoc / migen for MilkyMist at https://github.com/m-labs/misoc/blob/master/misoclib/video/dvisampler/edid.py
 
