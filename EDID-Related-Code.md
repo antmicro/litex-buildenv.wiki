@@ -12,7 +12,7 @@ There are a bunch of other Open Source projects which all work on manipulating E
 
  * misoc / migen for MilkyMist at https://github.com/m-labs/misoc/blob/master/misoclib/video/dvisampler/edid.py
 
- * Post from Stephan Warren about his EDID stuff - https://plus.google.com/+StephenWarren/posts/7SH3Dn4y4go
+ * Stephan Warren's "HDMI Tester" - https://github.com/swarren/hdmi-tester (post from Stephan Warren about his EDID stuff - https://plus.google.com/+StephenWarren/posts/7SH3Dn4y4go).
 
 ### Debugging Tips
 
