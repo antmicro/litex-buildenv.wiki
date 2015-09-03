@@ -1,8 +1,10 @@
-+------------------------------------------------------------------+-------------+----------+
-| HDMI Type A                                                      | HDMI Type D |          | 
-+--------------+----------------+---------------+------------------+-------------+----------+
-| Pin/Signal   | J1: IN         |  J2: Out      |    J3: IN        | Pin/Signal  | JA: BiDi | 
-+--------------+----------------+---------------+------------------+-------------+----------+
+### HDMI Connectors
+
+|              | J1: IN         |  J2: Out      |    J3: IN        |             | JA: BiDi | 
+| ------------ | -------------- | ------------- | ---------------- | ----------- | -------- |
+| **Type** | HDMI Type A | HDMI Type A | HDMI Type A | - | HDMI Micro D |
+| **Location** |  | | | - | |
+| **Pin / Signal** | **FPGA Pin** | **FPGA Pin** | **FPGA Pin** | **Pin/Signal** | **FPGA Pin** |
 |  1: D2+      | B12            |  B8           |    J16           |  1: HPD     | JP3*     | 
 |  2: D2_S     | GND            |  GND          |    GND           |  2: RES     | VCCB2    | 
 |  3: D2-      | A12            |  A8           |    J18           |  3: D2+     | N5       | 
@@ -22,7 +24,16 @@
 | 17: Gnd      | GND            |  GND          |    GND           | 17: SCL     | C13[2]   | 
 | 18: 5V       | JP4[1]         |  5V           |    JP8[1]        | 18: SCA     | A13[2]   | 
 | 19: HPD      | 1K to 5V       |  NC           |    1K to 5V      | 19: 5V      | JP3      | 
-+--------------+----------------+---------------+------------------+-------------+----------+
 
-  [1]: jumper can disconnect Vdd
-  [2]: shared with J1 I2C signals via jumper JP2
+  * [1]: jumper can disconnect Vdd
+  * [2]: shared with J1 I2C signals via jumper JP2
+
+For HDMI Input (HDMI Sink)
+
+ * HPD should be pulled high.
+ * 5V pin should **disconnected**.
+
+For HDMI Output (HDMI Source)
+
+ * HPD should be pulled low.
+ * 5V pin should be **connected**.
