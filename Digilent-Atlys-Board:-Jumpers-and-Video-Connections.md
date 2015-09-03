@@ -37,3 +37,9 @@ For HDMI Output (HDMI Source)
 
  * HPD should be pulled low.
  * 5V pin should be **connected**.
+
+## Atlys HDMI EDID diagram
+
+![Atlys HDMI EDID Diagram](https://reference.digilentinc.com/_media/atlys:atlys:hdmi.png)
+
+
