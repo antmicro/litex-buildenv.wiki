@@ -33,6 +33,8 @@ For HDMI Input (HDMI Sink)
  * HPD should be pulled high.
  * 5V pin should **disconnected**.
 
+ * There is some indication that crappy computers use the 5V pin for detection rather than HPD. Hence maybe we need to connect the 5V?
+
 For HDMI Output (HDMI Source)
 
  * HPD should be pulled low.
@@ -42,4 +44,22 @@ For HDMI Output (HDMI Source)
 
 ![Atlys HDMI EDID Diagram](https://reference.digilentinc.com/_media/atlys:atlys:hdmi.png)
 
+ * JP2 connects the EDID lines from J1 IN to JA OUT.
+ * JP6 and JP7 connects the EDID lines from J2 OUT to J3 IN.
+
+
+This seems to indicate that;
+
+ * For EDID to work on J1 IN
+   * JP2 must be **connected**.
+   * No monitor must be connected to JA
+   * EDID will be on SCL:C13, SDA:A13
+
+ * For EDID to work on J2 OUT
+   * JP6 and JP7 must be **disconnected**.
+   * EDID will be on SCL:D9, SDA:C9
+
+ * For EDID to work on J3 IN
+   * JP6 and JP7 must be **disconnected**.
+   * EDID will be on SCL:M16, SDA:M18
 
