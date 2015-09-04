@@ -1,3 +1,8 @@
+## Open questions
+
+ * Where the fuck is JP2!? - Nothing on the Atlys board seems to be labeled JP2..... The two possibilities seem to be; <img src="https://drive.google.com/uc?id=0B5VlNZ_Rvdw6dUtRWnlza0k1MTA" width=500> or <img src="https://drive.google.com/uc?id0B5VlNZ_Rvdw6anZEYjMzaWxfc3M" width=500>
+
+
 ### HDMI Connectors
 
 |              | J1: IN         |  J2: Out      |    J3: IN        |             | JA: BiDi | 
