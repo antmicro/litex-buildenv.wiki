@@ -1,5 +1,30 @@
 Scripts to get the dependencies and load the firmware. 
 
+wget http://tiny.cc/msbil .. redirects to https://dl.dropboxusercontent.com/u/80983693/makestuff-lindar-20140401.tar.gz which is just a few dirs and a script to do "git clone..."  I think this can replace it.
+
+```
+sudo apt-get install \
+      build-essential libreadline-dev libusb-1.0-0-dev python-yaml
+
+cd HDMI2USB-misoc-firmware/build/
+mkdir makestuff
+cd makestuff
+
+git clone https://github.com/makestuff/common.git
+mkdir apps; cd apps
+git clone https://github.com/makestuff/flcli.git
+git clone https://github.com/makestuff/fx2loader.git
+
+cd flcli
+make deps
+cd ..
+
+cd fx2loader
+make deps
+cd ..
+```
+
+
 # Dependencies:
 Install Runtime and Utilities from
 http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2
