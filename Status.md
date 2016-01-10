@@ -3,8 +3,8 @@
 Current state;
 * We have a working firmware on the prototyping board.
   * Found at http://www.digilentinc.com/atlys/
-  * Costs 19.00 for normal people
-  * Costs 30.00 for students
+  * Costs $419.00 for normal people
+  * Costs $230.00 for students
   * Gives you 1 buffered input (supports long cables), 1 unbuffered input (supports only short cables)
   * Gives you 2 buffered output
   * Has a 1gig ethernet port - We had a student make it mostly work during GSoC.
