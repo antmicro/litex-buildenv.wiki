@@ -218,3 +218,5 @@ $ dmesg
 # Extra resources
 
  * [[Firmware Load Scripts]]
+
+ * [Flashing the Atlys SPI Flash](http://paginas.fe.up.pt/~ee06211/doku.php?id=digilent_atlys#interfacing_with_the_onboard_numonyx_n25q128)
