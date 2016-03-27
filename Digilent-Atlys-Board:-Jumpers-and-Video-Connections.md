@@ -50,6 +50,15 @@ The important parts of the Digilent Atlys boards are;
 
  * `USB UART` needs to be connected to the capture computer. It is used for controlling the firmware via the serial control.
 
+## HDMI Connections
+
+ * `HDMI Out 1` and `HDMI In 1` can **not** be used at the same time reliably (due to the EDID lines being connected). Only use **one or the other** unless you *really* understand what you are doing.
+
+ * `HDMI Out 1` is an unamplified output. Use a **very short** cable, like 30cm short.
+
+ * The Atlys board doesn't have control over the hot plug signal meaning it is **unable** to reset the HDMI port. This means **after a config change you will have to unplug and replug the HDMI Inputs** or otherwise force a config refresh.
+
+
 ## Jumper Configuration
 
 Make sure the jumpers in the `Notes` section above are set. Then you need the following configuration;
@@ -61,14 +70,6 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
  * `JP6 & JP7` must be **disconnected** (means `HDMI In 0` and `HDMI Out 0` EDID operate independently.
  * `JP2` must be **connected** (connects EDID to `HDMI In 1` and `HDMI Out 1`).
    - Care must be taken to put the jumpers on JP2 in the right direction. They should be XXXX not XXXX.
-
-#### Notes
-
- * `HDMI Out 1` and `HDMI In 1` can **not** be used at the same time reliably (due to the EDID lines being connected). Only use **one or the other** unless you *really* understand what you are doing.
-
- * `HDMI Out 1` is an unamplified output. Use a **very short** cable, like 30cm short.
-
- * The Atlys board doesn't have control over the hot plug signal meaning it is **unable** to reset the HDMI port. This means **after a config change you will have to unplug and replug the HDMI Inputs** or otherwise force a config refresh.
 
 <br>
 <br>
