@@ -1,15 +1,11 @@
-This step is **only required** if you want to **permanently** turn your Digilent Atlys board into a HDMI2USB device.
+This step is **only required** if you need to "unbrick" a Digilent Atlys board which has been permanently programmed as a HDMI2USB device and has failed.
 
 <br>
 <br>
 <br>
 <br>
 
-Digilent Atlys uses [Cypress EZ-USB FX2LP](http://www.cypress.com/?id=193) for FPGA configuration and other communication through Digilent Adept or Xilinx impact. Cypress EZ-USB is a microcontroller based USB peripheral controller. It can be configured as any USB peripheral the configuration required for this purpose is stored in EEPROM. If this configuration is not available in EEPROM or EEPROM is not connected to EZ-USB It boots as Cypress Vendor specific device. This Vendor specific device/driver can be used to reprogram the EEPROM connected with EZ-USB. Or it can also be used to reprogram RAM of EZ-USB to define it as any USB device. More information on booting process is given in Section 3 of [EZ-USB Technical Reference Manual](http://www.cypress.com/?docID=27095)
-
-The Digilent needs a slight modification so that it can be HDMI2USB.
-
-First find JP9 next to Digilent USB connector. 
+First find JP9 next to `USB PROG` connector. 
 See image ![board top](https://raw.githubusercontent.com/timvideos/HDMI2USB_History/master/release/R1/doc/board-top.jpg)
 
 Turn over the board and look at the bottom of JP9
@@ -20,14 +16,11 @@ You need to break a track joining the two pads for JP9.
 
 Solder a jumper onto the pads.
 
-After following modifications use the listed process to configure Digilent Atlys as HDMI2USB
+After following modifications use the listed process below;
 
-1. Plug in power to board with JP9 jumpered.
-2. Plug the USB cable into the computer, the device should appear as a Diglient device
-3. Program the FPGA EEPROM
-4. Turn off the power.
-5. Remove the JP9 jumper.
-6. Turn on the power, the device should appear as an unconfigured Cypress chip
-7. Program the Cypress chip.
-8. Remove the USB cable.
-9. Plug the USB cable back into the computer, the device should appear as a UVC Camera.
+1. Remove the JP9 jumper.
+2. Turn on the power, the device should appear as an unconfigured Cypress chip
+3. Program the Cypress chip EEPROM loading code.
+4. Download new firmware into the EEPROM.
+5. Put the JP9 jumper back on.
+6. Power cycle the board.
