@@ -1,3 +1,36 @@
+## Configuration need for MiSoC Firmware
+
+
+## Stuff from the "Atlys Cabling" page
+
+![Ports](https://googledrive.com/host/0B5VlNZ_Rvdw6dHRnNzgtZHVWYW8)
+
+
+```
+USB Micro PROG --> Capture Computer
+
+Presenters Laptop --> HDMI Input 0 
+Capture Computer  --> HDMI Input 1
+
+HDMI Output 0 --> Projector
+HDMI Output 1 --> Confidence Monitor
+```
+
+Notes: 
+ * HDMI Input 0 is the *primary input*, it 
+ * HDMI Output 1 on the Atlys board is **unamplified** use cables of 1m or less!
+
+![Jumpers](http://www.enjoy-digital.fr/open_hardware/hdmi2usb/atlys_input0_config.jpg)
+
+
+
+
+
+
+
+
+
+
 ## Open questions
 
  * Where the fuck is JP2!? - Nothing on the Atlys board seems to be labeled JP2..... The two possibilities seem to be; <img src="https://drive.google.com/uc?id=0B5VlNZ_Rvdw6dUtRWnlza0k1MTA" width=500> or <img src="https://drive.google.com/uc?id=0B5VlNZ_Rvdw6anZEYjMzaWxfc3M" width=500>
