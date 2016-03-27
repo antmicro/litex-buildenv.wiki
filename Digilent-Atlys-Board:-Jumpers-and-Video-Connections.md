@@ -53,7 +53,13 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
  * `JP6 & JP7` must be **disconnected** (means `HDMI In 0` and `HDMI Out 0` EDID operate independently.
  * `JP2` must be **connected** (connects EDID to `HDMI In 1` and `HDMI Out 1`).
    - Care must be taken to put the jumpers on JP2 in the right direction. They should be XXXX not XXXX.
-   - Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably. Only use *one*.
+
+#### Notes
+
+ * `HDMI Out 1` and `HDMI In 1` can **not** be used at the same time reliably (due to the EDID lines being connected). Only use **one or the other** unless you *really* understand what you are doing.
+
+ * `HDMI Out 1` is an unamplified output. Use a **very short** cable, like 30cm short.
+
 
 <br>
 <br>
@@ -141,20 +147,6 @@ Notes:
 
 ![Jumpers](http://www.enjoy-digital.fr/open_hardware/hdmi2usb/atlys_input0_config.jpg)
 
-
-
-
-
-
-
-
-
-
-## Open questions
-
- * Where the fuck is JP2!? - Nothing on the Atlys board seems to be labeled JP2..... The two possibilities seem to be; <img src="https://drive.google.com/uc?id=0B5VlNZ_Rvdw6dUtRWnlza0k1MTA" width=500> or <img src="https://drive.google.com/uc?id=0B5VlNZ_Rvdw6anZEYjMzaWxfc3M" width=500>
-
-
 ### HDMI Connectors
 
 |              | J1: IN         |  J2: Out      |    J3: IN        |             | JA: BiDi | 
@@ -196,27 +188,3 @@ For HDMI Output (HDMI Source)
 
  * HPD should be pulled low.
  * 5V pin should be **connected**.
-
-## Atlys HDMI EDID diagram
-
-![Atlys HDMI EDID Diagram](https://reference.digilentinc.com/_media/atlys:atlys:hdmi.png)
-
- * JP2 connects the EDID lines from J1 IN to JA OUT.
- * JP6 and JP7 connects the EDID lines from J2 OUT to J3 IN.
-
-
-This seems to indicate that;
-
- * For EDID to work on J1 IN
-   * JP2 must be **connected**.
-   * No monitor must be connected to JA
-   * EDID will be on SCL:C13, SDA:A13
-
- * For EDID to work on J2 OUT
-   * JP6 and JP7 must be **disconnected**.
-   * EDID will be on SCL:D9, SDA:C9
-
- * For EDID to work on J3 IN
-   * JP6 and JP7 must be **disconnected**.
-   * EDID will be on SCL:M16, SDA:M18
-
