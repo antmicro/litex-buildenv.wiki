@@ -42,7 +42,7 @@ The important parts of the Digilent Atlys boards are;
 > An on-board mode jumper (JP11) selects between JTAG/USB and ROM programming modes. If JP11 is not loaded, the FPGA will automatically configure itself from the ROM. If JP11 is loaded, the FPGA will remain idle after power-on until configured from the JTAG or Serial programming port.
 
 
-## Configuration need for MiSoC Firmware
+# Configuration need for MiSoC Firmware
 
 Make sure the jumpers in the `Notes` section above are set. Then you need the following configuration;
 
