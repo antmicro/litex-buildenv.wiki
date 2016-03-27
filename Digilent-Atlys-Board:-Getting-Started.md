@@ -9,28 +9,3 @@ Step 2 - [Loading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Digilent-
 Step 3 - [[Testing and Troubleshooting]]
 
 Step 4 - Set up the [[Development Environment]]
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
-## Extension / Addon Boards
-
-### Currently Available
- * [VmodMIB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,870&Prod=VMOD-MIB) - Adds 4 extra HDMI connectors, uses HDMI-D connectors, so get some HDMI-D to HDMI cables.
- * [VmodBB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,847&Prod=VMOD-BB) - Adds a breadboard, useful for developing new Addon Boards
-
-## Upcoming
-
- * VmodVGA - Adds a VGA pass thru port. Being developed by Jahanzeb Ahmad
-
-## People Who already have boards
-
-| Username      | Board Type     | Addons  |
-| ------------- | -------------- | ------- |
-| mithro        | Atlys          | VmodMIB, VmodBB |
-| jahanzeb      | Atlys          | VmodBB |
-| shenki        | Atlys          |         |
