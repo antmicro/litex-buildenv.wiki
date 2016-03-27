@@ -15,6 +15,8 @@ See https://tofe.io
 
 # Proposed Expansion Boards
 
+These boards have been suggested by people but have yet to be created.
+
  * SDI Capture daughter board - Xilinx have a demo board (http://www.xilinx.com/publications/prod_mktg/SDI_Reference_Designs.pdf http://www.xilinx.com/support/documentation/application_notes/xapp1076_S6GTP_TripleRateSDI.pdf)
 
  * Adding support for XLR audio inputs
