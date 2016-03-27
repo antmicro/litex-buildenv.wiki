@@ -36,7 +36,7 @@ Do you have a Digilent Atlys Board and want to use it for HDMI2USB development? 
  * [[Digilent Atlys Board: Customization]]
  * [[Digilent Atlys Board: Loading Firmware]]
  * [[Digilent Atlys Board: Switches, Buttons and Status LEDs]]
-
+ * [[Digilent Atlys Board: Jumpers and Video Connections]]
 <br>
 <br>
 <br>
