@@ -16,12 +16,12 @@ The important parts of the Digilent Atlys boards are;
 #### Bottom edge of the board
 
  * `HDMI Output 1` - A small HDMI-D connector on the underside of the PCB in the lower left corner.
- * `JPX` - Found next to that
+ * `JP3` - Also labelled with 5V0 found next to the PMOD header.
  * `JP2` - Labeled SCL and SDA next to that
- * `JP5` - Next to that
 
 #### Left edge of the board
 
+ * `JP5` - Next to that
  * `HDMI In 1` - Labeled J1, found under the USB UART bridge
  * `UART Port` - A micro USB Port labelled UART
  * `JP11` - Found just below the full size USB port
