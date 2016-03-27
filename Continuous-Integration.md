@@ -1,3 +1,52 @@
+ * Please see https://github.com/timvideos/HDMI2USB-misoc-firmware/ repo.
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<hr>
+<hr>
+<hr>
+
+# Old/Obsolete stuff
+
 Builds will happen on `build.hdmi2usb.tv` which is an Ubuntu 14.04 64-bit machine, with Xilinx ISE 64bit installed.
 
 Travis-CI will kick off the builds by doing a git push to `build.hmdi2usb.tv`, which will run a `post-receive` trigger. The trigger will checkout the revision that has been pushed and do a build. It must output the progress as it goes to ensure that Travis keeps the build running.
