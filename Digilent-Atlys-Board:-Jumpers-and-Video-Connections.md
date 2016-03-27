@@ -41,12 +41,40 @@ The important parts of the Digilent Atlys boards are;
 
 > An on-board mode jumper (JP11) selects between JTAG/USB and ROM programming modes. If JP11 is not loaded, the FPGA will automatically configure itself from the ROM. If JP11 is loaded, the FPGA will remain idle after power-on until configured from the JTAG or Serial programming port.
 
+
+## Configuration need for MiSoC Firmware
+
+Make sure the jumpers in the `Notes` section above are set. Then you need the following configuration;
+
+ * `JP4` must be **connected** (connects 5Vs to `HDMI In 0`).
+ * `JP8` must be **connected** (connects 5Vs to `HDMI In 1`).
+ * `JP3` must be **disconnected** (removes 5Vs to `HDMI Out 1`).
+
+ * `JP6 & JP7` must be **disconnected** (means `HDMI In 0` and `HDMI Out 0` EDID operate independently.
+ * `JP2` must be **connected** (connects EDID to `HDMI In 1` and `HDMI Out 1`).
+   - Note: Care must be taken to put the jumpers on JP2 in the right direction. They should be XXXX not XXXX.
+
  * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably.
 
 
 
+This seems to indicate that;
 
-## Configuration need for MiSoC Firmware
+For EDID to work on J1 IN
+
+JP2 must be connected.
+No monitor must be connected to JA
+EDID will be on SCL:C13, SDA:A13
+For EDID to work on J2 OUT
+
+JP6 and JP7 must be disconnected.
+EDID will be on SCL:D9, SDA:C9
+For EDID to work on J3 IN
+
+JP6 and JP7 must be disconnected.
+EDID will be on SCL:M16, SDA:M18
+
+
 
 
 ## Stuff from the "Atlys Cabling" page
