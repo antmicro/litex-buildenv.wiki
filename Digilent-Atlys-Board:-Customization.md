@@ -1,9 +1,4 @@
-<br>
-<br>
-<br>
-<br>
-
-**Using the "fxload" command on Linux system Digilent Atlys Board Customization can be skipped.**
+This step is **only required** if you want to **permanently** turn your Digilent Atlys board into a HDMI2USB device.
 
 <br>
 <br>
