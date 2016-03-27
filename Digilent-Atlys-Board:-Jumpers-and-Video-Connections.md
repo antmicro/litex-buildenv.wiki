@@ -56,8 +56,21 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 
  * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably.
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
-
+<hr>
+<hr>
+<hr>
+# Old stuff
 This seems to indicate that;
 
 For EDID to work on J1 IN
