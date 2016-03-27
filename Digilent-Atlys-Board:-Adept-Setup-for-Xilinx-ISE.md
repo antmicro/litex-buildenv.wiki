@@ -1,3 +1,52 @@
+ * Please see https://github.com/timvideos/HDMI2USB-misoc-firmware/blob/master/scripts/README.md#prerequisite
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<hr>
+<hr>
+<hr>
+
+# Old/Obsolete stuff
+
 These instructions are for setting up Adept tools for usage with Digilent Atlys board and the Xilinx ISE tools.
 
 Download Xilinx ISE. The current version is 14.7 and released on the Oct 23, 2013.
