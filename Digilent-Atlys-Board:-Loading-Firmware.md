@@ -1,3 +1,52 @@
+ * Please see https://github.com/timvideos/HDMI2USB-misoc-firmware repo.
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<hr>
+<hr>
+<hr>
+
+# Old/Obsolete stuff
+
 ***
 
 **FIXME(write script!)** *If you are an testing user, please try our [quick setup script](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/blob/master/setup.sh) from the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.*
