@@ -17,7 +17,7 @@ The important parts of the Digilent Atlys boards are;
 
  * `HDMI Output 1` - A small HDMI-D connector on the underside of the PCB in the lower left corner.
  * `JP3` - Also labelled with 5V0 found next to the PMOD header.
- * `JP2` - Labeled SCL and SDA next to that
+ * `JP2` - This header is suppose to be labelled JP2 but is not. It is only labeled SCL and SDA.
 
 #### Left edge of the board
 
