@@ -1,3 +1,52 @@
+Please see https://github.com/timvideos/HDMI2USB-misoc-firmware/blob/master/scripts/README.md
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<hr>
+<hr>
+<hr>
+
+# Old stuff
+
 ## FPGA Tools
 
 ### Xilinx ISE Webpack
