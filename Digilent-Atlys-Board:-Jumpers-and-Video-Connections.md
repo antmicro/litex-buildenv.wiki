@@ -1,3 +1,36 @@
+The important parts of the Digilent Atlys boards are;
+
+#### Top edge of the board
+
+ * PGOOD Led - Green LED right under the power switch.
+ * HDMI Output 0 - Labelled J2, found just right of the power switch and left of the audio jacks.
+ * HDMI In 0 - Labelled XX, found between the audio and Ethernet port
+ * JPX - Found next to the HDMI In 0
+ * JP6 & JP7 - Found next to JPX
+
+#### Right edge of the board
+
+ * JPX - Found next to the VHDCI connector
+ * DONE Led - Found between the RESET switch and the VHDCI connector
+
+#### Bottom edge of the board
+
+ * HDMI Output 1 - A small HDMI-D connector on the underside of the PCB in the lower left corner.
+ * JPX - Found next to that
+ * JP2 - Labeled SCL and SDA next to that
+ * JP5 - Next to that
+
+#### Left edge of the board
+
+ * HDMI In 1 - Labeled J1, found under the USB UART bridge
+ * UART Micro USB Port - Labelled UART
+ * JP11 - Found just below the full size USB port
+ * JPXX - Between the PROG Micro USB Port and the full size USB port
+ * PROG Micro USB Port - Labelled PROG
+
+
+
+
 ## Configuration need for MiSoC Firmware
 
 
