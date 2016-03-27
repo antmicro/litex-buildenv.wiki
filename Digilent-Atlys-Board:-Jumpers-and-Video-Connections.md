@@ -4,9 +4,9 @@ The important parts of the Digilent Atlys boards are;
 
  * `PGOOD LED` - Green LED right under the power switch.
  * `HDMI Output 0` - Labelled J2, found just right of the power switch and left of the audio jacks.
- * `HDMI In 0` - Labelled XX, found between the audio and Ethernet port
- * `JPX` - Found next to the HDMI In 0
- * `JP6 & JP7` - Found next to JPX
+ * `HDMI In 0` - Labelled J3, found between the audio and Ethernet port
+ * `JP8` - Found next to the HDMI In 0
+ * `JP6 & JP7` - Found just below JP8 next to each other.
 
 #### Right edge of the board
 
