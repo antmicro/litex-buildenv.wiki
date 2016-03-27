@@ -23,9 +23,10 @@ The important parts of the Digilent Atlys boards are;
 
  * `JP5` - Next to that
  * `HDMI In 1` - Labeled J1, found under the USB UART bridge
+ * `JP4` - Roughly between `HDMI In 1` and the `UART Port`
  * `UART Port` - A micro USB Port labelled UART
  * `JP11` - Found just below the full size USB port
- * `JPXX` - Between the PROG Micro USB Port and the full size USB port
+ * `JP9` - Between the PROG Micro USB Port and the full size USB port
  * `PROG Port` - A micro USB Port labelled PROG
 
 ## Notes
