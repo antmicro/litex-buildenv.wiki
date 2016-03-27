@@ -28,7 +28,9 @@ The important parts of the Digilent Atlys boards are;
  * JPXX - Between the PROG Micro USB Port and the full size USB port
  * PROG Micro USB Port - Labelled PROG
 
+## Notes
 
+ * Using `HDMI Out 1` and `HDMI In 1` at the same time can not be done reliably.
 
 
 ## Configuration need for MiSoC Firmware
