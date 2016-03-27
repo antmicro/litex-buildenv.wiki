@@ -2,35 +2,35 @@ The important parts of the Digilent Atlys boards are;
 
 #### Top edge of the board
 
- * PGOOD Led - Green LED right under the power switch.
- * HDMI Output 0 - Labelled J2, found just right of the power switch and left of the audio jacks.
- * HDMI In 0 - Labelled XX, found between the audio and Ethernet port
- * JPX - Found next to the HDMI In 0
- * JP6 & JP7 - Found next to JPX
+ * `PGOOD LED` - Green LED right under the power switch.
+ * `HDMI Output 0` - Labelled J2, found just right of the power switch and left of the audio jacks.
+ * `HDMI In 0` - Labelled XX, found between the audio and Ethernet port
+ * `JPX` - Found next to the HDMI In 0
+ * `JP6 & JP7` - Found next to JPX
 
 #### Right edge of the board
 
- * JPX - Found next to the VHDCI connector
- * DONE Led - Found between the RESET switch and the VHDCI connector
+ * `JPX` - Found next to the VHDCI connector
+ * `DONE Led` - Found between the RESET switch and the VHDCI connector
 
 #### Bottom edge of the board
 
- * HDMI Output 1 - A small HDMI-D connector on the underside of the PCB in the lower left corner.
- * JPX - Found next to that
- * JP2 - Labeled SCL and SDA next to that
- * JP5 - Next to that
+ * `HDMI Output 1` - A small HDMI-D connector on the underside of the PCB in the lower left corner.
+ * `JPX` - Found next to that
+ * `JP2` - Labeled SCL and SDA next to that
+ * `JP5` - Next to that
 
 #### Left edge of the board
 
- * HDMI In 1 - Labeled J1, found under the USB UART bridge
- * UART Micro USB Port - Labelled UART
- * JP11 - Found just below the full size USB port
- * JPXX - Between the PROG Micro USB Port and the full size USB port
- * PROG Micro USB Port - Labelled PROG
+ * `HDMI In 1` - Labeled J1, found under the USB UART bridge
+ * `UART Port` - A micro USB Port labelled UART
+ * `JP11` - Found just below the full size USB port
+ * `JPXX` - Between the PROG Micro USB Port and the full size USB port
+ * `PROG Port` - A micro USB Port labelled PROG
 
 ## Notes
 
- * Using `HDMI Out 1` and `HDMI In 1` at the same time can not be done reliably.
+ * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can not be done reliably.
 
 
 ## Configuration need for MiSoC Firmware
