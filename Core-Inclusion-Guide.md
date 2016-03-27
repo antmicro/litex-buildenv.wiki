@@ -53,12 +53,12 @@ here are two categories;
 ## Languages
 
 The order of language preferences are;
- 1) Verilog / VHDL
- 1) MyHDL
- 1) migen.hdl
- 1) Other
 
-There is a slight preference for Verilog over VHDL (despite VHDL being a lot cleaner) because of the availability of open source Verilog tools.
+ 1) migen.hdl
+ 1) Verilog
+ 1) MyHDL
+ 1) VHDL.
+ 1) Other
 
 ## Testing
 
