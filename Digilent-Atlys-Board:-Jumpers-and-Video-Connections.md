@@ -32,8 +32,10 @@ The important parts of the Digilent Atlys boards are;
 
  * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can not be done reliably.
 
- * JP12 must have a jumper connecting to either the 3V3 or 2V5 side. If no jumper is connected, the FPGA *will not boot*.
+ * `JP12` must have a jumper connecting to either the 3V3 or 2V5 side. If no jumper is connected, the FPGA *will not boot*.
 
+ * `JP11` is used to disable the FPGA from loading the configuration from the onboard SPI flash. This header may *not* be populated on your board. During normal operation this should *not* have a jumper on it. This jumper is only needed when loading the HDMI2USB firmware onto the board **permanently** for the **first time**.
+ 
 ## Configuration need for MiSoC Firmware
 
 
