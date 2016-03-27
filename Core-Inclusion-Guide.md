@@ -43,10 +43,10 @@ All cores **must** be licensed for unlimited free distribution for commercial us
 
 here are two categories;
 
- 1) Full source for core released with restrictions making it not-FOSS compatible. This includes;
+ 1. Full source for core released with restrictions making it not-FOSS compatible. This includes;
    * Example code produced by from Xilinx / Altera that are only allowed to be used on certain FPGA devices.
 
- 1) Partial source for core with associated binary "blob" which is freely modifiable and distributable. This includes;
+ 1. Partial source for core with associated binary "blob" which is freely modifiable and distributable. This includes;
    * Code output created by "core generators" such as found in Xilinx ISE and similar tools.
    * Code which requires an "vendor provided library" which needs to be included in the firmware.
 
@@ -54,11 +54,11 @@ here are two categories;
 
 The order of language preferences are;
 
- 1) migen.hdl
- 1) Verilog
- 1) MyHDL
- 1) VHDL.
- 1) Other
+ 1. migen.hdl
+ 1. Verilog
+ 1. MyHDL
+ 1. VHDL
+ 1. Other
 
 ## Testing
 
