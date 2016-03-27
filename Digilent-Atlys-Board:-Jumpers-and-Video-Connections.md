@@ -60,6 +60,7 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 
  * `HDMI Out 1` is an unamplified output. Use a **very short** cable, like 30cm short.
 
+ * The Atlys board doesn't have control over the hot plug signal meaning it is **unable** to reset the HDMI port. This means **after a config change you will have to unplug and replug the HDMI Inputs** or otherwise force a config refresh.
 
 <br>
 <br>
