@@ -1,4 +1,4 @@
-# Atlys Expansion Boards
+# Digilent Atlys
 
 ### Digilent Boards
  * [VmodMIB](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,648,870&Prod=VMOD-MIB) - Adds 4 extra HDMI connectors, uses HDMI-D connectors, so get some HDMI-D to HDMI cables.
@@ -9,7 +9,7 @@
  * [VmodVGA](https://github.com/timvideos/HDMI2USB-vmodvga) - Adds a VGA pass thru port.
 # Opsis Expansion Boards
 
-# Numato Opsis Expansion Boards
+# Numato Opsis
 
 See https://tofe.io
 
