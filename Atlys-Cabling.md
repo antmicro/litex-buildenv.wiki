@@ -1,1 +1,0 @@
-Don't use this page, goto [[Digilent-Atlys-Board:-Jumpers-and-Video-Connections]] instead.
