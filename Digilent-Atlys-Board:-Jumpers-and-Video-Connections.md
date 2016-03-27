@@ -66,10 +66,41 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 <br>
 <br>
 <br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 <hr>
 <hr>
 <hr>
+
 # Old stuff
 This seems to indicate that;
 
