@@ -52,9 +52,8 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 
  * `JP6 & JP7` must be **disconnected** (means `HDMI In 0` and `HDMI Out 0` EDID operate independently.
  * `JP2` must be **connected** (connects EDID to `HDMI In 1` and `HDMI Out 1`).
-   - Note: Care must be taken to put the jumpers on JP2 in the right direction. They should be XXXX not XXXX.
-
- * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably.
+   - Care must be taken to put the jumpers on JP2 in the right direction. They should be XXXX not XXXX.
+   - Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably. Only use *one*.
 
 <br>
 <br>
