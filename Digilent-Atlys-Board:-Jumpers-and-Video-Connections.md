@@ -42,7 +42,15 @@ The important parts of the Digilent Atlys boards are;
 > An on-board mode jumper (JP11) selects between JTAG/USB and ROM programming modes. If JP11 is not loaded, the FPGA will automatically configure itself from the ROM. If JP11 is loaded, the FPGA will remain idle after power-on until configured from the JTAG or Serial programming port.
 
 
-# Configuration need for MiSoC Firmware
+# MiSoC Firmware
+
+## Computer Connections
+
+ * `USB PROG` needs to be connected to the capture computer. It is used for programming the FPGA and for getting the Webcam adata.
+
+ * `USB UART` needs to be connected to the capture computer. It is used for controlling the firmware via the serial control.
+
+## Jumper Configuration
 
 Make sure the jumpers in the `Notes` section above are set. Then you need the following configuration;
 
@@ -108,26 +116,6 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 <hr>
 
 # Old stuff
-This seems to indicate that;
-
-For EDID to work on J1 IN
-
-JP2 must be connected.
-No monitor must be connected to JA
-EDID will be on SCL:C13, SDA:A13
-For EDID to work on J2 OUT
-
-JP6 and JP7 must be disconnected.
-EDID will be on SCL:D9, SDA:C9
-For EDID to work on J3 IN
-
-JP6 and JP7 must be disconnected.
-EDID will be on SCL:M16, SDA:M18
-
-
-
-
-## Stuff from the "Atlys Cabling" page
 
 ![Ports](https://googledrive.com/host/0B5VlNZ_Rvdw6dHRnNzgtZHVWYW8)
 
@@ -141,10 +129,6 @@ Capture Computer  --> HDMI Input 1
 HDMI Output 0 --> Projector
 HDMI Output 1 --> Confidence Monitor
 ```
-
-Notes: 
- * HDMI Input 0 is the *primary input*, it 
- * HDMI Output 1 on the Atlys board is **unamplified** use cables of 1m or less!
 
 ![Jumpers](http://www.enjoy-digital.fr/open_hardware/hdmi2usb/atlys_input0_config.jpg)
 
