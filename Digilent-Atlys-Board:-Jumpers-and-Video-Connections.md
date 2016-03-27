@@ -6,7 +6,7 @@ The important parts of the Digilent Atlys boards are;
  * `HDMI Output 0` - Labelled J2, found just right of the power switch and left of the audio jacks.
  * `HDMI In 0` - Labelled J3, found between the audio and Ethernet port
  * `JP8` - Found next to the HDMI In 0
- * `JP6 & JP7` - Found just below JP8 next to each other.
+ * `JP6 & JP7` - Found just below JP8 next to each other. They are also labelled SCL and SDA, but the labels are quite hard to read.
 
 #### Right edge of the board
 
