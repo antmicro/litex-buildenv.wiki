@@ -10,7 +10,7 @@ The important parts of the Digilent Atlys boards are;
 
 #### Right edge of the board
 
- * `JPX` - Found next to the VHDCI connector
+ * `JP12` - Found next to the VHDCI connector
  * `DONE Led` - Found between the RESET switch and the VHDCI connector
 
 #### Bottom edge of the board
