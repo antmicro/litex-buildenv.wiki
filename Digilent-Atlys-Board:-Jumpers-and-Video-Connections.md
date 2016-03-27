@@ -31,7 +31,7 @@ The important parts of the Digilent Atlys boards are;
 
 ## Notes
 
- * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can not be done reliably.
+ * `PGOOD LED` - This LED must be lit green for anything to work. If it does not light up green then your Atlys board has probably been damaged.
 
  * `JP12` must have a jumper connecting to either the 3V3 or 2V5 side. If no jumper is connected, the FPGA *will not boot*. From the Digilent Atlys manual;
 
@@ -40,6 +40,9 @@ The important parts of the Digilent Atlys boards are;
  * `JP11` is used to disable the FPGA from loading the configuration from the onboard SPI flash. This header may *not* be populated on your board. During normal operation this should *not* have a jumper on it. This jumper is only needed when loading the HDMI2USB firmware onto the board **permanently** for the **first time**. From the Digilent Atlys manual;
 
 > An on-board mode jumper (JP11) selects between JTAG/USB and ROM programming modes. If JP11 is not loaded, the FPGA will automatically configure itself from the ROM. If JP11 is loaded, the FPGA will remain idle after power-on until configured from the JTAG or Serial programming port.
+
+ * Due to the EDID lines of `HDMI Out 1` and `HDMI In 1` being connected together, using `HDMI Out 1` and `HDMI In 1` at the same time can **not** be done reliably.
+
 
 
 
