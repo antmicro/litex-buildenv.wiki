@@ -2,7 +2,7 @@
 
 Step 0 - [Buy Atlys Board from Digilent](http://www.digilentinc.com/ATLYS/)
 
-<del>Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board:-Customization)</del> - Customizing the board is currently not needed under Linux.
+<del>Step 1 - [Customizing the board](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board:-Customization)</del> - Customizing the board is not needed.
 
 Step 2 - [Loading Firmware](https://github.com/timvideos/HDMI2USB/wiki/Digilent-Atlys-Board:-Loading-Firmware)
 
