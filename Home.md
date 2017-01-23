@@ -1,1 +1,3 @@
-Welcome to the issues-wiki wiki!
+# MicroPython on FPGAs
+
+Wiki for MicroPython on FPGAs using LiteX / Migen+MiSoC.
