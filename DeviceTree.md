@@ -5,9 +5,16 @@ This involves 3 parts;
  * Making MicroPython understand DeviceTree - https://github.com/upy-fpga/issues-wiki/issues/7
  * Adding support for peripherals under MicroPython
 
-Useful DeviceTree links
+This has other useful advantages;
+
+ * LiteX / Migen+MiSoC supporting DeviceTree makes porting Linux to it possible.
+ * MicroPython understanding DeviceTree makes it easier to port MicroPython to more SoCs.
+
+## Useful DeviceTree links
 
  * DeviceTree: The Devicetree Specification - https://www.devicetree.org/
  * [Device Tree for Dummies - Free Electrons](http://free-electrons.com/pub/conferences/2013/elce/petazzoni-device-tree-dummies/petazzoni-device-tree-dummies.pdf)
  * libfdt - https://github.com/dgibson/dtc/tree/master/libfdt - http://ozlabs.org/~dgibson/
  * https://pypi.python.org/pypi/pyfdt/0.3 and github https://github.com/superna9999/pyfdt
+
+
