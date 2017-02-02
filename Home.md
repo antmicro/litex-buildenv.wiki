@@ -7,16 +7,19 @@ Wiki for MicroPython on FPGAs using LiteX / Migen+MiSoC.
 
 The aim of this project is to make MicroPython run on FPGAs using the [LiteX] & [Migen+MiSoC] technologies. This allows you to do full stack development (FPGA gateware & soft CPU firmware) in Python!
 
-## Contact
+<br>
+<br>
 
-### Mailing List
+# Contact
+
+## Mailing List
 
 The primary MicroPython on FPGA mailing list is [upy-fpga@googlegroups.com](mailto:upy-fpga@googlegroups.com)
 
  * [Join the mailing List](https://groups.google.com/forum/#!forum/upy-fpga/join)
  * [Read the archives](https://groups.google.com/forum/#!forum/upy-fpga)
 
-### Chat Channel
+## Chat Channel
 
 The primary MicroPython on FPGA chat channel is [#upy-fpga on Freenode](irc://irc.freenode.net/#upy-fpga)
 
@@ -24,15 +27,19 @@ The primary MicroPython on FPGA chat channel is [#upy-fpga on Freenode](irc://ir
  * [View the Chat Logs](https://logs.timvideos.us/%23upy-fpga/)
  * [Join the Google Hangout Chat](https://hangouts.google.com/group/XXbllGBCohoR3ZJs2)
 
-## Current Targets
 
-### Hardware Targets
+<br>
+<br>
+
+# Current Targets
+
+## Hardware Targets
 
  * [MimasV2](http://numato.com/mimas-v2-spartan-6-fpga-development-board-with-ddr-sdram/) - $50 USD, Spartan 6 board with DDR memory.
  
  * Future [MicroPython on FPGA targets are documented in this spreadsheet](https://docs.google.com/spreadsheets/d/10aMU7oPXAhfRbQEVXkMQlRsin2yCkN39B6W1KXiR6d4/edit#gid=0).
  
-### Software Targets
+## Software Targets
 
 These targets don't need any physical hardware and are good for testing / developing.
 
