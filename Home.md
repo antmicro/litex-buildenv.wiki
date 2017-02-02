@@ -9,8 +9,20 @@ The aim of this project is to make MicroPython run on FPGAs using the [LiteX] & 
 
 ## Contact
 
- * [MicroPython on FPGA Mailing List](https://groups.google.com/forum/#!forum/upy-fpga/join)
- * [MicroPython on FPGA Chat Channel]()
+### Mailing List
+
+The primary MicroPython on FPGA mailing list is [upy-fpga@googlegroups.com](mailto:upy-fpga@googlegroups.com)
+
+ * [Join the mailing List](https://groups.google.com/forum/#!forum/upy-fpga/join)
+ * [Read the archives](https://groups.google.com/forum/#!forum/upy-fpga)
+
+### Chat Channel
+
+The primary MicroPython on FPGA chat channel is [#upy-fpga on Freenode](irc://irc.freenode.net/#upy-fpga)
+
+ * [Join IRC Chat Channel using Freenode's WebChat](https://webchat.freenode.net/?channels=#upy-fpga)
+ * [View the Chat Logs](https://logs.timvideos.us/%23upy-fpga/)
+ * [Join the Google Hangout Chat](https://hangouts.google.com/group/XXbllGBCohoR3ZJs2)
 
 ## Current Targets
 
