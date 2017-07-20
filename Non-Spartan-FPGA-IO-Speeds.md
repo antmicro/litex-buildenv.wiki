@@ -17,6 +17,8 @@ Speed grade –I6, –A6, –C7, –I7 parts have the same IO speed.
 
 https://www.digikey.com/short/3vzdw9 -- Max10 parts on Digikey
 
+| 544-3133-2-ND | 10M02DCV36C8G | 27 I/O | 36WLCSP | 2.95361 @ qty 1000 | MAX® 10 |
+
 # Lattice Parts
 
 From http://www.latticesemi.com/en/Products/DesignSoftwareAndIP/IntellectualProperty/ReferenceDesigns/ReferenceDesign04/71LVDSVideoInterfaceXO2XO3ECP5.aspx
@@ -25,7 +27,8 @@ http://www.latticesemi.com/About/Newsroom/PressReleases/2015/20151026900MbpsMIPI
 
 > MachXO3L and MachXO3LF devices can now be used for bridging HD (1920x1080@60fps) and WQHD (2560x1440@60fps) displays as well as 4K@60fps with a wide variety of image sensors and processors. The MachXO3 family is available in Wafer Level Chip-scale packages (0.4mm ball pitch) and Flip-chip-BGA (csfBGA package 0.5mm Ball pitch) that are ideal for high performance, small form-factor applications.
 
+https://www.digikey.com/short/3v4779 - MachX03 parts on Digikey
 
-
+| 220-1931-2-ND | LCMXO3L-1300E-5UWG36CTR50 | 28 I/O | 36WLCSP | 2.13020 @ qty 1000 | MachXO3 |
 
 
