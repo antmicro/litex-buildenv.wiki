@@ -1,3 +1,6 @@
+For 720p60 / 1080p30 - pixel clock 75MHz, bit rate 750Mbit/s
+For 1080p60 - pixel clock 150MHz, bit rate 1500Mbit/s
+
 # Altera Max10 / Cyclone V parts
 
 From http://mradigital.com/downloads/dl/file/id/68/hdmi_rx_phy_core.pdf
@@ -17,6 +20,12 @@ https://www.digikey.com/short/3vzdw9 -- Max10 parts on Digikey
 # Lattice Parts
 
 From http://www.latticesemi.com/en/Products/DesignSoftwareAndIP/IntellectualProperty/ReferenceDesigns/ReferenceDesign04/71LVDSVideoInterfaceXO2XO3ECP5.aspx
+
+http://www.latticesemi.com/About/Newsroom/PressReleases/2015/20151026900MbpsMIPIDPHYSupport.aspx
+
+> MachXO3L and MachXO3LF devices can now be used for bridging HD (1920x1080@60fps) and WQHD (2560x1440@60fps) displays as well as 4K@60fps with a wide variety of image sensors and processors. The MachXO3 family is available in Wafer Level Chip-scale packages (0.4mm ball pitch) and Flip-chip-BGA (csfBGA package 0.5mm Ball pitch) that are ideal for high performance, small form-factor applications.
+
+
 
 
 
