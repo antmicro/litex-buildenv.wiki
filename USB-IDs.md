@@ -63,6 +63,7 @@ Developer modes reuse a different DeviceID on the "Upgrade" PID+VID
 |  0x1D50   | OpenMoko, Inc.                    | Originally made phones but now have [donated their ID to open source projects](http://wiki.openmoko.org/wiki/USB_Product_IDs). |
 |  0x2A19   | Numato Lab                        | Manufacturers of the Opsis board. |
 
+-------
 
 ### Currently Unused USB Ids
 
