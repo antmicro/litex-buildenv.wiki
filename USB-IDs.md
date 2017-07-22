@@ -62,3 +62,15 @@ Developer modes reuse a different DeviceID on the "Upgrade" PID+VID
 |  0x16C0   | Van Ooijen Technische Informatica | Original developers of ixo-usb-jtag. |
 |  0x1D50   | OpenMoko, Inc.                    | Originally made phones but now have [donated their ID to open source projects](http://wiki.openmoko.org/wiki/USB_Product_IDs). |
 |  0x2A19   | Numato Lab                        | Manufacturers of the Opsis board. |
+
+
+### Currently Unused USB Ids
+
+| Vendor ID | Product ID | Current Description |
+|:---------:|:----------:|:------|
+|  0x1d50   | 0x60b8     | TimVideos' HDMI2USB (Soft+UTMI) - Unconfigured device        |
+|  0x1d50   | 0x60b9     | TimVideos' HDMI2USB (Soft+UTMI) - Firmware upgrade           |
+|  0x1d50   | 0x60ba     | TimVideos' HDMI2USB (Soft+UTMI) - HDMI/DVI Capture Device    |
+|  0x1d50   | 0x60df     | Numato Opsis HDMI2USB board - unconfigured                   |
+|  0x1d50   | 0x60e0     | Numato Opsis HDMI2USB board - JTAG Programming Mode          |
+|  0x1d50   | 0x60e1     | Numato Opsis HDMI2USB board - User Mode                      |
