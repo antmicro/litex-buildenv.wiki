@@ -1,13 +1,13 @@
 # SoftCPU options
 
- * lm32 - LatticeMicro32
+ * lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
    - Currently supported under MiSoC
    - Not upstream Linux, very old Linux port
    - Upstream GCC
    - Upstream Binutils
    - No current new activity
 
- * mor1k - OpenRISC
+ * [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
    - Currently supported under MiSoC
    - Upstream Linux
    - No upstream GCC. Needs clean room reimplementation.
@@ -16,10 +16,11 @@
    - Reasonable amount of activity.
 
  * ???? - RISC-V
-   - No really good implementation.
-   - Unknown Linux
-   - No upstream GCC
-   - No upstream Binutils
+   - [picorv32](https://github.com/cliffordwolf/picorv32/)
+   - [VexRiscv](https://github.com/SpinalHDL/VexRiscv)
+   - Unknown Linux?
+   - Upstream GCC
+   - Upstream Binutils
    - Lots of current activity
 
  * J2 - J-Core / SH2
