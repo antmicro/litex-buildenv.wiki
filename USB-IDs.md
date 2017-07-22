@@ -10,6 +10,7 @@
 | Opsis | Unconfigured   | 0x2A19    | 0x5440     |
 | Opsis | Programming    | 0x2A19    | 0x5441     |
 | Opsis | Operational    | 0x2A19    | 0x5442     |
+| Opsis | Testing        | 0x2A19    | 0x5443     |
 | Atlys | Digilent Adept*| 0x1443    | 0x0007     |
 | Atlys | Unconfigured   | 0x1D50    | 0x60b5     |
 | Atlys | Programming    | 0x1D50    | 0x60b6     |
