@@ -1,4 +1,4 @@
-[Resolutions Google Doc with lots of details](https://docs.google.com/spreadsheets/d/1JvBYgGgWN35BF30zXw76Jp7c4_SLcykoOMWNcuDTUv4/edit#gid=720646227)
+# [Resolutions Google Doc with lots of details](https://docs.google.com/spreadsheets/d/1JvBYgGgWN35BF30zXw76Jp7c4_SLcykoOMWNcuDTUv4/edit#gid=720646227)
 
 
 # Important Resolutions
