@@ -4,7 +4,29 @@ Currently this is only supported under Linux.
 
 ## Numato Opsis
 
- - @CarlFK to put instructions here
+To upgrade the firmware to a stable version:
+
+Install hdmi2usb-mode-switch and its dependencies.  
+### Debian Stretch
+
+### Ubuntu Xenial
+sudo apt --assume-yes install software-properties-common
+sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
+sudo apt install hdmi2usb-mode-switch  hdmi2usb-udev
+sudo apt install openocd
+
+sudo apt install subversion 
+wget https://raw.githubusercontent.com/mithro/HDMI2USB-mode-switch/master/download-hdmi2usb-firmware.sh
+chmod u+x download-hdmi2usb-firmware.sh
+# Get the stable version:
+PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
+cd firmware/opsis/stable
+
+# Put the board into jtag mode:
+hdmi2usb-mode-switch --mode jtag
+
+hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin
+
 
 ## Digilent Atlys
 
