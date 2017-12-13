@@ -7,9 +7,9 @@ Currently this is only supported under Linux.
 To upgrade the firmware to a stable version:
 
 Install hdmi2usb-mode-switch and its dependencies.  
-Debian Stretch
+#### Debian Stretch
 
-Ubuntu Xenial
+#### Ubuntu Xenial
 ```
 sudo apt --assume-yes install software-properties-common
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
@@ -39,6 +39,8 @@ Put the board into jtag mode:
 
 
 ## Old Instructions
+
+source /home/juser/HDMI2USB-litex-firmware/scripts/enter-env.sh
 
 #### Quick Start Instructions
 
