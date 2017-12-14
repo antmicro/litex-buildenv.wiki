@@ -35,8 +35,7 @@ Put the board into jtag mode:
 
 ## Solutions to common problems
 
- - @CarlFK to put instructions here
-
+[common-errors](https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/getting-started.md#common-errors)
 
 ## Old Instructions
 
