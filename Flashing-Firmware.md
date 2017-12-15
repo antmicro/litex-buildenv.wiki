@@ -24,6 +24,7 @@ chmod u+x download-hdmi2usb-firmware.sh
 PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
 ```
+```
 @mithro - what should be here?
 
 Get the board into (what state?)
