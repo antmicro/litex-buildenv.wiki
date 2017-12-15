@@ -24,10 +24,11 @@ chmod u+x download-hdmi2usb-firmware.sh
 PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
 ```
-Put the board into jtag mode:
-```hdmi2usb-mode-switch --mode jtag```
-```hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin```
-
+Get the board into serial mode, --flash-gateware will change it to jtag. (this seems to work better)
+```
+hdmi2usb-mode-switch --mode serial
+hdmi2usb-mode-switch --flash-gateware image-gateware+bios+firmware.bin
+```
 
 ## Digilent Atlys
 
