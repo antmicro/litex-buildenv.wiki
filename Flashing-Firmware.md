@@ -24,9 +24,17 @@ chmod u+x download-hdmi2usb-firmware.sh
 PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
 ```
-Get the board into serial mode, --flash-gateware will change it to jtag. (this seems to work better)
-```
+@mithro - what should be here?
+
+Get the board into (what state?)
 hdmi2usb-mode-switch --mode serial
+lsusb sould show: ID 2a19:5442  ??
+
+serial mode ??,
+ --flash-gateware will change it to jtag. (i think)
+```
+flash:
+```
 hdmi2usb-mode-switch --flash-gateware image-gateware+bios+firmware.bin
 ```
 
@@ -38,11 +46,9 @@ hdmi2usb-mode-switch --flash-gateware image-gateware+bios+firmware.bin
 
 [common-errors](https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/getting-started.md#common-errors)
 
-## Old Instructions
+## Various notes from other Instructions
 
 source /home/juser/HDMI2USB-litex-firmware/scripts/enter-env.sh
-
-#### Quick Start Instructions
 
 ```
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
