@@ -1,5 +1,3 @@
-# Xilinx Vivado
-
 For [Series 7 FPGAs](https://www.xilinx.com/support/documentation/selection-guides/7-series-product-selection-guide.pdf) from [Xilinx](https://www.xilinx.com) we currently use the [Xilinx Vivado Design Suite](https://www.xilinx.com/products/design-tools/vivado.html).
 
 Vivado is free as in beer but **not** free as in freedom, this is the only non-FOSS tool used.
