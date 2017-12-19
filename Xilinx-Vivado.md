@@ -4,7 +4,7 @@ For [Series 7 FPGAs](https://www.xilinx.com/support/documentation/selection-guid
 
 Vivado is free as in beer but **not** free as in freedom, this is the only non-FOSS tool used.
 
-We are using "Vivado Design Suite - HLx Editions" and the 2017.3 release. You will also need the free WebPack license.
+We are using *"Vivado Design Suite - HLx Editions"* and the *2017.3* release. You will also need the free WebPack license.
 
 # Download & Install Vivado
 
