@@ -4,6 +4,8 @@ Vivado is free as in beer but **not** free as in freedom, this is the only non-F
 
 We are using *"Vivado Design Suite - HLx Editions"* and the *2017.3* release. You will also need the free WebPack license.
 
+<br><br><br>
+
 # Download & Install Vivado
 
 The Xilinx Vivado toolchain is 16GB and **may take many hours to download**. 
