@@ -35,12 +35,12 @@ Once downloaded, untar the file and follow the ["Installing Vivado"](#installing
 
 **100MiB initial download, allows you to select specific features -- do this if you're downloading from scratch.**
 
-The online install is called "Linux self-extracting Web Installer". From the download page click through to download the ilinx_Vivado_SDK_2017.3_1005_1_Lin64.tar.gz file (A link is provided below but Xilinx regularly breaks it).
+The online install is called "Linux self-extracting Web Installer". From the download page click through to download the `Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.tar.gz` file (A link is provided below but Xilinx regularly breaks it).
 
  * [Vivado HLx 2017.3: WebPACK and Editions - Linux Self Extracting Web Installer (BIN - 100.61 MB)](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin&akdm=1)
  * MD5 SUM Value: d80a2721483fd5b1a6a77c481f98f988
 
-Unpack this to get a shell script -- Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin, run `chmod +x` the .bin file and follow the ["Installing Vivado"](#installing-vivado) instructions.
+Unpack this to get a shell script -- `Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin`, run `chmod +x` the .bin file and follow the ["Installing Vivado"](#installing-vivado) instructions.
 
 <br><br><br>
 
