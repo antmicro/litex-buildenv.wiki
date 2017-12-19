@@ -1,0 +1,79 @@
+# Xilinx Vivado
+
+For [Series 7 FPGAs](https://www.xilinx.com/support/documentation/selection-guides/7-series-product-selection-guide.pdf) from [Xilinx](https://www.xilinx.com) we currently use the [Xilinx Vivado Design Suite](https://www.xilinx.com/products/design-tools/vivado.html).
+
+Vivado is free as in beer but **not** free as in freedom, this is the only non-FOSS tool used.
+
+We are using "Vivado Design Suite - HLx Editions" and the 2017.3 release. You will also need the free WebPack license.
+
+# Download & Install Vivado
+
+The Xilinx Vivado toolchain is 16GB and **may take many hours to download**. 
+
+## Downloading Vivado
+
+Go to https://www.xilinx.com/support/download.html - click download. 
+
+You will be required to create a free account and log in.
+
+### Option 1 - Offline install
+
+**16GiB download -- do this if you already have a local copy of the file already.**
+
+The offline install is called *"All OS installer Single-File Download"*. From the download page click through to download the Xilinx_Vivado_SDK_2017.3_1005_1.tar.gz file (A link is provided below but Xilinx regularly breaks it).
+
+ * [Vivado HLx 2017.3: All OS installer Single-File Download (TAR/GZIP - 16.23 GB)](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2017.3_1005_1.tar.gz&akdm=1)
+ * MD5 SUM Value: d443f58d703ff691cebc59c2173ae782
+
+Once downloaded, untar the file and follow the "Installing Vivado" instructions, below.
+
+### Option 2 - Linux-only install
+
+**100MiB initial download, allows you to select specific features -- do this if you're downloading from scratch.**
+
+The online install is called "Linux self-extracting Web Installer". From the download page click through to download the ilinx_Vivado_SDK_2017.3_1005_1_Lin64.tar.gz file (A link is provided below but Xilinx regularly breaks it).
+
+ * [Vivado HLx 2017.3: WebPACK and Editions - Linux Self Extracting Web Installer (BIN - 100.61 MB)](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin&akdm=1)
+ * MD5 SUM Value: d80a2721483fd5b1a6a77c481f98f988
+
+Unpack this to get a shell script -- Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin, run `chmod +x` the .bin file and follow the "Installing Vivado" instructions.
+
+## Installing Vivado
+
+Vivado can be installed to any path that has enough free space. 
+
+We recommend not installing as root, to do this you can;
+ * Install to any path owned by you
+ * Create /opt/Xilinx and make it owned by your user via;
+```
+sudo mkdir /opt/Xilinx
+sudo chown $USER:$USER /opt/Xilinx
+```
+If you went with Option 1 - run `xsetup` from the extracted tarball
+If you went with Option 2 - run the .bin file you downloaded
+
+Select "Vivado HL WebPack"  (the free version)
+
+We only need the minimal features -- untick all but the following:
+ * Design Tools / Vivado Design Suite / Vivado
+ * Devices / Production Devices / 7 Series / <all>
+
+## Setting up a license
+
+You will need to create a Xilinx account in order to obtain a license, after you’ve created an account, navigate to the following link: https://www.xilinx.com/member/forms/license-form.html 
+
+You will need to generate the license of type: *Vivado Design Suite: HL WebPACK 2015 and Earlier License*. If you have previously generated a license you should be able to find it somewhere on this page too.
+
+This license will be emailed to you, copy the file to `~/.Xilinx/Xilinx.lic`.
+
+## Ensure the Vivado GUI runs
+
+There should now be an icon for Vivado on your desktop. Regardless, you should ensure that the Vivado GUI runs.
+
+Depending on how you installed it, you can also run it from the command line:
+```bash
+source /opt/Xilinx/Vivado/2017.3/settings64.sh
+vivado
+```
+
+Check you have a valid license: `Help -> Manage License`
