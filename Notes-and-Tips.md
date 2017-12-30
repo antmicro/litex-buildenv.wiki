@@ -14,4 +14,5 @@ Use ipython or bpython (via pip install bpython) for browsing netlist structure
  from targets.netv2.video import SoC
  from platforms.netv2 import Platform
  s=SoC(Platform())
+```
  now you can use dir/completion to nav hierachy via the "s" object. Signals resolve as "signal" and these can be dropped into litescope
