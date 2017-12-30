@@ -10,6 +10,7 @@
 
 ## Digging through the design hierarchy's name space
 Use ipython or bpython (via pip install bpython) for browsing netlist structure
+```python
  from targets.netv2.video import SoC
  from platforms.netv2 import Platform
  s=SoC(Platform())
