@@ -1,5 +1,8 @@
 
  * [[Boards]]
+   * [[Boards - Supported]]
+   * [[Boards - In Progress]]
+   * [[Boards - Proposed]]
 
  * [[Firmware]]
    * [[Bare Metal]]
