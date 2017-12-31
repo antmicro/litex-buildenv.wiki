@@ -12,8 +12,10 @@
    * ? [[NuttX]]
    * ? [[ChibiOS]]
 
- * [[Environment]]
+ * [[Gateware]]
    * [[LiteX]]
+
+ * [[Environment]]
    * [[conda]]
    * [[CI]]
    * [[Toolchains]]
