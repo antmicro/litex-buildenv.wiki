@@ -6,14 +6,25 @@
 
  * [[Firmware]]
    * [[Bare Metal]]
+     * [[HDMI2USB]]
+     * [[Testing]]
    * [[MicroPython]]
    * [[Linux]]
-   * [[HDMI2USB]]
    * ? [[NuttX]]
    * ? [[ChibiOS]]
 
  * [[Gateware]]
    * [[LiteX]]
+   * [[Peripherals]]
+     * [[Storage]]
+     * [[Interface]]
+       * [[PCIe]]
+       * [[USB]]
+       * [[Ethernet]]
+     * [[Expansion]]
+       * [[PMOD]]
+       * [[TOFE]]
+       * [[AXIOM]]
 
  * [[Environment]]
    * [[conda]]
@@ -24,7 +35,6 @@
      * [[Project IceStorm]]
 
  * [[Applications]]
-
 
  * [[Other Topics]]
    * 
