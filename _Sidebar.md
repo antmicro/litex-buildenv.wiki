@@ -8,21 +8,21 @@
    * [[Bare Metal]]
    * [[MicroPython]]
    * [[Linux]]
+   * [[HDMI2USB]]
    * ? [[NuttX]]
    * ? [[ChibiOS]]
 
  * [[Environment]]
-   * [[LiteX]] - Python based HDL
+   * [[LiteX]]
    * [[conda]]
    * [[CI]]
-
    * [[Toolchains]]
      * [[Xilinx Vivado]]
      * [[Xilinx ISE]] 
      * [[Project IceStorm]]
 
  * [[Applications]]
-   * [[HDMI2USB]]
+
 
  * [[Other Topics]]
    * 
