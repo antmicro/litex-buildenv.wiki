@@ -17,6 +17,19 @@ Use ipython or bpython (via pip install bpython) for browsing netlist structure
 ```
  now you can use dir/completion to nav hierachy via the "s" object. Signals resolve as "signal" and these can be dropped into litescope
 
+## Global clocks and resets
+[TODO: these instructions are incomplete, just hints I received from experts but haven't figured out all the "obvious" details yet]
+
+To make a clock global (so you can pull it in submodules without passing it explicitly through the args), you declare a "clock domain"
+
+self.clock_domains.cd_my_clock_domain = ClockDomain()
+and then assign the clk and reset to what you want    # ... not sure how to do that... o_O
+
+In the submodule, you can then use
+
+ClockSignal("my_clock_domain")  # I'm guessing this is the rvalue for the clock?
+ResetSignal("my_clock_domain")
+
 ## Using your own verilog modules
 If you want to use an existing verilog module you've written in a LiteX project, you need to first import it by calling add_source for every file in your module's heirarchy, e.g.
 ```python
