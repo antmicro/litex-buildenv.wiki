@@ -1,5 +1,8 @@
 ...because it's hard to remember all those command lines...
 
+## Conventions
+* All signals are active high by convention, unless indicated by _b or _n suffix.
+
 ## Links
 * Boundary scan SPI repos: https://github.com/jordens/bscan_spi_bitstreams - set of precompiled bitstreams that allow bscan update of SPI flash.
 
