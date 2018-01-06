@@ -44,3 +44,91 @@ Would correspond to this verilog template:
   );
 ```
 The "i_" and "o_" prefixes are automatically added to the beginning of signal names from the verilog template.
+
+## Litescope
+Litescope is the LiteX equivalent of Chipscope ILA. 
+
+Litescope can export its data through several ports: a dedicated UART port (separate from the firmware/CLI port), ethernet, PCI-express...in this example, we assume we've created an additional UART port dedicated to the Litescope interface. This is the slowest method but also the simplest and good for bootstrap debugging. 
+
+You will want to insert these lines inside your top-level .py SoC description file. At the top:
+
+```python
+  from litex.soc.cores import uart                       # these two lines may already be present
+  from litex.soc.cores.uart import UARTWishboneBridge
+
+  from litescope import LiteScopeAnalyzer 
+```
+Then inside your top-level SoC instantiation function:
+
+```python
+class MySoC(BaseSoc):
+    csr_peripherals = {
+        "probably_several_other_peripherals_already", ## you'll have several of these
+        "analyzer",   ## << this line
+    }
+    csr_map_update(BaseSoC.csr_map, csr_peripherals)  ## you probably have this already
+
+    def __init__(self, platform *args, **kwargs):     ## you definitely have this
+       BaseSoC.__init__(self, platform, *args, **kwargs)
+
+       # these two lines add in the debug interface                                                                                                                                                                                                                                          
+       self.submodules.bridge = UARTWishboneBridge(platform.request("debug_serial"), self.clk_freq, baudrate=115200)
+       self.add_wb_master(self.bridge.wishbone)
+
+     ### all of your SoC code here
+
+     ## now connect your analyzer to the signals you want to look at
+     analyzer_signals = [
+            self.hdmi_in0.frame.de,
+            self.crg.rst,
+            self.hdmi_in0.resdetection.valid_i
+        ]
+     self.submodules.analyzer = LiteScopeAnalyzer(analyzer_signals, 1024)  # 1024 is the depth of the analyzer
+
+## add this function to create the analyzer configuration file during compliation
+    def do_exit(self, vns, filename="test/analyzer.csv"):
+        self.analyzer.export_csv(vns, filename)
+```
+After you run "make gateware", there will be a "test" sub-directory in your build/ directory. The test directory will contain an analyzer.csv and a csr.csv file. These configure the host-side drivers for the litescope.
+
+Now in order to engage litescope, you have to start the litex_server:
+
+```Shell
+  litex_server uart /dev/ttyUSB0 115200 &
+```
+This of course assumes you have your UART cable at /dev/ttyUSB0 and connected properly to the board. If it works well, you'll get some output to the effect of:
+
+LiteX remote server
+[CommUART] port: /dev/ttyUSB0 / baudrate: 115200 / tcp port: 1234
+
+You can telnet to this port to confirm it's up and running.
+
+Once the server is running you can run the following script to drive the interface:
+
+```Python
+#!/usr/bin/env python3
+import time
+
+from litex.soc.tools.remote import RemoteClient
+from litescope.software.driver.analyzer import LiteScopeAnalyzerDriver
+
+wb = RemoteClient()
+wb.open()
+
+# # #
+
+analyzer = LiteScopeAnalyzerDriver(wb.regs, "analyzer", debug=True)
+
+analyzer.configure_trigger(cond={"hdmi_in0_frame_de" : 1})  # only include this if you want a trigger condition
+# analyzer.configure_trigger(cond={"foo": 0xa5, "bar":0x5a}) # you can add my conditions by building a "dictionary"
+
+analyzer.configure_subsampler(1)
+analyzer.run(offset=32, length=128)  # controls the "pre-trigger" offset plus length to download for this run, up to the length of the total analyzer config in hardware
+analyzer.wait_done()
+analyzer.upload()
+analyzer.save("dump.vcd")
+
+# # #
+```
+You'll get a "dump.vcd" file which you can view using gtkwave (which you should be able to apt-get install if you don't have it).
+
