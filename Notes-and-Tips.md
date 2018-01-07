@@ -29,6 +29,8 @@ If you want to use a pre-built run, you can just load a checkpoint. Start vivado
 ```Tcl
  open_checkpoint top_route.dcp
 ```
+(there's also a menu option to "open checkpoint" under the File menu)
+
 This will load in the entire design just after place and route and where all the analysis steps get run. From here you can view the graphical flooplan, schematics, and run additional timing/clock interaction reports. 
 
 ## Global clocks and resets
