@@ -161,7 +161,7 @@ analyzer.save("dump.vcd")
 ```
 You'll get a "dump.vcd" file which you can view using gtkwave (which you should be able to apt-get install if you don't have it).
 
-###Setting Litescope Clocks
+### Setting Litescope Clocks
 Check https://github.com/enjoy-digital/litescope/blob/master/litescope/core.py#L199 for arguments to Litescope.
 
 So when instantiating the analyzer, do this:
