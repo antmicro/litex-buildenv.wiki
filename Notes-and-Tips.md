@@ -20,19 +20,29 @@ Use ipython or bpython (via pip install bpython) for browsing netlist structure
 ```
  now you can use dir/completion to nav hierachy via the "s" object. Signals resolve as "signal" and these can be dropped into litescope
 
-## Global clocks and resets
-[TODO: these instructions are incomplete, just hints I received from experts but haven't figured out all the "obvious" details yet]
+## Getting into the Vivado UI
+There's some nice features and sanity checks available in the Vivado UI that LiteX doesn't have. Just because it's all command-line doesn't mean you have to lose this.
 
+Inside your build directory (e.g. build/platform_target_cpu/) there is a "top.tcl" file. This is a script that drives vivado. If you want to e.g. run additional analyses on the automated compilation, you can just comment out the "quit" statement at the end and then run the tcl file, and it'll stop with the UI open. 
+
+If you want to use a pre-built run, you can just load a checkpoint. Start vivado from the build directory and then just type
+```Tcl
+ open_checkpoint top_route.dcp
+```
+This will load in the entire design just after place and route and where all the analysis steps get run. From here you can view the graphical flooplan, schematics, and run additional timing/clock interaction reports. 
+
+## Global clocks and resets
 To make a clock global (so you can pull it in submodules without passing it explicitly through the args), you declare a "clock domain"
 ```Python
-self.clock_domains.cd_my_clock_domain = ClockDomain()
-```
-and then assign the clk and reset to what you want    # ... not sure how to do that... o_O
+ self.clock_domains.cd_george = ClockDomain()
 
+ self.specials += Instance("BUFG", name="george", i_I=georgeunbuf, o_O=self.cd_george.clk)
+ self.specials += AsyncResetSynchronizer(self.cd_george, unsynced_reset_signal) # unsynced_reset_signal is any signal from another clock domain that's to serve as a reset, eg a PLL lock etc
+```
 In the submodule, you can then use
 ```Python
-ClockSignal("my_clock_domain")  # I'm guessing this is the rvalue for the clock?
-ResetSignal("my_clock_domain")
+ self.george_clk = self.ClockSignal("george")  #  use george_clk wherever the clock is needed
+ self.res_george_sync = ResetSignal("george")  # use res_george_sync wherever the reset is needed
 ````
 ## Using your own verilog modules
 If you want to use an existing verilog module you've written in a LiteX project, you need to first import it by calling add_source for every file in your module's heirarchy, e.g.
