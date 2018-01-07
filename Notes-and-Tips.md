@@ -161,3 +161,13 @@ analyzer.save("dump.vcd")
 ```
 You'll get a "dump.vcd" file which you can view using gtkwave (which you should be able to apt-get install if you don't have it).
 
+###Setting Litescope Clocks
+Check https://github.com/enjoy-digital/litescope/blob/master/litescope/core.py#L199 for arguments to Litescope.
+
+So when instantiating the analyzer, do this:
+```Python
+     self.submodules.analyzer = LiteScopeAnalyzer(analyzer_signals, 1024, cd=my_domain, cd_ratio=1) 
+```
+If my_domain is <= sys_clk, cd_ratio = 1; if my_domain is >=sys_clk, cd_ratio=2. The fastest that you can go is 2x sys_clk. 
+
+At least in my design, sys_clk is set to 100MHz, so that would give a max of 200MHz.
