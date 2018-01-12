@@ -32,11 +32,11 @@ hdmi2usb-mode-switch --mode serial
 lsusb sould show: ID 2a19:5442  ??
 
 serial mode ??,
- --flash-gateware will change it to jtag. (i think)
+ --flash-image will change it to jtag. (i think)
 ```
 flash:
 ```
-hdmi2usb-mode-switch --flash-gateware image-gateware+bios+firmware.bin
+hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin
 ```
 
 ## Digilent Atlys
