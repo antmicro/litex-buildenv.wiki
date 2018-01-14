@@ -171,3 +171,26 @@ So when instantiating the analyzer, do this:
 If my_domain is <= sys_clk, cd_ratio = 1; if my_domain is >=sys_clk, cd_ratio=2. The fastest that you can go is 2x sys_clk. 
 
 At least in my design, sys_clk is set to 100MHz, so that would give a max of 200MHz.
+
+## Using Florent's Build Env
+Florent's version of LiteX combines the platform+target files into a single file, along with most of the code you need for a specific FPGA. This makes a lot of sense. 
+
+To bootstrap into the environment, you'll need to cross-compile gcc for lm32 first. Don't clone the gcc source repo. That's a waste of time. Follow [this gcc build guide](https://solarianprogrammer.com/2016/10/07/building-gcc-ubuntu-linux/) up until the point where they say to run configure. Then, run
+```Shell
+  mkdir build && cd build
+  ../configure --target=lm32-elf
+  make
+  sudo make install
+```
+Then you can run florent's "setup.py" script, first by doing setup.py init, then setup.py install
+
+The specific SoC you're working on is in the -soc directory, e.g. [netv2-soc for netv2mvp](https://github.com/enjoy-digital/netv2-soc).
+
+To use bpython3 to try and wade through problems in code, entering is a bit different. Start bpython3 and use these commands:
+```Python
+  bpython3
+  exec(open("./netv2mvp.py").read()
+  platform=Platform()
+  soc=VideoSoc(platform)
+```
+And that will get you to a point where you can browse around in the hierarchy for figuring out what connects to what.
