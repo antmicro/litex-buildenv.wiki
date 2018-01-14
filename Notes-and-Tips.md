@@ -1,5 +1,8 @@
 ...because it's hard to remember all those command lines...
 
+## WTFs
+* If you have a multi-bit signal, the syntax for breaking out individual bits is totally fucked up in Python compared to sane languages. For example, if you have a 30-bit signal[29:0], and you want to split it into three sets of ten, you don't do a=signal[9:0], b=signal[19:10], c=signal[29:20]. Because of the way python reads those indices, you'll end up with a=signal[-1:9], b=signal[9:19], c=signal[19:29] (WHAT THE FUCK PYTHON). Instead, you do a.eq(signal[:10]), b.eq(signal[10:20]), c.eq(signal[20:]). This assumes a, b, and c were declared as Signal(10); if they have different widths and you make a mistake, good luck.
+
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
 
