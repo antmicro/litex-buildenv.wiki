@@ -194,3 +194,7 @@ To use bpython3 to try and wade through problems in code, entering is a bit diff
   soc=VideoSoc(platform)
 ```
 And that will get you to a point where you can browse around in the hierarchy for figuring out what connects to what.
+
+If you get some complaint about the litex environments not being found, go up a dir and run "bpython3 setup.py update" -- this will do some weird magic that maps the libraries into the current version of bpython3 that you're using. This broke a couple times for me because as I updated my python environment something in the library mappings break.
+
+Oh also -- note that if you installed *any* python stuff from within the litex build environment, it "eats" it and keeps it local. So you have to re-install e.g. pip, bpython3 and so forth. 
