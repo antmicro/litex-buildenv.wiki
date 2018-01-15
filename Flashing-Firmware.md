@@ -23,25 +23,13 @@ wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/dow
 chmod u+x download-hdmi2usb-firmware.sh
 PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
-```
-```
-@mithro - what should be here?
+lsusb # should show: ID 2a19:5442  
 
-Get the board into (what state?)
-hdmi2usb-mode-switch --mode serial
-lsusb sould show: ID 2a19:5442  ??
-
-serial mode ??,
- --flash-image will change it to jtag. (i think)
-```
-flash:
-```
 hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin
 ```
 
 ## Digilent Atlys
 
- - @CarlFK to put instructions here
 
 ## Solutions to common problems
 
