@@ -14,7 +14,7 @@ The aim of this project is to make MicroPython run on FPGAs using the [LiteX](//
 
 ## Mailing List
 
-The primary FPGA MicroPython mailing list is [upy-fpga@googlegroups.com](mailto:fupy@googlegroups.com)
+The primary FPGA MicroPython mailing list is [fupy@googlegroups.com](mailto:fupy@googlegroups.com)
 
  * [Join the mailing List](https://groups.google.com/forum/#!forum/fupy/join)
  * [Read the archives](https://groups.google.com/forum/#!forum/fupy)
