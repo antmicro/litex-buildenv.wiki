@@ -34,15 +34,3 @@ hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin
 ## Solutions to common problems
 
 [common-errors](https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/getting-started.md#common-errors)
-
-## Various notes from other Instructions
-
-source /home/juser/HDMI2USB-litex-firmware/scripts/enter-env.sh
-
-```
-sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
-sudo apt install hdmi2usb-mode-switch  hdmi2usb-udev
-git clone https://github.com/timvideos/HDMI2USB-firmware-prebuilt.git  
-cd HDMI2USB-firmware-prebuilt/opsis/firmware/testing
-hdmi2usb-modeswitch --flash-gateware flash.bin
-```
