@@ -24,7 +24,7 @@ The primary FPGA MicroPython mailing list is [upy-fpga@googlegroups.com](mailto:
 The primary FPGA MicroPython chat channel is [#fupy on Freenode](irc://irc.freenode.net/#fupy)
 
  * [Join IRC Chat Channel using Freenode's WebChat](https://webchat.freenode.net/?channels=#fupy)
- * [View the Chat Logs](https://logs.timvideos.us/%2f3upy/)
+ * [View the Chat Logs](https://logs.timvideos.us/fupy/)
  * [Join the Google Hangout Chat](https://hangouts.google.com/group/XXbllGBCohoR3ZJs2)
 
 
