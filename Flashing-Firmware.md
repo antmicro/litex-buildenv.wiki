@@ -24,7 +24,7 @@ PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
 lsusb # should show: ID 2a19:5442  
 
-hdmi2usb-mode-switch --flash-image image-gateware+bios+firmware.bin
+hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware.bin
 ```
 
 ## Digilent Atlys
