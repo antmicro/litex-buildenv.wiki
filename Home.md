@@ -44,4 +44,4 @@ The primary FPGA MicroPython chat channel is [#fupy on Freenode](irc://irc.freen
 These targets don't need any physical hardware and are good for testing / developing.
 
  * [LiteX QEmu emulation]()
- * [Verilator Verilog Simulator]()
+ * [Verilator Verilog Simulator](https://www.veripool.org/wiki/verilator)
