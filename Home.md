@@ -1,6 +1,6 @@
-# MicroPython on FPGAs
+# FPGA MicroPython (FμPy)
 
-Wiki for MicroPython on FPGAs using LiteX / Migen+MiSoC.
+Wiki for FPGA MicroPython (previously called MicroPython on FPGAs) using LiteX / Migen+MiSoC.
 
 * [MicroPython](http://micropython.org/)
 * [FPGA](https://en.wikipedia.org/wiki/Field-programmable_gate_array)
@@ -14,17 +14,17 @@ The aim of this project is to make MicroPython run on FPGAs using the [LiteX] & 
 
 ## Mailing List
 
-The primary MicroPython on FPGA mailing list is [upy-fpga@googlegroups.com](mailto:upy-fpga@googlegroups.com)
+The primary FPGA MicroPython mailing list is [upy-fpga@googlegroups.com](mailto:upy-fpga@googlegroups.com)
 
  * [Join the mailing List](https://groups.google.com/forum/#!forum/upy-fpga/join)
  * [Read the archives](https://groups.google.com/forum/#!forum/upy-fpga)
 
 ## Chat Channel
 
-The primary MicroPython on FPGA chat channel is [#upy-fpga on Freenode](irc://irc.freenode.net/#upy-fpga)
+The primary FPGA MicroPython chat channel is [#fupy on Freenode](irc://irc.freenode.net/#fupy)
 
- * [Join IRC Chat Channel using Freenode's WebChat](https://webchat.freenode.net/?channels=#upy-fpga)
- * [View the Chat Logs](https://logs.timvideos.us/%23upy-fpga/)
+ * [Join IRC Chat Channel using Freenode's WebChat](https://webchat.freenode.net/?channels=#fupy)
+ * [View the Chat Logs](https://logs.timvideos.us/%2f3upy/)
  * [Join the Google Hangout Chat](https://hangouts.google.com/group/XXbllGBCohoR3ZJs2)
 
 
@@ -37,7 +37,7 @@ The primary MicroPython on FPGA chat channel is [#upy-fpga on Freenode](irc://ir
 
  * [MimasV2](http://numato.com/mimas-v2-spartan-6-fpga-development-board-with-ddr-sdram/) - $50 USD, Spartan 6 board with DDR memory.
  
- * Future [MicroPython on FPGA targets are documented in this spreadsheet](https://docs.google.com/spreadsheets/d/10aMU7oPXAhfRbQEVXkMQlRsin2yCkN39B6W1KXiR6d4/edit#gid=0).
+ * Future [FPGA MicroPython targets are documented in this spreadsheet](https://docs.google.com/spreadsheets/d/10aMU7oPXAhfRbQEVXkMQlRsin2yCkN39B6W1KXiR6d4/edit#gid=0).
  
 ## Software Targets
 
