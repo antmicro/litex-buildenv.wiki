@@ -13,8 +13,7 @@ Install hdmi2usb-mode-switch and its dependencies.
 ```
 sudo apt --assume-yes install software-properties-common
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
-sudo apt install hdmi2usb-mode-switch  hdmi2usb-udev
-sudo apt install openocd
+sudo apt install hdmi2usb-mode-switch  
 ```
 Get the stable version:
 ```
