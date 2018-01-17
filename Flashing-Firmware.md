@@ -22,8 +22,6 @@ wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/dow
 chmod u+x download-hdmi2usb-firmware.sh
 PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
 cd firmware/opsis/stable
-lsusb # should show: ID 2a19:5442  
-
 hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware.bin
 ```
 
