@@ -10,6 +10,9 @@ Install hdmi2usb-mode-switch and its dependencies.
 #### Debian Stretch
 
 #### Ubuntu Xenial
+
+> The version of `openocd` in `zesty` and earlier (0.9.0) does not include appropriate patches.  `artful` and later (0.10.0) is fine.
+
 ```
 sudo apt --assume-yes install software-properties-common
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
