@@ -1,0 +1,1 @@
+@xobs to put stuff about how he is running the environment under Windows using the new Bash on Windows stuff.
