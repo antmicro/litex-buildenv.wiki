@@ -15,6 +15,19 @@ To install Xilinx, install an X server.  The preferred server is [MobaXTerm](htt
 
 You will need a terminal client.  We use [Tera Term](http://ttssh2.osdn.jp/).
 
+Install Vivado
+--------------
+
+Litex uses Vivado.  You can do a console-only install, but it's usually easier to use the GUI.
+
+1. Open MobaXTerm
+2. Open bash
+3. run "export DISPLAY=:0"
+4. Follow the Linux instructions.  Your Windows files are stored in /mnt/c/ in case you decide to download Vivado under Windows.
+
+The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado)
+
+
 Install Litex
 -------------
 
