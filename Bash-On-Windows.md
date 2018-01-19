@@ -119,3 +119,26 @@ Mark it as executable:
 ````
 chmod a+x build/conda/bin/openocd
 ````
+
+Setting up TFTP
+---------------
+
+The boards wants to boot from TFTP.  Assign your interface a static address of 192.168.100.100.
+
+Build the tftp image by running "make tftp", and run the tftp server:
+
+````
+make tftp
+cd build/tftp
+tftpd64.exe
+cd ../..
+````
+
+You can now rebuild the firmware by running "make tftp", and the server will automatically pick up changes.
+
+You may want to disable the DHCP server, and modify tftpd64 to only listen on 192.168.100.100.  This can be done in the Settings window.
+
+Connecting via Serial
+---------------------
+
+Tera Term can be used to talk to the board.  Open Tera Term and connect to the COM port.  It shows up as "USB Serial Port".  Set the baudrate to 115200 by going to Setup -> Serial... and changing it to 115200.  Correct the line endings by going Setup -> Terminal... and setting Receive to LF.
