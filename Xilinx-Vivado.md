@@ -76,7 +76,7 @@ This license will be emailed to you, copy the file to `~/.Xilinx/Xilinx.lic`.
 
 <br><br><br>
 
-# Ensure the Vivado GUI runs
+# Ensure the License Works -- Using Vivado GUI
 
 There should now be an icon for Vivado on your desktop. Regardless, you should ensure that the Vivado GUI runs.
 
