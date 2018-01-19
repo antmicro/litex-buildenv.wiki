@@ -15,6 +15,8 @@ To install Xilinx, install an X server.  The preferred server is [MobaXTerm](htt
 
 You will need a terminal client.  We use [Tera Term](http://ttssh2.osdn.jp/).
 
+You will also need a tftp server.  Chocolatey has tftpd64.exe.
+
 Install Vivado
 --------------
 
