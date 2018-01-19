@@ -20,12 +20,9 @@ sudo apt install hdmi2usb-mode-switch
 ```
 Get the stable version:
 ```
-sudo apt install subversion 
-wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/download-hdmi2usb-firmware.sh
-chmod u+x download-hdmi2usb-firmware.sh
-PLATFORM=opsis TRACK=stable ./download-hdmi2usb-firmware.sh
-cd firmware/opsis/stable
-hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware.bin
+wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
+python2 download-prebuilt-firmware.py --platform opsis
+hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
 ```
 
 ## Digilent Atlys
