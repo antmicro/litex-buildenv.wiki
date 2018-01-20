@@ -111,7 +111,7 @@ do
   args="\"\$$nargs\" $args"
   nargs=`expr \$nargs - 1`
 done
-eval exec openocd.exe $args
+eval exec "/mnt/c/Program\\ Files/OpenOCD/bin/openocd.exe" $args
 ````
 
 Mark it as executable:
@@ -142,3 +142,12 @@ Connecting via Serial
 ---------------------
 
 Tera Term can be used to talk to the board.  Open Tera Term and connect to the COM port.  It shows up as "USB Serial Port".  Set the baudrate to 115200 by going to Setup -> Serial... and changing it to 115200.  Correct the line endings by going Setup -> Terminal... and setting Receive to LF.
+
+Running Qemu
+------------
+
+By default, qemu wants to set up a TUN/TAP driver.  It's much easier to just force it to use userspace.  Before running build-qemu.sh, run:
+
+````
+$ export QEMU_NETWORK=user
+````
