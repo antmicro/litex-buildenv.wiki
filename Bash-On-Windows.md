@@ -17,7 +17,7 @@ You will need a terminal client.  We use [Tera Term](http://ttssh2.osdn.jp/).
 
 You will also need a tftp server.  Chocolatey has tftpd64.exe.
 
-openocd is not in Chocolatey, but is required.  Download it from [http://gnutoolchains.com/arm-eabi/openocd/](GNU Toolchains) and manually extract it and set up your PATH variable to point to the bin directory.  We will assume it has been installed to C:\Program Files\OpenOCD\.
+openocd is not in Chocolatey, but is required.  Download it from [GNU Toolchains](http://gnutoolchains.com/arm-eabi/openocd/) and manually extract it and set up your PATH variable to point to the bin directory.  We will assume it has been installed to C:\Program Files\OpenOCD\.
 
 Finally, you will need a tool to modify the USB driver used.  Download the [Visual GDB USB Driver Tool](http://visualgdb.com/UsbDriverTool/).
 
