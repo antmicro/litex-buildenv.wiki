@@ -15,6 +15,8 @@
 * ssh pi@151.217.44.31 -L1234:localhost:1234 -v  # forward port to localhost via ssh
 
 ## Digging through the design hierarchy's name space
+_edit_ -- what you really want is [pycharm](https://www.jetbrains.com/pycharm/). You'll need to make sure it's pointing to python3.5 and also you need to setup the litex paths (using python3 setup.py in the litex directory) but once it's running you can control-click through the object hierarchy.
+
 Use ipython or bpython (via pip install bpython) for browsing netlist structure
 ```python
  from targets.netv2.video import SoC
