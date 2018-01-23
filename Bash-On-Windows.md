@@ -44,13 +44,15 @@ $ export CPU=or1k PLATFORM=arty TARGET=net
 $ ./scripts/download-env.sh
 ````
 
-Currently, you need to download newer versions of the compiler that do not statically link glibc, due to Microsoft not implementing the deprecated vsyscall.
+Currently, you need to download newer versions of the compiler that do not statically link glibc, due to Microsoft not implementing the deprecated vsyscall.  Linux users will need to do this too if they're running a modern kernel that disables this syscall.
 
 ````
 $ bash
 $ export PATH=$PWD/build/conda/bin:$PATH
-$ conda install http://hopper.mithis.com/~tim/gcc-lm32-elf-nostdc-5.4.0-20180118_145621.tar.bz2
-$ conda install ...or1k...
+$ conda install http://hopper.mithis.com/~tim/gcc-or1k-elf-newlib-5.4.0_4334_g9310fdc97ee-20180119_141334.tar.bz2 
+$ conda install http://hopper.mithis.com/~tim/gcc-or1k-elf-nostdc-5.4.0_4334_g9310fdc97ee-20180119_140634.tar.bz2 
+$ conda install http://hopper.mithis.com/~tim/gcc-lm32-elf-newlib-5.4.0-20180119_142101.tar.bz2                   
+$ conda install http://hopper.mithis.com/~tim/gcc-lm32-elf-nostdc-5.4.0-20180118_145621.tar.bz2                   
 ````
 
 Now you can enter the environment:
