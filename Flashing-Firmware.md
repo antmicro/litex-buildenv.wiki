@@ -1,4 +1,4 @@
-This page provides step-by-step instructions on how to install or updating the [HDMI2USB-litex-firmware](https://github.com/timvideos/HDMI2USB-litex-firmware) from the [HDMI2USB prebuilt repository](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) onto your Numato Opsis or Digilent Atlys board.
+This page provides step-by-step instructions on how to update the [HDMI2USB-litex-firmware](https://github.com/timvideos/HDMI2USB-litex-firmware) from the [HDMI2USB prebuilt repository](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) onto your Numato Opsis or Digilent Atlys board.
 
 Currently this is only supported under Linux.
 
@@ -18,15 +18,16 @@ sudo apt --assume-yes install software-properties-common
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
 sudo apt install hdmi2usb-mode-switch  
 ```
+## Digilent Atlys
+```
+sudo apt install vizzini-dkms
+```
 Get the stable version:
 ```
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
 python2 download-prebuilt-firmware.py --platform opsis
 hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
 ```
-
-## Digilent Atlys
-
 
 ## Solutions to common problems
 
