@@ -25,7 +25,7 @@ sudo apt install vizzini-dkms
 Get the stable version:
 ```
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
-python2 download-prebuilt-firmware.py --platform opsis
+python3 download-prebuilt-firmware.py --platform opsis
 hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
 ```
 
