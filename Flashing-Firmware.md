@@ -31,4 +31,14 @@ hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
 
 ## Solutions to common problems
 
+If you see this (which seems to happen 100% of the time now, so it gets listed here)
+```
+DNA = 110000001100000011000000110000001100000011000000110000001 (0x181818181818181)
+```
+Do this, then retry the --flash-image.
+```
+sudo hdmi2usb-mode-switch -v --mode serial
+```
+
+
 [common-errors](https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/getting-started.md#common-errors)
