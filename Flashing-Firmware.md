@@ -39,6 +39,6 @@ Do this, then retry the --flash-image.
 ```
 sudo hdmi2usb-mode-switch -v --mode serial
 ```
-
+Otherwise, here are some links to other known problems and solutions.
 
 [common-errors](https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/getting-started.md#common-errors)
