@@ -6,6 +6,38 @@
 
 ****WTFs Note: Array indices format in LiteX are simply: foo[offset:offset+length] while in VHDL it's foo(offset+length-1 downto offset) or foo[offset+length-1:offset] in Verilog.****
 
+* Assignment of mismatched bit vector widths are according to Verilog's standard. So, if you have some code like this:
+
+```Python
+a = Signal(31)
+b = Signal(16)
+self.comb += a.eq(b)
+```
+
+This just generates the verilog "assign a = b" which kicks the bit vector assignment rules to Verilog's convention; pray your compiler does this correctly. Would be better to generate explicit indices instead of just trusting compilers to DTRT, imnsho.
+
+FYI, Vivado's convention is: 
+* if lvalue is wider than rvalue, then LSB-align rvalue and zero-pad
+* if lvalue is narrower than rvalue, then lvalue gets the LSB's of rvalue
+
+So wire [15:0] a; wire[7:0] b; assign a = b; is implicitly assign a[15:0] = {8'b0, b};
+
+and 
+
+wire [7:0] a; wire[15:0] b; assign a = b; is implicitly assign a[7:0] = b[7:0];
+
+Is this the "correct" convention? I actually don't know, it's hard to find a definitive answer to the question. I tested this by creating simulations in Vivado and running them. There's some noise about some versions of Verilog doing signed number extensions which would not behave the same way in all cases.
+
+* Wow. Clock Domains. Why is this so hard. Anyone who thinks it's a great idea to make clocks domains implied, fuck you. I want my clock domains painfully and repeatedly spelled out because physics.
+
+But ok, here's a cheat sheet for the super-sekrit undocumented clock domain crossing functions in Migen/LiteX:
+
+* Every function (class??) in Python has an implicit clock domain of "sys", which is 100 MHz "by default"
+* If you want other clocks, you need a line like "self.clock_domains.cd_YOURDOMAIN = ClockDomain()" where YOURDOMAIN is the name of your clock domain. There's some magic thing you can do to create a reset synchronizer by including "AsyncResetSynchronizer(self.cd_YOURDOMAIN, RESET_SIGNAL)" where RESET_SIGNAL is your asynchronous (external) reset signal. Later on you can do "ResetSignal("YOURDOMAIN")" to summon the synchronized reset signal in any rvalue.
+* As mentioned above, if you don't specify a clock, it goes into "sys". So the "migen way" is basically don't specify any clocks and then bind it later on using ClockDomainsRenamer(). Assuming you wrote a function FOO just using the ambiguous "self.sync +=" idiom, you can bind all the "self.sync" statements inside FOO to a new domain NEWCLOCKDOMAIN with "bar = ClockDomainsRenamer("NEWCLOCKDOMAIN")(FOO())" and then "self.submodules += bar". Yes, the self.submodules += bar is _critical_; if you forget it migen fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO() (like I said, what the fuck!). "bar" is now your instance of FOO() and you have to pull signals out of bar by drawing out their separate instances. 
+* If you have signals in domain A and you want them in domain CLKWONK, then you use MultiReg(). specifically, "self.specials += MultiReg(a, b, "CLKWONK")". Note the assignment here is a->b, unlike the right-to-left nature of a.eq(b). Whatever. They didn't document it because it's obvious! MultiReg() in this case creates two back to back FF's to cross the clock domains. At least they got that right. 
+* There seems to be some other _really useful_ primitives inside litex's cdc.py with evocative names like "Gearbox", "PulseSynchronizer", and "BusSynchronizer". I'm sure they are super awesome and crazy cool and whoever wrote them was really clever and a totally elegant programmer with maximum hardcore nature but without documentation nobody really cares or will find out about them. So thanks for that!
+
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
 
