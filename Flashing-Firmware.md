@@ -1,6 +1,11 @@
-This page provides step-by-step instructions on how to update the [HDMI2USB-litex-firmware](https://github.com/timvideos/HDMI2USB-litex-firmware) from the [HDMI2USB prebuilt repository](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) onto your Numato Opsis or Digilent Atlys board.
+How to update the [HDMI2USB-litex-firmware](https://github.com/timvideos/HDMI2USB-litex-firmware) from the [HDMI2USB prebuilt repository](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) onto your Numato Opsis or Digilent Atlys board.
 
 Currently this is only supported under Linux.
+
+Required: 
+openocd   0.10.0 
+fxload
+hdmi2usb-mode-switch
 
 ## Numato Opsis
 
@@ -11,8 +16,6 @@ Install hdmi2usb-mode-switch and its dependencies.
 
 #### Ubuntu Xenial
 
-> The version of `openocd` in `zesty` and earlier (0.9.0) does not include appropriate patches.  `artful` and later (0.10.0) is fine.
-
 ```
 sudo apt --assume-yes install software-properties-common
 sudo add-apt-repository --yes --update ppa:timvideos/fpga-support
@@ -20,7 +23,10 @@ sudo apt install hdmi2usb-mode-switch
 ```
 ## Digilent Atlys
 ```
+blacklist xr_usb_serial_common
 sudo apt install vizzini-dkms
+wget https://raw.githubusercontent.com/timvideos/HDMI2USB-firmware-prebuilt/master/archive/master/v0.0.2-81-gd0d3aea/atlys/hdmi2usb/hdmi2usb.hex
+hdmi2usb-mode-switch -v --load-fx2-firmware hdmi2usb.hex
 ```
 Get the stable version:
 ```
