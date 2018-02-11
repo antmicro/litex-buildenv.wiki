@@ -1,14 +1,9 @@
 ...because it's hard to remember all those command lines...
 
 ## WTFs
-* This is the section called WTFs! I'm in a bad mood when I write these notes. As I get over the WTF-ness and confirm that I actually got it right and I'm not missing something else "obvious", these notes will eventually get re-written into dry, "obviously this is self-evident" style documentation. But most stuff is here because I'm like..._really_? That's how it works? So I don't feel comfortable yet committing this as "documentation". It's more "commentary" at the moment. Yes, I find Python confusing and hard! Yes, software engineers will stare at you like you're stupid for saying that, and try to convince you that really, if you're a good software engineer, you like and "get" Python! (Don't worry, you're not alone)
+* Array indices in Python are foo[offset:offset+length]. So if you want to select the bottom 10 bits of a signal, you do a[:10] instead of a[9:0] (an empty spot has implicit meaning in Python it seems). The next 10 bits is b[10:20], instead of b[19:10]. You can't "reverse" MSB/LSB in Python like you can in Verilog by changing the index order in the brackets. 
 
-* If you have a multi-bit signal, the syntax for breaking out individual bits is totally fucked up in Python compared to sane languages. For example, if you have a 30-bit signal[29:0], and you want to split it into three sets of ten, you don't do a.eq(signal[9:0]), b.eq(signal[19:10]), c.eq(signal[29:20]). Because of the way python reads those indices, you'll end up with verilog that's a=signal[-1:9], b=signal[9:19], c=signal[19:29] (WHAT THE FUCK PYTHON). Instead, you do a.eq(signal[:10]), b.eq(signal[10:20]), c.eq(signal[20:]). This assumes a, b, and c were declared as Signal(10); if they have different widths and you make a mistake, good luck.
-* Someone finally explained to me that in python, array indices in square brackets do not refer to specific indices, the format is [offset:length]. WTF. This explains the previous bullet point, but it would have been really good for someone to point this out to me before I started trying to code in this god forbidden language.
-
-****WTFs Note: Array indices format in LiteX are simply: foo[offset:offset+length] while in VHDL it's foo(offset+length-1 downto offset) or foo[offset+length-1:offset] in Verilog.****
-
-* Assignment of mismatched bit vector widths are according to Verilog's standard. So, if you have some code like this:
+* Mismatches in bit vector lengths is kicked down the road to Verilog. So, 
 
 ```Python
 a = Signal(31)
@@ -16,9 +11,11 @@ b = Signal(16)
 self.comb += a.eq(b)
 ```
 
-This just generates the verilog "assign a = b" which kicks the bit vector assignment rules to Verilog's convention; pray your compiler does this correctly. Would be better to generate explicit indices instead of just trusting compilers to DTRT, imnsho.
+Just generates the verilog "assign a = b".
 
-FYI, Vivado's convention is: 
+It's best to confirm if the compiler does what you think it does in this case. There is a spec but there are extensions that can, for example, allow for signed numbers. 
+
+Confirmed that Vivado's convention is: 
 * if lvalue is wider than rvalue, then LSB-align rvalue and zero-pad
 * if lvalue is narrower than rvalue, then lvalue gets the LSB's of rvalue
 
@@ -28,17 +25,37 @@ and
 
 wire [7:0] a; wire[15:0] b; assign a = b; is implicitly assign a[7:0] = b[7:0];
 
-Is this the "correct" convention? I actually don't know, it's hard to find a definitive answer to the question. I tested this by creating simulations in Vivado and running them. There's some noise about some versions of Verilog doing signed number extensions which would not behave the same way in all cases.
+* Clock domains. The "migen way" is to late-bind clock domain definitions. If you don't mind it, it defaults to "sys". Otherwise, you use clock domain renamers to bind the clock domains of modules. 
 
-* Wow. Clock Domains. Why is this so hard. Anyone who thinks it's a great idea to make clocks domains implied, fuck you. I want my clock domains painfully and repeatedly spelled out because physics.
-
-But ok, here's a cheat sheet for the super-sekrit undocumented clock domain crossing functions in Migen/LiteX:
+I haven't found good docs on the clock domain crossing functions. Based on some test code I ran and an attempt to read the very difficult Python code:
 
 * Every function (class??) in Python has an implicit clock domain of "sys", which is 100 MHz "by default"
 * If you want other clocks, you need a line like "self.clock_domains.cd_YOURDOMAIN = ClockDomain()" where YOURDOMAIN is the name of your clock domain. There's some magic thing you can do to create a reset synchronizer by including "AsyncResetSynchronizer(self.cd_YOURDOMAIN, RESET_SIGNAL)" where RESET_SIGNAL is your asynchronous (external) reset signal. Later on you can do "ResetSignal("YOURDOMAIN")" to summon the synchronized reset signal in any rvalue.
-* As mentioned above, if you don't specify a clock, it goes into "sys". So the "migen way" is basically don't specify any clocks and then bind it later on using ClockDomainsRenamer(). Assuming you wrote a function FOO just using the ambiguous "self.sync +=" idiom, you can bind all the "self.sync" statements inside FOO to a new domain NEWCLOCKDOMAIN with "bar = ClockDomainsRenamer("NEWCLOCKDOMAIN")(FOO())" and then "self.submodules += bar". Yes, the self.submodules += bar is _critical_; if you forget it migen **silently** fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO() (like I said, what the fuck! I haven't figured out why some things are self.submodule += and while some things are self.name = bar or name = bar, seems to have to do with scoping rules which is probably incredibly blindly obvious to native Python programmers but terribly opaque to lowly hardware toads). "bar" is now your instance of FOO() and you have to pull signals out of bar by using the "." to pull out their...instance? I can't keep track of what the term is. Something that good, professional software engineers all know and quiz each other on at job interviews and pat themselves on the back for being clever about knowing it and snicker at people who don't. 
-* If you have signals in domain A and you want them in domain CLKWONK, then you use MultiReg(). specifically, "self.specials += MultiReg(a, b, "CLKWONK")". Note the assignment here is a->b, unlike the right-to-left nature of a.eq(b). Whatever. They didn't document it because it's obvious! MultiReg() in this case creates two back to back FF's to cross the clock domains. At least they got that right. 
-* There seems to be some other _really useful_ primitives inside litex's cdc.py with evocative names like "Gearbox", "PulseSynchronizer", "ElasticBuffer", and "BusSynchronizer". I'm sure they are super awesome and crazy cool and whoever wrote them was really clever and a totally elegant programmer with maximum hardcore nature but without documentation nobody really cares or will find out about them. So thanks for that!
+* Late-bind clock domains using ClockDomainsRenamer(). Assuming you wrote a function FOO just using the ambiguous "self.sync +=" idiom, you can bind all the "self.sync" statements inside FOO to a new domain NEWCLOCKDOMAIN with "bar = ClockDomainsRenamer("NEWCLOCKDOMAIN")(FOO())" and then "self.submodules += bar". 
+
+The self.submodules += bar is _critical_; if you forget it migen **silently** fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO().
+
+"bar" is now your instance of FOO() and you have to pull signals out of bar by using the "." notation to reference the signal instances within the bar object.
+
+* Still trying to figure out why some things are self.submodule += and while some things are self.name = bar or name = bar, seems to have to do with scoping rules and a lot of .. implicit stuff that's probably obvious to a Python programmer but totally opaque to me. 
+
+* If you have signals in domain A and you want them in domain CLKWONK, then you use MultiReg(). specifically, "self.specials += MultiReg(a, b, "CLKWONK")". Note the assignment here is a->b, unlike the right-to-left nature of a.eq(b). MultiReg() in this case creates two back to back FF's to cross the clock domains.
+
+* There seems to be some other _really useful_ primitives inside litex's cdc.py with evocative names like "Gearbox", "PulseSynchronizer", "ElasticBuffer", and "BusSynchronizer". I wish someone would tell me what they did and how to use them. Like a datasheet, or some sort of documentation like that. 
+
+* Here's an example of the kind of documentation you can expect (from litex/soc/interconnect/csr.py):
+```Python
+    write_from_dev : bool
+        Allow the design to update the CSRStorage value.
+        *Warning*: The atomicity of reads by the CPU is not guaranteed.
+
+    alignment_bits : int
+        ???
+
+    name : string
+        Provide (or override the name) of the ``CSRStatus`` register.
+```
+It's actually kind of critical to know how they treat alignment bits, because I have a lot of bugs where the firmware is jamming in words when the registers expect bytes, and vice versa. The convention is not fixed and if you don't write your code carefully you can even get into CSRs that are implicitly aligned to for example cache-line or burst-width boundaries which is terribly non-obvious. 
 
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
