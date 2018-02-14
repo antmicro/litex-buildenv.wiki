@@ -32,6 +32,16 @@ I haven't found good docs on the clock domain crossing functions. Based on some 
 * Every function (class??) in Python has an implicit clock domain of "sys", which is 100 MHz "by default"
 * If you want other clocks, you need a line like "self.clock_domains.cd_YOURDOMAIN = ClockDomain()" where YOURDOMAIN is the name of your clock domain. There's some magic thing you can do to create a reset synchronizer by including "AsyncResetSynchronizer(self.cd_YOURDOMAIN, RESET_SIGNAL)" where RESET_SIGNAL is your asynchronous (external) reset signal. Later on you can do "ResetSignal("YOURDOMAIN")" to summon the synchronized reset signal in any rvalue.
 * Late-bind clock domains using ClockDomainsRenamer(). Assuming you wrote a function FOO just using the ambiguous "self.sync +=" idiom, you can bind all the "self.sync" statements inside FOO to a new domain NEWCLOCKDOMAIN with "bar = ClockDomainsRenamer("NEWCLOCKDOMAIN")(FOO())" and then "self.submodules += bar". 
+* If you have more than one domain to rename within a function, use a dictionary:
+```Python
+        def _to_hdmi_in0_pix(m):
+            return  ClockDomainsRenamer(
+                {"pix_o": "hdmi_in0_pix_o",        # format seems to be "old name" : "new name"
+                 "pix5x_o": "hdmi_in0_pix5x_o"}
+                )(m)
+
+        self.submodules.hdmi_out0_clk_gen = _to_hdmi_in0_pix(hdmi_out0_clk_gen)
+```
 
 The self.submodules += bar is _critical_; if you forget it migen **silently** fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO().
 
