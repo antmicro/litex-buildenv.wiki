@@ -1,7 +1,9 @@
 ...because it's hard to remember all those command lines...
 
 ## WTFs
-* Array indices in Python are foo[offset:offset+length]. So if you want to select the bottom 10 bits of a signal, you do a[:10] instead of a[9:0] (an empty spot has implicit meaning in Python it seems). The next 10 bits is b[10:20], instead of b[19:10]. You can't "reverse" MSB/LSB in Python like you can in Verilog by changing the index order in the brackets. 
+* Array indices in Python are foo[offset:offset+length]. So if you want to select the bottom 10 bits of a signal, you do a[:10] instead of a[9:0] (an empty spot has implicit meaning in Python it seems). The next 10 bits is b[10:20], instead of b[19:10]. You can't "reverse" MSB/LSB in Python like you can in Verilog by changing the index order in the brackets.
+   * FYI - This is the standard Python "slicing" syntax - https://www.pythoncentral.io/how-to-slice-listsarrays-and-tuples-in-python/
+
 
 * Mismatches in bit vector lengths is kicked down the road to Verilog. So, 
 
@@ -24,6 +26,8 @@ So wire [15:0] a; wire[7:0] b; assign a = b; is implicitly assign a[15:0] = {8'b
 and 
 
 wire [7:0] a; wire[15:0] b; assign a = b; is implicitly assign a[7:0] = b[7:0];
+
+  * Bug open here -> https://github.com/m-labs/migen/issues/102
 
 * Clock domains. The "migen way" is to late-bind clock domain definitions. If you don't mind it, it defaults to "sys". Otherwise, you use clock domain renamers to bind the clock domains of modules. 
 
