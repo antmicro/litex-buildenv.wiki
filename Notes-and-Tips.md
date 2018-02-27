@@ -271,3 +271,81 @@ And that will get you to a point where you can browse around in the hierarchy fo
 If you get some complaint about the litex environments not being found, go up a dir and run "bpython3 setup.py update" -- this will do some weird magic that maps the libraries into the current version of bpython3 that you're using. This broke a couple times for me because as I updated my python environment something in the library mappings break.
 
 Oh also -- note that if you installed *any* python stuff from within the litex build environment, it "eats" it and keeps it local. So you have to re-install e.g. pip, bpython3 and so forth. 
+
+## Debugging when the CPU is wedged
+
+The litescope analyzer discussed above is great until the CPU stops responding. 
+
+This git repo: https://github.com/bunnie/netv2-soc/tree/lm32-debug-example
+
+Gives an example of how to connect a scope that doesn't rely on the CPU. 
+
+The first step is to do a "manual" instantiation of litescope, using the following idiom:
+
+```Python
+# litescope
+litescope_serial = platform.request("serial", 1)
+litescope_bus = Signal(128)
+litescope_i = Signal(16)
+litescope_o = Signal(16)
+self.specials += [
+		  Instance("litescope",
+			   i_clock=ClockSignal(),
+			   i_reset=ResetSignal(),
+			   i_serial_rx=litescope_serial.rx,
+			   o_serial_tx=litescope_serial.tx,
+			   i_bus=litescope_bus,
+			   i_i=litescope_i,
+			   o_o=litescope_o
+			   )
+			  ]
+platform.add_source(os.path.join("litescope", "litescope.v"))
+
+# litescope test
+self.comb += [
+	      litescope_bus.eq(0x12345678ABCFEF),
+			      platform.request("user_led", 1).eq(litescope_o[0]),
+			      platform.request("user_led", 2).eq(litescope_o[1]),
+			      litescope_i.eq(0x5AA5)
+			      ]
+```
+
+This basically pulls in a Verilog version of litescope. To build the verilog litescope, you need to run "build.py" located here: https://github.com/bunnie/netv2-soc/blob/lm32-debug-example/litescope/build.py
+
+Once you run this script a litescope.v file, analyzer.csv and csr.csv files will be made for you.
+
+The configuration in this example gives you a 128-bit bus to monitor, plus 16 I/Os controllable via CSRs. You would use the I/Os to, for example, stimulate or monitor signal status using an external Python script running on the host via the UART bridge. I don't know how to do this yet, I just know that's why it's there.
+
+If you can connect to the signals using the Python/litex idioms, then great. However, I was unable to find any way to hook directly into the lm32's signals. In particular, I wanted to grab an I-cache trace at the moment a certain interrupt is triggered. This example does that. 
+
+In order to do this, run the master script that generates the top.v file. It'll start invoking Vivado on it; just break out of that build. 
+
+Edit the top.v file, and look for the line where the litescope signals get assigned. You can just search for the "magic number" it's hard-coded to in the Python file. Once you've done that, you need to hook up the LM32's signals. I've left an example of this here:
+
+https://github.com/bunnie/netv2-soc/blob/lm32-debug-example/litescope/build.py#L79
+
+Basically, the LM32 has an I-bus and a D-bus. You have to monitor the two individually; I only have enough signals to really watch the I-bus address, I-bus data, interrupt vector, the handshaking bits to Wishbone, and also 24 bits of DMA address (which I'm watching just to make sure we're not clobbering CPU code space). This is enough anyways to get the instruction traces out. 
+
+Drop into the build directory, and then fire up Vivado, and run "source top.tcl". This should cause the full compile to run, with the UI present, until the "quit" line is called at the end and Vivado exits automatically (you can edit out the terminating quit command if you want to use the Vivado UI some more to post-mortem stuff). 
+
+You now have a top.bit file which has litescope connected to the CPU. 
+
+To analyze, you use the same commands as above (litex_server uart /dev/ttyUSB0 3000000) (oh btw did I mention 115200 baud is slow, and FTDIs suport 3Mbps), and then python3 ./test_analyzer.py. 
+
+The only significant deviation of this from the prior methodology is triggering. Because the signal structure isn't there, you have to figure out which bit of the 128 you want to trigger on. This is why in the Verilog I was very meticulous to specify all my bit-widths for every signal, even though I could have left them implicit and got the same result. 
+
+Below is an example of how the trigger condition is specified.
+```Python
+#analyzer.configure_trigger(cond={"hdmi_in1_interrupt" : 1})  # this idiom can't work
+t = getattr(analyzer, "frontend_trigger_value")  # instead we define trigger & mask manually
+m = getattr(analyzer, "frontend_trigger_mask")
+t.write(0x80000000000000000)
+m.write(0x80000000000000000)
+```
+With this, I was able to capture the instruction trace that was run upon interrupt.
+
+Also handy:
+```Shell
+lm32-elf-objdump -D firmware.elf
+```
+Creates a disassembled version of your firmware file, which you can use to help figure out what code your CPU is running based on the fetch addresses. You of course need to have built the lm32-gcc package, which is a standard prerequisite for Florent's environment but not for Tim's Litex variant.
