@@ -23,8 +23,14 @@ sudo apt install hdmi2usb-mode-switch
 ```
 ## Digilent Atlys
 ```
-blacklist xr_usb_serial_common
+# Stretch: 
+wget https://launchpad.net/~timvideos/+archive/ubuntu/fpga-support/+files/vizzini-dkms_1.0.0-5~ppa3~ubuntu14.04_all.deb
+sudo dpkg -i vizzini-dkms_1.0.0-5~ppa3~ubuntu14.04_all.deb
+
+# Trusty:
 sudo apt install vizzini-dkms
+
+blacklist xr_usb_serial_common
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-firmware-prebuilt/master/archive/master/v0.0.2-81-gd0d3aea/atlys/hdmi2usb/hdmi2usb.hex
 hdmi2usb-mode-switch -v --load-fx2-firmware hdmi2usb.hex
 ```
