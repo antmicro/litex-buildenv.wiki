@@ -13,7 +13,9 @@ To upgrade the firmware to a stable version:
 
 Install hdmi2usb-mode-switch and its dependencies.  
 #### Debian Stretch
-
+```
+sudo apt install hdmi2usb-mode-switch/stretch-backports
+```
 #### Ubuntu Xenial
 
 ```
