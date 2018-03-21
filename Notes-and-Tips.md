@@ -1,6 +1,14 @@
 ...because it's hard to remember all those command lines...
 
 ## WTFs
+* **massive WTF warning**: migen does not deterministically generate code!! You are not going crazy!! Running the exact same script twice can and will produce different netlists. This is because Python has non-deterministic iteration order of dictionaries/sets, which seems to occasionally trigger edge-case bugs (in my case, some CSR connections were being eliminated randomly). The work around seems to be to use "PYTHONHASHSEED". My fix is to put at the top of main this check:
+```Python.
+if os.environ['PYTHONHASHSEED'] != "0":
+  print( "PYTHONHASHSEED must be 0 for deterministic compilation results; aborting" )
+  exit()
+```
+If your goal is to do "production-grade" hardware which includes customer support patches that don't involve extensively re-validating every single corner case, you'll want this check. __This also means you shouldn't use migen to generate hard-coded security keys to be embedded in your verilog netlist__. But I'd rather have a deterministic CSR space, especially when my application doesn't require random number generation.
+
 * If your video comes out "semi-backwards", try using the parameter "reverse=True" when requesting the DRAM port on either the read or write side (but not both). "semi-backwards" means, the overall scan order is correct, but every 16 or so pixels is scanned in reverse order. Basically what's happening is the memory wants to do a 256-bit burst transaction, and the order in which the smaller pixel data is piled into the burst packet is reversed by one side or the other.
 
 * Array indices in Python are foo[offset:offset+length]. So if you want to select the bottom 10 bits of a signal, you do a[:10] instead of a[9:0] (an empty spot has implicit meaning in Python it seems). The next 10 bits is b[10:20], instead of b[19:10]. You can't "reverse" MSB/LSB in Python like you can in Verilog by changing the index order in the brackets.
