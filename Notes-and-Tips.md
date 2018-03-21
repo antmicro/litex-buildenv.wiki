@@ -86,7 +86,8 @@ It's actually kind of critical to know how they treat alignment bits, because I 
 
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
-* Streams: outside the module, a source of the module is where the data comes from, sink is where the data goes
+* Streams: "outside the module, a source of the module is where the data comes from, sink is where the data goes"
+* Valid/first/last/data are master->slave; ready is slave->master. This is handled by the "connect" function.
 * A stream without any special modifiers degenerates to simply a self.comb += statement. Has to have modifiers glommed onto it, e.g. sink.AsyncFIFO() to incorporate some logic into that stream
 
 ## Links
