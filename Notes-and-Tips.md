@@ -42,7 +42,20 @@ wire [7:0] a; wire[15:0] b; assign a = b; is implicitly assign a[7:0] = b[7:0];
 
   * Bug open here -> https://github.com/m-labs/migen/issues/102
 
-* Clock domains. The "migen way" is to late-bind clock domain definitions. If you don't mind it, it defaults to "sys". Otherwise, you use clock domain renamers to bind the clock domains of modules. 
+* Clock domains. The "migen way" is to late-bind clock domain definitions. If you just use self.sync += with no modifiers inside a function, all the synchronous blocks are bound to "sys" clock. This seems to be the preferred way to code a module that's all in one clock domain, and then on instantiating the module use ClockDomainRenamer() to bind the clock, e.g.:
+
+```Python
+class MySingleDomainBlock(Module):
+  def __init__(self):
+     self.sync += [  # no spec on sync, so "defaults" to "sys"
+        # put synchronous logic here
+     ]
+
+class MyMultiDomainBlock(Module):
+  def __init__(self):
+     self.submodules.blockA = blockA = ClockDomainsRenamer("clkA")( MySingleDomainBlock() ) # maps sys -> clkA
+     self.submodules.blockB = blockB = ClockDomainsRenamer("clkB")( MySingleDomainBlock() ) # maps sys -> clkB
+```
 
 I haven't found good docs on the clock domain crossing functions. Based on some test code I ran and an attempt to read the very difficult Python code:
 
@@ -59,6 +72,7 @@ I haven't found good docs on the clock domain crossing functions. Based on some 
 
         self.submodules.hdmi_out0_clk_gen = _to_hdmi_in0_pix(hdmi_out0_clk_gen)
 ```
+In fact, it seems that when you just pass a single argument to ClockDomainsRenamer, it's shorthand that's expanded to a dictionary of {"sys" : single_argument} before the function proceeds.
 
 The self.submodules += bar is _critical_; if you forget it migen **silently** fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO().
 
