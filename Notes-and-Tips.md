@@ -181,6 +181,7 @@ Later on, you'll want to assign the signals to just the right blocks, with some 
             initiator.source.connect(timing.sink, keep=list_signals(frame_parameter_layout)),
             initiator.source.connect(dma.sink, keep=list_signals(frame_dma_layout)),
         ]
+```
 The "keep" parameter allows you to pick a subset of a stream and assign it to another stream.  The opposite function, "omit" is also available. 
 
 The way the .connect() algorithm seems to work is:
