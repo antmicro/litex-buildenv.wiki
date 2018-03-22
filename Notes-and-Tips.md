@@ -84,6 +84,57 @@ The self.submodules += bar is _critical_; if you forget it migen **silently** fa
 ```
 It's actually kind of critical to know how they treat alignment bits, because I have a lot of bugs where the firmware is jamming in words when the registers expect bytes, and vice versa. The convention is not fixed and if you don't write your code carefully you can even get into CSRs that are implicitly aligned to for example cache-line or burst-width boundaries which is terribly non-obvious. 
 
+## Streams & records
+It seems there is almost no documentation on streams and records in the migen 0.5 manual. Here's what I've managed to piece together.
+
+A record is a bundle of named signals of various sizes. An example is
+```Python
+  my_record = [
+      ("data", 32),
+      ("address", 20)
+  ]
+```
+These can be used as templates for payloads on streams.
+
+Streams, in their most basic form, is basically a way to connect records together quickly without having to e.g. build an iterator that goes through all the elements in a record and do a self.comb += thing. 
+
+A design pattern you'll often see in litex code is a module being instantiated with few if no arguments and a "sink" and "source":
+```Python
+class TimingGenerator(Module):
+    def __init__(self):
+        self.sink = sink = stream.Endpoint(frame_parameter_layout)
+        self.source = source = stream.Endpoint(frame_timing_layout)
+```
+When you see this:
+* "sinks" are the inputs to the module
+* "sources" are the outputs of the module
+So in the example above, the frame_parameter_layout record is a bunch of signals that you would use to define a frame: hsync width, vsync width, hactive, vactive, etc. These are the inputs to the Timing Generator. The frame_timing_layout is a bunch of signals that are the timing for a frame: the actual hsync, vsync, and de. These are the outputs of the Timing Generator.
+
+One gripe I have about this is that you're basically stuck with a typeless interface with little if no documentation or enforcement of what the parameters should be. It's flexible, but basically, it's the wild west in terms of hooking stuff up.
+
+Streams have a set of implicit signals that seem to go along with them:
+* valid - master->slave signal indicating everything else has meaning
+* ready - slave->master signal for flow control
+* first - master->slave pulsed on the first element of a stream
+* last - maser->slave pulsed on the last element of a stream
+* payload - master->slave "data" -- so this is what your stream-defining record (argument of stream.Endpoint) is bound to
+
+The role of master and slave is not determined until you use the .connect() call. The convention is
+```Python
+  self.comb += master.connect(slave)
+```
+Don't forget the "self.comb +=" -- migen is perfectly happy to run master.connect(slave) and not throw an error, but it also doesn't generate anything in the netlist. 
+
+Also, the /names/ are arbitrary, so you could reverse the statement to slave.connect(master) and that's valid, just the slave is now the actual master. Confusing, right? Why would you want to do this?
+
+It's because "sink" are the "inputs" to a module, "source" are the "outputs" of a module. If you're inside the module, you might want to connect input to output, so sink.connect(source). But if you're outside the module and connecting two blocks together that are using streams to talk to each other, you'd do something more like foo.source.connect(bar.sink), connecting the output of foo to the input of bar.
+
+Finally, note that you don't have to use the out of band signals in a stream. I've seen code that doesn't bind/use the first/last bits. It's "up to you" how you want to use it.
+
+TODO:
+* write up AsyncFIFO instantiations
+* write up the "keep" signal trick
+
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
 * Streams: "outside the module, a source of the module is where the data comes from, sink is where the data goes"
