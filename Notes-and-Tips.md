@@ -96,7 +96,7 @@ A record is a bundle of named signals of various sizes. An example is
 ```
 These can be used as templates for payloads on streams. Directionality of signals within a record isn't established until you attempt to do a .connect() or .eq() operator, and every signal can have its own direction, and directions can be different in different instances depending upon how you ultimately connected the elements in the record. Flexible. But confusing.
 
-Streams, in their most basic form, is basically a way to connect records together quickly without having to e.g. build an iterator that goes through all the elements in a record and do a self.comb += thing. 
+Streams, in their most basic form, is basically a way to connect records together quickly without having to e.g. build an iterator that goes through all the elements in a record and do a self.comb += thing. They also imply the presence of some handshaking signals that you are free to ignore if you don't need them.
 
 A design pattern you'll often see in litex code is a module being instantiated with few if no arguments and a "sink" and "source":
 ```Python
@@ -104,6 +104,25 @@ class TimingGenerator(Module):
     def __init__(self):
         self.sink = sink = stream.Endpoint(frame_parameter_layout)
         self.source = source = stream.Endpoint(frame_timing_layout)
+        # body of code...
+
+# the parameter records are often in another file. For example, these were in common.py:
+frame_parameter_layout = [
+    ("hres",        hbits),
+    ("hsync_start", hbits),
+    ("hsync_end",   hbits),
+    ("hscan",       hbits),
+    ("vres",        vbits),
+    ("vsync_start", vbits),
+    ("vsync_end",   vbits),
+    ("vscan",       vbits)
+]
+
+frame_timing_layout = [
+    ("hsync", 1),
+    ("vsync", 1),
+    ("de",    1)
+]
 ```
 When you see this:
 * "sinks" are the inputs to the module
@@ -112,28 +131,67 @@ So in the example above, the frame_parameter_layout record is a bunch of signals
 
 One gripe I have about this is that you're basically stuck with a typeless interface with little if no documentation or enforcement of what the parameters should be. It's flexible, but basically, it's the wild west in terms of hooking stuff up.
 
-Streams have a set of implicit signals that seem to go along with them:
+### Stream formats
+Streams have a set of implicit signals (I think it's implemented as a record itself) that seem to go along with them:
 * valid - master->slave signal indicating everything else has meaning
 * ready - slave->master signal for flow control
 * first - master->slave pulsed on the first element of a stream
 * last - maser->slave pulsed on the last element of a stream
-* payload - master->slave "data" -- so this is what your stream-defining record (argument of stream.Endpoint) is bound to
+* payload - master->slave "data" -- so this is the binding point for the stream-defining record (argument of stream.Endpoint) 
 
 The role of master and slave is not determined until you use the .connect() call. The convention is
 ```Python
   self.comb += master.connect(slave)
 ```
-Don't forget the "self.comb +=" -- migen is perfectly happy to run master.connect(slave) and not throw an error, but it also doesn't generate anything in the netlist. 
+Don't forget the "self.comb +=" -- migen is perfectly happy to run master.connect(slave) and not throw an error, but it also doesn't generate anything in the netlist, and all the signals will just be initialized to zero and stay that way.
 
 Also, the /names/ are arbitrary, so you could reverse the statement to slave.connect(master) and that's valid, just the slave is now the actual master. Confusing, right? Why would you want to do this?
 
 It's because "sink" are the "inputs" to a module, "source" are the "outputs" of a module. If you're inside the module, you might want to connect input to output, so sink.connect(source). But if you're outside the module and connecting two blocks together that are using streams to talk to each other, you'd do something more like foo.source.connect(bar.sink), connecting the output of foo to the input of bar.
 
-Finally, note that you don't have to use the out of band signals in a stream. I've seen code that doesn't bind/use the first/last bits. It's "up to you" how you want to use it.
+Finally, note that you don't have to use the out of band signals in a stream. I've seen code that doesn't bind/use the first/last bits, ignore the ready signal, tie valid to 1, etc. It's "up to you" how you want to use it.
 
-TODO:
-* write up AsyncFIFO instantiations
-* write up the "keep" signal trick
+### Connecting, Splitting, and Merging Streams
+Because streams are used to pass parameters between modules, there's situations where maybe you don't want all the items in a stream to be mapped. One example is if you have a module that represents the CSR register bank to configure your entire block, but there's many modules within your block that want different bits of the CSR. You could make a CSR block for each module, but I think they don't do this because it clutters the name space at the firmware level, and maybe there's some issue with merging CSR lists within a module. Anyways, here's an example:
+```Python
+class Initiator(Module, AutoCSR):
+    def __init__(self, cd):
+        self.source = stream.Endpoint(frame_parameter_layout +
+                                      frame_dma_layout)
+```
+Here a function called "Initiator" embodies the interface between the sys-clk domain registers and the pix-clk domain frame signals. Inside you've got an async fifo that crosses the clock boundary along with a mechanism that seems to queue frame changes so that new updates to the frame parameters only get loaded after the end of every frame. So it makes sense to bundle up both the DMA and frame parameters together. The "source" (output) of the Initiator is thus described by "adding" the two records together (this merges the arrays). 
+
+Later on, you'll want to assign the signals to just the right blocks, with some code that looks like this:
+```Python
+        self.comb += [
+            initiator.source.connect(timing.sink, keep=list_signals(frame_parameter_layout)),
+            initiator.source.connect(dma.sink, keep=list_signals(frame_dma_layout)),
+        ]
+The "keep" parameter allows you to pick a subset of a stream and assign it to another stream.  The opposite function, "omit" is also available. 
+
+The way the .connect() algorithm seems to work is:
+* If no keep/omit specified, take the entire stream record (including implicit signals valid, ready, etc.) and wire them up according to the master/slave "direction" rules (not, sure, but it seems maybe there's a third field in a record where you could specify a direction? -- the implementation seems to summon that somehow)
+* If keep is specified, it keeps *just* the signals in the record, tossing out the implicits (valid, ready, etc.)
+* If omit is specified, it tosses out *just* the signals in the record, keeping the implicits
+
+### Decorating Streams
+A stream defaults to just being a wire (with some handshaking signals, but the signals only have meaning based on what the master and slave actually do with them -- e.g. unenforced convention). These are managed by just creating stream.Endpoint().
+
+However, you can also use stream.AsyncFIFO(), for example, and it also looks like there are upconverters, downconverters, sync FIFOs and stride converters as part of the stream package. There's no docs on any of these, but for the one variant I've actually looked at, stream.AsyncFIFO(), it looks like the design pattern is something like this:
+```Python
+        cdc = stream.AsyncFIFO(record_layout, depth)
+        cdc = ClockDomainsRenamer({"write": "source_clock_domain",
+                                   "read": "destination_clock_domain"})(cdc)
+        self.submodules += cdc
+        
+        self.comb += [
+           cdc.sink.connect( input_from_source, omit="valid" )  # break out valid so you can control it down below
+           cdc.source.connect( output_to_dest )
+
+           cdc.sink.valid.eq( enable_signal )  # some enable_signal to indicate when new values are coming in
+        ]
+```
+Maybe there will be more documentation for the other tasty features inside streams, but this is the limit of what I know.
 
 ## Conventions
 * All signals are active high by convention, unless indicated by _b or _n suffix.
