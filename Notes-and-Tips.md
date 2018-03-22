@@ -94,7 +94,7 @@ A record is a bundle of named signals of various sizes. An example is
       ("address", 20)
   ]
 ```
-These can be used as templates for payloads on streams.
+These can be used as templates for payloads on streams. Directionality of a record isn't established until you attempt to do a .connect() or .eq() operator.
 
 Streams, in their most basic form, is basically a way to connect records together quickly without having to e.g. build an iterator that goes through all the elements in a record and do a self.comb += thing. 
 
