@@ -15,7 +15,9 @@ If your goal is to do "production-grade" hardware which includes customer suppor
    foo.sink.eq(bar)      # wire up its input
    foo.source.eq(baz)    # wire up its output
 ```
-Will actually do nothing on the verilog netlist, because you created the object in Python, but never actually told migen it needs to be turned into a verilog entity. This is very confusing, because you'll be like, hey, my code compiled perfectly, no warnings on the verilog netlist of dangling nets, but the outputs of the module are always stuck at zero. This is because the nets are initialized to zero by default, and without the verilog entity to override the initialization, you've got legal, verilog code that just ties all the output nets to zero. So you have to add this line:
+Will actually do nothing on the verilog netlist, because you created the TimingDelay() object in Python, but never actually told migen it needs to be turned into a verilog entity. This is very confusing, because you'll be like, hey, my code compiled perfectly, no warnings on the verilog netlist of dangling nets, but the outputs of the module are always stuck at zero. This is because the source/sink nets are initialized to zero by default, and without the verilog entity to override the initialization, you've got legal, verilog code that just ties all the output nets to zero and throws away the inputs. 
+
+So you have to add this line:
 ```Python
    self.submodules += foo   # add it to the list of submodules to evaluate into a verilog entity
 ```
