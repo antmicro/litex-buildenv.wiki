@@ -9,6 +9,60 @@ if os.environ['PYTHONHASHSEED'] != "0":
 ```
 If your goal is to do "production-grade" hardware which includes customer support patches that don't involve extensively re-validating every single corner case, you'll want this check. __This also means you shouldn't use migen to generate hard-coded security keys to be embedded in your verilog netlist__. But I'd rather have a deterministic CSR space, especially when my application doesn't require random number generation.
 
+* Scoping: foo, self.foo, and self.submodules. Within a class, an object called "foo" is only accessible within that class, and has no impact on the verilog output unless foo directly impacts a self.comb, self.sync, or self.submodules. So for example, this code:
+```Python
+   foo = TimingDelay(3)  # create foo
+   foo.sink.eq(bar)      # wire up its input
+   foo.source.eq(baz)    # wire up its output
+```
+Will actually do nothing on the verilog netlist, because you created the object in Python, but never actually told migen it needs to be turned into a verilog entity. This is very confusing, because you'll be like, hey, my code compiled perfectly, no warnings on the verilog netlist of dangling nets, but the outputs of the module are always stuck at zero. This is because the nets are initialized to zero by default, and without the verilog entity to override the initialization, you've got legal, verilog code that just ties all the output nets to zero. So you have to add this line:
+```Python
+   self.submodules += foo   # add it to the list of submodules to evaluate into a verilog entity
+```
+For anything to actually happen.
+
+Here's another scoping issue:
+```Python
+   Class MyBlock(Module):
+      def __init__(self):
+        foo = Signal()
+        self.bar = bar = Signal()
+```
+In the code above, foo is "strictly local" to MyBlock. So you can't "read" the value of foo from outside the context of the module. bar, however, is visible outside the context of the module as follows:
+```Python
+   self.submodules.my_block_instance = my_block_instance = MyBlock()
+   analyzer_signals = [
+      my_block_instance.bar,
+      my_block_instance.foo,  ## this will throw an error because foo is not visible outside MyBlock
+   ]
+````
+First note we did the self.submodules thing to make sure my_block_instance actually turns into verilog code. Then we can access the member of my_block_instance called "bar" because we had bound it to self.bar.
+
+I /think/ migen does some magic that if you add something to self.submodules, you can also access it directly as a self member object, e.g. this works identically to above:
+```Python
+   self.submodules.my_block_instance = MyBlock()
+   analyzer_signals = [
+      self.my_block_instance.bar,
+      self.my_block_instance.foo,  ## this will throw an error because foo is not visible outside MyBlock
+   ]
+``` 
+But I find this confusing so I like to explicitly assign it to a local name rather than using the migen implicit remap.
+
+* Apparently no type checking is a feature, not a bug. If you see the section on "streams" down below, complex parameter passing isn't done by actually passing arguments to the function, it's done by creating "streams" and sticking them together. If you happen to stick the wrong format of one stream into another module, there's no type inherent check that will throw an error or even a warning. This is particularly bad when you've got a function that doesn't reference the stream types by name, but rather iterates through them based on the expected record type. For example:
+```Python
+   class HardToDebug(Module):
+     def __init__(self):
+       self.sink = stream.Endpoint(my_layout)   # inputs
+       self.source = stream.Endpoint(my_layout) # outptus
+
+       for name in list_signals(my_layout):  # iterate through my expected layout's signal names
+          s = getattr(self.sink, name)  # grab the signals and do something with it 
+          # etc.
+```
+If I were to take the HardToDebug() module and assign the "sink" and "source" a layout something other than "my_layout", the code won't fail or throw any errors. Any names that happen to overlap in "my_layout" and "other_layout" will be iterated through, and the rest are silently untouched and do not generate verilog code.
+
+Maybe in the Python world this is considered to be "flexible" and "featureful" because you can implement partial iterators on records with two different functions using layouts that are strict subsets of other layouts, but from where I stand this sounds like a system with no typechecking that can permit subtle bugs that will later bite you in the ass.
+
 * If your video comes out "semi-backwards", try using the parameter "reverse=True" when requesting the DRAM port on either the read or write side (but not both). "semi-backwards" means, the overall scan order is correct, but every 16 or so pixels is scanned in reverse order. Basically what's happening is the memory wants to do a 256-bit burst transaction, and the order in which the smaller pixel data is piled into the burst packet is reversed by one side or the other.
 
 * Array indices in Python are foo[offset:offset+length]. So if you want to select the bottom 10 bits of a signal, you do a[:10] instead of a[9:0] (an empty spot has implicit meaning in Python it seems). The next 10 bits is b[10:20], instead of b[19:10]. You can't "reverse" MSB/LSB in Python like you can in Verilog by changing the index order in the brackets.
@@ -77,8 +131,6 @@ In fact, it seems that when you just pass a single argument to ClockDomainsRenam
 The self.submodules += bar is _critical_; if you forget it migen **silently** fails to actually create FOO() and just gives you the initial value of whatever the signals were inside FOO().
 
 "bar" is now your instance of FOO() and you have to pull signals out of bar by using the "." notation to reference the signal instances within the bar object.
-
-* Still trying to figure out why some things are self.submodule += and while some things are self.name = bar or name = bar, seems to have to do with scoping rules and a lot of .. implicit stuff that's probably obvious to a Python programmer but totally opaque to me. 
 
 * If you have signals in domain A and you want them in domain CLKWONK, then you use MultiReg(). specifically, "self.specials += MultiReg(a, b, "CLKWONK")". Note the assignment here is a->b, unlike the right-to-left nature of a.eq(b). MultiReg() in this case creates two back to back FF's to cross the clock domains.
 
