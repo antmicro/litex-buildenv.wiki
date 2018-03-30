@@ -38,4 +38,4 @@
  * [[Applications]]
 
  * [[Other Topics]]
-   * 
+   * [[Litex for Hardware Engineers]]
