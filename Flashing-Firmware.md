@@ -33,14 +33,20 @@ sudo dpkg -i vizzini-dkms_1.0.0-5~ppa3~ubuntu14.04_all.deb
 sudo apt install vizzini-dkms
 
 blacklist xr_usb_serial_common
-wget https://raw.githubusercontent.com/timvideos/HDMI2USB-firmware-prebuilt/master/archive/master/v0.0.2-81-gd0d3aea/atlys/hdmi2usb/hdmi2usb.hex
-hdmi2usb-mode-switch -v --load-fx2-firmware hdmi2usb.hex
 ```
-Get the stable version:
+# All platforms and OSs:
+Get and flash the stable version:
 ```
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
 python3 download-prebuilt-firmware.py --platform opsis
 hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
+```
+
+# Atlys
+needs fx2 blob (after power cycling, I think?)
+```
+wget https://raw.githubusercontent.com/timvideos/HDMI2USB-firmware-prebuilt/master/archive/master/v0.0.2-81-gd0d3aea/atlys/hdmi2usb/hdmi2usb.hex
+hdmi2usb-mode-switch -v --load-fx2-firmware hdmi2usb.hex
 ```
 
 ## Solutions to common problems
