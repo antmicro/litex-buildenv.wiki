@@ -1,5 +1,3 @@
-{:toc}
-
 # Supported for HDMI2USB
 
 [These boards are supported for doing video capture of conferences and user groups, the primary purpose of the HDMI2USB.tv project](https://hdmi2usb.tv).
