@@ -1,4 +1,4 @@
-__TOC__
+{:toc}
 
 # Supported for HDMI2USB
 
