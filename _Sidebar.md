@@ -9,6 +9,7 @@
      * [[HDMI2USB]]
      * [[Testing]]
    * [[MicroPython]]
+   * [[Debugging]]
    * [[Linux]]
    * ? [[NuttX]]
    * ? [[ChibiOS]]
