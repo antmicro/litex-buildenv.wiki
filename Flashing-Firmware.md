@@ -57,7 +57,12 @@ DNA = 110000001100000011000000110000001100000011000000110000001 (0x1818181818181
 ```
 Do this, then retry the --flash-image.
 ```
-sudo hdmi2usb-mode-switch -v --mode serial
+# Opsis
+sudo hdmi2usb-mode-switch -v --mode serial 
+```
+```
+# Atlys (you may need to guess about 006)
+fxload -t fx2lp -D /dev/bus/usb/001/006 -I /lib/firmware/hdmi2usb.hex 
 ```
 Otherwise, here are some links to other known problems and solutions.
 
