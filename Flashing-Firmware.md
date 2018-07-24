@@ -14,7 +14,7 @@ To upgrade the firmware to a stable version:
 Install hdmi2usb-mode-switch and its dependencies.  
 #### Debian Stretch
 ```
-sudo apt install hdmi2usb-mode-switch/stretch-backports
+sudo apt -t stretch-backports install hdmi2usb-mode-switch
 ```
 #### Ubuntu Xenial
 
@@ -38,7 +38,8 @@ blacklist xr_usb_serial_common
 Get and flash the stable version:
 ```
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
-python3 download-prebuilt-firmware.py --platform opsis
+python3 download-prebuilt-firmware.py --platform opsis  # This gives you a list of compatible firmware versions
+python3 download-prebuilt-firmware.py --platform opsis --rev $firmware_version
 hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
 ```
 
