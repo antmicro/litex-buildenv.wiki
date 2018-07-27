@@ -20,8 +20,8 @@ wget https://raw.githubusercontent.com/m-labs/VexRiscv-verilog/master/cpu0.yaml
 make
 ./src/openocd -c 'interface dummy' \
               -c 'adapter_khz 1' \
-              -c 'jtag newtap fpga_spinal cpu -irlen 4' \
-              -c 'target create fpga_spinal.cpu0 vexriscv -endian little -chain-position fpga_spinal.cpu -dbgbase 0xF00F0000'
+              -c 'jtag newtap lx cpu -irlen 4' \
+              -c 'target create lx.cpu0 vexriscv -endian little -chain-position lx.cpu -dbgbase 0xF00F0000' \
               -c 'vexriscv cpuConfigFile cpu0.yaml' \
               -c 'vexriscv networkProtocol etherbone'
 ```
