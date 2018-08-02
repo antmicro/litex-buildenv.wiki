@@ -6,7 +6,7 @@ Quickstart to debugging VexRiscv:
             cpu_type="vexriscv",
             cpu_variant="debug",
             **kwargs)
-        self.register_mem("vexriscv_debug", "0xf00f0000", self.cpu_or_bridge.debug_bus, 0x10)
+        self.register_mem("vexriscv_debug", 0xf00f0000, self.cpu_or_bridge.debug_bus, 0x10)
 ```
 2. Ensure your device is available via some litex bridge (UART, Ethernet, or PCIe.)
 3. Run `litex_server` to connect to it.  This is the same bridge used to access CSRs, so verify that it works.
