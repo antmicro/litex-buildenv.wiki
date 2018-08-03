@@ -26,7 +26,7 @@ make
               -c 'vexriscv cpuConfigFile cpu0.yaml' \
               -c 'vexriscv networkProtocol etherbone' \
               -c 'init' \
-              -c 'reset halt' \
+              -c 'reset halt'
 ```
 
 You should get an output that looks like the following.  This means it's working as intended, and is ready to debug:
@@ -38,7 +38,7 @@ You should get an output that looks like the following.  This means it's working
 >               -c 'vexriscv cpuConfigFile cpu0.yaml' \
 >               -c 'vexriscv networkProtocol etherbone' \
 >               -c 'init' \
->               -c 'reset halt' \
+>               -c 'reset halt'
 Open On-Chip Debugger 0.10.0+dev-00298-g00a8603 (2018-06-25-09:35)
 Licensed under GNU GPL v2
 For bug reports, read
