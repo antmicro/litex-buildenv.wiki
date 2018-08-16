@@ -26,8 +26,10 @@ The offline install is called *"All OS installer Single-File Download"*.
 
 From the download page click through to download the `Xilinx_Vivado_SDK_2017.3_1005_1.tar.gz` file (A link is provided below but Xilinx regularly breaks it).
 
- * [Vivado HLx 2017.3: All OS installer Single-File Download (TAR/GZIP - 16.23 GB)](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2017.3_1005_1.tar.gz&akdm=1)
- * MD5 SUM Value: d443f58d703ff691cebc59c2173ae782
+currently it is 2 files:
+
+ * [Vivado HLx 2018.2: All OS installer Single-File Download (TAR/GZIP - 17.11 GB)](https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDK_2018.2_0614_1954.tar.gz) MD5: e878f870bb9d1dfc882b005550cfdbef
+ * [Vivado HLx 2018.2 Update 1 (TAR/GZIP - 5.76 GB)]https://www.xilinx.com/member/forms/download/xef.html?filename=Xilinx_Vivado_SDx_Update_2018.2.1_0726_1815.tar.gz) MD5: 99a30a0023b55a06d78797d54ba509aa
 
 Once downloaded, untar the file and follow the ["Installing Vivado"](#installing-vivado) instructions, below.
 
