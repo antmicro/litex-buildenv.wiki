@@ -50,15 +50,19 @@ Unpack this to get a shell script -- `Xilinx_Vivado_SDK_2017.3_1005_1_Lin64.bin`
 
 Vivado can be installed to any path that has enough free space. 
 
-We recommend not installing as root, to do this you can;
- * Install to any path owned by you
- * Create /opt/Xilinx and make it owned by your user via;
-```bash
-sudo mkdir /opt/Xilinx
-sudo chown $USER:$USER /opt/Xilinx
-```
-If you went with Option 1 - run `xsetup` from the extracted tarball
-If you went with Option 2 - run the .bin file you downloaded
+We recommend not installing as root, to do this you can
+**either**;
+ * *(Preferred)* Create /opt/Xilinx and make it owned by your user via;
+    ```bash
+    sudo mkdir /opt/Xilinx
+    sudo chown $USER:$USER /opt/Xilinx
+    ```
+**or**
+ * *(Advanced users only)* Use another path owned by you and set the `XILINX_PATH` environment variable.
+
+To actually install;
+ * If you went with **Option 1** - Install via running `xsetup` from the extracted tarball
+ * If you went with **Option 2** - Install via running running the `.bin` file you downloaded
 
 Select "Vivado HL WebPack"  (the free version)
 
