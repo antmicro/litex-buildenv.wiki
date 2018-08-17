@@ -61,8 +61,8 @@ We recommend not installing as root, to do this you can
  * *(Advanced users only)* Use another path owned by you and set the `XILINX_PATH` environment variable.
 
 To actually install;
- * If you went with **Option 1** - Install via running `xsetup` from the extracted tarball
- * If you went with **Option 2** - Install via running running the `.bin` file you downloaded
+ * If when downloading you went with [**Option 1**](#option-1---offline-install) - Install via running `xsetup` from the extracted tarball
+ * If when downloading you went with [**Option 2**](#option-2---linux-only-install) - Install via running running the `.bin` file you downloaded
 
 Select "Vivado HL WebPack"  (the free version)
 
