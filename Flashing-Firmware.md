@@ -2,14 +2,17 @@ How to update the [HDMI2USB-litex-firmware](https://github.com/timvideos/HDMI2US
 
 Currently this is only supported under Linux.
 
+Below is a mix of the following, you will need to ignore the irrelevant parts.
+* hardware: Opsis/Atlys
+* distro: Debian/Ubuntu
+* firmware version: Stable/testing/custom
+
 Required: 
-openocd   0.10.0 
-fxload
-hdmi2usb-mode-switch
+* openocd   0.10.0 
+* fxload
+* hdmi2usb-mode-switch
 
 ## Numato Opsis
-
-To upgrade the firmware to a stable version:
 
 Install hdmi2usb-mode-switch and its dependencies.  
 #### Debian Stretch
@@ -35,12 +38,21 @@ sudo apt install vizzini-dkms
 blacklist xr_usb_serial_common
 ```
 # All platforms and OSs:
-Get and flash the stable version:
+Get the stable version:
 ```
 wget https://raw.githubusercontent.com/timvideos/HDMI2USB-mode-switch/master/bin/download-prebuilt-firmware.py
-python3 download-prebuilt-firmware.py --platform opsis  # This gives you a list of compatible firmware versions
-python3 download-prebuilt-firmware.py --platform opsis --rev $firmware_version
-hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware*.bin
+python3 download-prebuilt-firmware.py --platform opsis --tag stable  
+```
+
+or whatever version you want (default is cutting edge 'unstable')
+```
+python3 download-prebuilt-firmware.py --platform opsis  # This gives you a lis of compatible firmware versions
+python3 download-prebuilt-firmware.py --platform opsis --rev $firmware_version 
+```
+
+Flash the board:
+```
+hdmi2usb-mode-switch -v --flash-image image-gateware+bios+firmware.v # use tab completion to fill in the filename from the download-prebuilt step above.
 ```
 
 ## Atlys
