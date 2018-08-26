@@ -6,4 +6,10 @@ Currently the supported SoftCPUs are:
 
 *   `or1k` -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC))
 
-and a [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPU (exact `CPU=` name for `litex-buildenv` is still in flux).
+and two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
+
+*   `riscv32`
+
+*   `vexriscv`
+
+(Of these two, the `vexriscv` is slightly better tested, but both are work in progress.)
