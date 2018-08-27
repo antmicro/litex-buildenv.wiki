@@ -10,8 +10,6 @@ You will need:
 * A Digilent Art A7 board
 * A micro USB cable
 
-All shell commands use `bash`
-
 This guide will show you how to
 
 * Configure the FPGA to run a "soft CPU"
@@ -20,6 +18,7 @@ This guide will show you how to
 
 This guide was sourced from Ewen McNeill's [blog post](https://ewen.mcneill.gen.nz/blog/entry/2018-01-17-fupy-fpga-micropython-on-mimas-v2-and-arty-a7/).
 
+All shell commands in this guide use `bash`
 
 ## 1. Configure USB Connection
 
@@ -78,8 +77,8 @@ For this getting-started guide we will be using a prebuilt gateware config file,
 To customise your own gateware you will need the [Xlinx ISE WebPACK synthesis tool](http://ewen.mcneill.gen.nz/blog/entry/2017-03-06-numato-mimas-v2-from-linux/) installed and reachable from `/opt/Xlinlx`. We won't do that for this guide. Instead, let's download the prebuilt gateware config:
 
 ```bash
-# Download the prebuilt file
 sudo apt install subversion
+# Download the prebuilt gateware file
 ./scripts/download-prebuilt.sh
 ```
 
@@ -96,13 +95,11 @@ make gateware-load
 Next we will build the MicroPython firmware and load it onto the soft CPU:
 
 ```bash
-./scripts/build-micropython.sh  # Run it twice?
+./scripts/build-micropython.sh
 make firmware-load
-# hit enter
-serialboot
 ```
 
-Hit the enter key. You should see a `BIOS>` prompt. To initialise the MicroPython REPL, run:
+Hit the enter key, you should see a `BIOS>` prompt. To initialise the MicroPython REPL, run:
 
 ```
 serialboot
