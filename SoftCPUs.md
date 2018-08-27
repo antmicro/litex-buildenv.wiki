@@ -13,3 +13,5 @@ and two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
 *   `vexriscv`
 
 (Of these two, the `vexriscv` is slightly better tested, but both are work in progress.)
+
+The RISC V soft CPUs support `rv32i` on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
