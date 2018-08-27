@@ -2,11 +2,11 @@
 
 This how-to guide is for people who want to get started running MicroPython on a Digilent Arty A7 FPGA board.
 
-By the end of this guide you will have a MicroPython REPL running on the board. 
+By the end of this guide you will have a MicroPython REPL running on the board's FPGA.
 
 You will need:
 
-* A laptop running Linux, or a Linux VM (last tested on Ubuntu 17.10)
+* A laptop running Linux, or a Linux VM
 * A Digilent Art A7 board
 * A micro USB cable
 
