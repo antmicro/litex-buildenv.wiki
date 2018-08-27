@@ -80,6 +80,7 @@ To customise your own gateware you will need the [Xlinx ISE WebPACK synthesis to
 sudo apt install subversion
 # Download the prebuilt gateware file
 ./scripts/download-prebuilt.sh
+make firmware-cmd  # This is a kludge to fix file paths in the downloaded image
 ```
 
 ## 3. Loading the Board
