@@ -1,23 +1,109 @@
-# USB Mode Switch udev rules
+# Arty A7 Setup
 
-The Digilent Arty A7 benefits from the timvideos USB Mode Switch udev rules. So it is useful to install these before starting if you will be targetting the Arty A7:
+This how-to guide is for people who want to get started running MicroPython on a Digilent Arty A7 FPGA board.
 
-```
+By the end of this guide you will have a MicroPython REPL running on the board. 
+
+You will need:
+
+* A laptop running Linux, or a Linux VM (last tested on Ubuntu 17.10)
+* A Digilent Art A7 board
+* A micro USB cable
+
+All shell commands use `bash`
+
+This guide will show you how to
+
+* Configure the FPGA to run a "soft CPU"
+* Load a MicroPython interpreter onto the configured FPGA 
+* Run a MicroPython REPL from your laptop
+
+This guide was sourced from Ewen McNeill's [blog post](https://ewen.mcneill.gen.nz/blog/entry/2018-01-17-fupy-fpga-micropython-on-mimas-v2-and-arty-a7/).
+
+
+## 1. Configure USB Connection
+
+First we need to configure how we connect with the device by creating some rules for [`udev`](https://wiki.debian.org/udev):
+
+```bash
 git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
 cd HDMI2USB-mode-switch/udev
 make install
 make reload
 ```
 
-And also to ensure that your user has permission to access the relevant device files:
+Next we ensure that your user has permission to access the relevant device files:
 
-```
+```bash
 sudo adduser $USER video
 sudo adduser $USER dialout
 sudo reboot
 ```
 
-It may be sufficient to log out/log in again to pick up the relevant additional group permissions, but rebooting will ensure udev, etc, also have the updated configuration files active.
+## 2. Download the Build Environment
 
-The Numato Mimas v2 has a physical switch to move instead of relying on USB mode switching, so the above udev rules should not be needed if you are only working with a Numato Mimas v2.
+Next we download and setup the build environment. This environment contains the tools that we need to build the gateware + firmware and load them onto the FPGA.
 
+```bash
+git clone https://github.com/timvideos/litex-buildenv.git
+cd litex-buildenv/
+
+# Build targets
+CPU=lm32  # Soft CPU artictecture
+PLATFORM=arty  # Target platform
+FIRMWARE=micropython
+TARGET=base
+export CPU PLATFORM TARGET FIRMWARE
+
+# Download dependencies for the build envrionment
+./scripts/download-env.sh
+```
+
+Once the download is done you can enter your build environment. You will want to do this every time you use the litex build tools.
+
+```bash
+CPU=lm32
+PLATFORM=arty
+TARGET=base
+FIRMWARE=micropython
+export CPU PLATFORM TARGET FIRMWARE
+
+source scripts/enter-env.sh
+```
+
+The Arty S7 board requires some proprietary tools to configure the FPGA gateware. 
+
+For this getting-started guide we will be using a prebuilt gateware config file, so you don't need to download the Xlinx toolkit at this point.
+
+To customise your own gateware you will need the [Xlinx ISE WebPACK synthesis tool](http://ewen.mcneill.gen.nz/blog/entry/2017-03-06-numato-mimas-v2-from-linux/) installed and reachable from `/opt/Xlinlx`. We won't do that for this guide. Instead, let's download the prebuilt gateware config:
+
+```bash
+# Download the prebuilt file
+sudo apt install subversion
+./scripts/download-prebuilt.sh
+```
+
+## 3. Loading the Board
+
+Now we can load the prebuilt gateware onto the board. Use your micro USB to connect your laptop to the board. The 'send' and 'receive' lights near the board's USB ports should flash yellow when you type.
+
+To load the gateware:
+
+```bash
+make gateware-load
+```
+
+Next we will build the MicroPython firmware and load it onto the soft CPU:
+
+```bash
+./scripts/build-micropython.sh  # Run it twice?
+make firmware-load
+# hit enter
+serialboot
+```
+
+Hit the enter key. You should see a `BIOS>` prompt. To initialise the MicroPython REPL, run:
+
+```
+serialboot
+```
