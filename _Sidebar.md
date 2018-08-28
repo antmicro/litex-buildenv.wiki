@@ -11,6 +11,7 @@
    * [[MicroPython]]
    * [[Debugging]]
    * [[Linux]]
+   * [[Zephyr]]
    * ? [[NuttX]]
    * ? [[ChibiOS]]
 
