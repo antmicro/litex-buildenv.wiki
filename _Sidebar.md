@@ -36,7 +36,6 @@
      * [[Xilinx Vivado]]
      * [[Xilinx ISE]] 
      * [[Project IceStorm]]
-
    * [[Dev on Linux]]
    * [[Dev on Mac]]
    * [[Dev on Windows]]
