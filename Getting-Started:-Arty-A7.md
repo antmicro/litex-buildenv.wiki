@@ -82,6 +82,7 @@ sudo apt install subversion
 ./scripts/download-prebuilt.sh
 make firmware-cmd  # This is a kludge to fix file paths in the downloaded image
 ```
+If you see segmentation faults and `dmesg` shows that you have vsyscall issues, add `vsyscall=emulate` to your linux CMDLINE and reboot.
 
 ## 3. Loading the Board
 
