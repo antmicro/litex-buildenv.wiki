@@ -8,7 +8,7 @@ Currently the supported SoftCPUs are:
 
 and two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
 
-*   `riscv32`
+*   `riscv32` -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets)
 
 *   `vexriscv`
 
