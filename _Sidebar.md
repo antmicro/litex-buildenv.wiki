@@ -37,6 +37,10 @@
      * [[Xilinx ISE]] 
      * [[Project IceStorm]]
 
+   * [[Dev on Linux]]
+   * [[Dev on Mac]]
+   * [[Dev on Windows]]
+
  * [[Applications]]
 
  * [[Other Topics]]
