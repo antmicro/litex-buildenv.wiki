@@ -6,7 +6,7 @@ All LiteX SoCs need some type of CPU to operate correctly. Most use an "Soft CPU
 
 Currently the supported Soft CPUs are:
 
-*   [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core
+*   [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core (with an optional [`minimal` variant](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32/verilog/config_minimal))
 
 *   [`or1k`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC))
 
