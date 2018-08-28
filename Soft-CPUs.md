@@ -26,4 +26,4 @@ The RISC V soft CPUs support `rv32i` on smaller FPGAs, and `rv32im` on larger FP
 
 ## Other possible Soft CPUs to consider
 
- * [J-Core Open Processor](http://j-core.org/) -- a RISC V based core available under the BSD licence
+ * [J-Core Open Processor](http://j-core.org/) -- a [Hitachi SuperH](https://en.wikipedia.org/wiki/SuperH) instruction set clean room implementation
