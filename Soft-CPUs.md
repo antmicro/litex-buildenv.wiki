@@ -24,6 +24,6 @@ Two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
 
 The RISC V soft CPUs support `rv32i` on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
 
-## Other possible Soft CPU to consider
+## Other possible Soft CPUs to consider
 
- * [[J-Core]] - SH2
+ * [J-Core Open Processor](http://j-core.org/) -- a RISC V based core available under the BSD licence
