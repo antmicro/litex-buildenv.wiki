@@ -32,7 +32,7 @@
  * [[Environment]]
    * [[conda]]
    * [[CI]]
-   * [[Toolchains]]
+   * [[FPGA Toolchains]]
      * [[Xilinx Vivado]]
      * [[Xilinx ISE]] 
      * [[Project IceStorm]]
