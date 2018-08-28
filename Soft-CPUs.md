@@ -10,7 +10,7 @@ and two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
 
 *   `riscv32` -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets)
 
-*   `vexriscv`
+*   `vexriscv` -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
 
 (Of these two, the `vexriscv` is slightly better tested, but both are work in progress.)
 
