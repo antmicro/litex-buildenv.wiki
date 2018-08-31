@@ -1,5 +1,3 @@
-# Soft CPUs
-
 All LiteX SoCs need some type of CPU to operate correctly. Most use an "Soft CPU" embedded in the gateware for this purpose, but in some cases a host computer is used instead (for example this can be true in the PCIe card case).
 
 ## Supported Soft CPUs
