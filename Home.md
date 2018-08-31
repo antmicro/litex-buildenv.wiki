@@ -15,9 +15,9 @@ These include;
 
 ## Important Terminology
 
- * [[`gateware`]] - The FPGA configuration.
- * [[`soft CPU`]] - A CPU running inside the FPGA.
- * [[`firmware`]] - The software running on the `soft CPU` inside the FPGA.
+ * [[gateware]] - The FPGA configuration.
+ * [[Soft CPU]] - A CPU running inside the FPGA.
+ * [[firmware]] - The software running on the `soft CPU` inside the FPGA.
 
 ## Structure
 
