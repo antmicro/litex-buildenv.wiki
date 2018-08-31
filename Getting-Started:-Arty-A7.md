@@ -70,11 +70,11 @@ export CPU PLATFORM TARGET FIRMWARE
 source scripts/enter-env.sh
 ```
 
-The Arty S7 board requires some proprietary tools to configure the FPGA gateware. 
+The Arty S7 board requires some proprietary tools to configure the FPGA gateware.
 
-For this getting-started guide we will be using a prebuilt gateware config file, so you don't need to download the Xlinx toolkit at this point.
+For this getting-started guide we will be using a prebuilt gateware config file, so you don't need to download the Xilinx toolkit at this point.
 
-To customise your own gateware you will need the [Xlinx ISE WebPACK synthesis tool](http://ewen.mcneill.gen.nz/blog/entry/2017-03-06-numato-mimas-v2-from-linux/) installed and reachable from `/opt/Xlinlx`. We won't do that for this guide. Instead, let's download the prebuilt gateware config:
+To customise your own gateware you will need the [Xilinx ISE WebPACK synthesis tool](http://ewen.mcneill.gen.nz/blog/entry/2017-03-06-numato-mimas-v2-from-linux/) installed and reachable from `/opt/Xilinx`. We won't do that for this guide. Instead, let's download the prebuilt gateware config:
 
 ```bash
 sudo apt install subversion
