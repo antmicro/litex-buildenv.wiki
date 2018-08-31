@@ -8,7 +8,7 @@ We are using *"Vivado Design Suite - HLx Editions"* and the *2017.3* release (Ot
 
 # Download & Install Vivado
 
-The Xilinx Vivado toolchain is 16GB and **may take many hours to download**. 
+The Xilinx Vivado toolchain is 24GB and **will take many hours to download**. 
 
 <br><br><br>
 
