@@ -47,6 +47,8 @@
    * [[Dev on Windows]]
 
  * [[Applications]]
+   * [[HDMI2USB]]
+   * [[FuPy]]
 
  * [[Other Topics]]
    * [[Litex for Hardware Engineers]]
