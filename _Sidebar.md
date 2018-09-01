@@ -1,4 +1,6 @@
- * [[Glossary]]
+ * [[Getting Started]]
+   * [[Bootstrap]]
+   * [[Glossary]]  
 
  * [[Boards]]
    * [[Boards: Supported]]
