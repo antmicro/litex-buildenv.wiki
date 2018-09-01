@@ -8,16 +8,16 @@ https://j.mp/pre-fpga-lca2018
 
 This aim of these setup instructions are to do the following;
 
-*   Make sure that your hardware meets the minimum requirements to complete the Miniconf work in reasonable amount of time.
-*   Get the Xilinx Vivado FPGA toolchain downloaded, installed and set up. The process will check;
-    *   You have successfully installed the toolchain and gotten a license.
-    *   You are able to produce stuff which can be loaded onto an FPGA.
-*   Get LiteX build environment downloaded, installed and set up. The process will check;
-    *   The environment set up was successful.
-    *   You are able to build basic firmware.
-    *   You are able to run the firmware under emulation (and thus the firmware was built correctly).
-    *   You are able to netboot the system under emulation (checking your network setup / firewall / etc).
-    *   You are able to build Linux and boot it under emulation.
+ * Make sure that your hardware meets the minimum requirements to complete the Miniconf work in reasonable amount of time.
+ * Get the Xilinx Vivado FPGA toolchain downloaded, installed and set up. The process will check;
+   * You have successfully installed the toolchain and gotten a license.
+   * You are able to produce stuff which can be loaded onto an FPGA.
+ * Get LiteX build environment downloaded, installed and set up. The process will check;
+   * The environment set up was successful.
+   * You are able to build basic firmware.
+   * You are able to run the firmware under emulation (and thus the firmware was built correctly).
+   * You are able to netboot the system under emulation (checking your network setup / firewall / etc).
+   * You are able to build Linux and boot it under emulation.
 
 The first thing we will be doing at the Miniconf is confirming these processes also work with your hardware.
 
@@ -31,27 +31,27 @@ The first thing we will be doing at the Miniconf is confirming these processes a
 
 
 
-*   A x86-64bit computer running modern Linux Distro **(ARM and x86-32bit is not supported)**,
-    *   Tested distros include;
-        *   Ubuntu 16.04, 17.04 & Ubuntu 18.04
-        *   Arch Linux
-        *   Fedora 26
-        *   Debian "testing" on 2017-11-11 (Debian Sid /may/ also work)
-    *   Your shell must be bash (for now)
-*   Your computer must be fast enough to do the following quickly (under 10mins).
-    *   Compile FPGA "gateware" with Vivado - [see the Test building gateware section](#test-building-gateware).
-    *   Compile the or1k Linux kernel configuration from scratch - [see the "Try downloading and building Linux for OpenRISC 1000" section](#try-downloading-and-building-linux-for-openrisc-1000).
-    *   **_These times can be measured and checked as part of the setup process [described in the "Pre-work for the Miniconf" section below](#pre-work-for-the-miniconf) and are clearly marked in red._**
-*   **~50gb** of free disk space
-*   **8gb** of RAM
-*   Using a virtual machine may work but is **<span style="color:#ff0000;">*not* recommended</span>**.
-*   Either
-    *   Option 1
-        *   1 * free USB-C port
-        *   Ordered kit for USB-C computer.
-    *   Option 2
-        *   1 * free USB-A (3.0 compatible) port
-        *   Ordered kit for USB-A computer.
+ * A x86-64bit computer running modern Linux Distro **(ARM and x86-32bit is not supported)**,
+   * Tested distros include;
+     * Ubuntu 16.04, 17.04 & Ubuntu 18.04
+     * Arch Linux
+     * Fedora 26
+     * Debian "testing" on 2017-11-11 (Debian Sid /may/ also work)
+   * Your shell must be bash (for now)
+ * Your computer must be fast enough to do the following quickly (under 10mins).
+   * Compile FPGA "gateware" with Vivado - [see the Test building gateware section](#test-building-gateware).
+   * Compile the or1k Linux kernel configuration from scratch - [see the "Try downloading and building Linux for OpenRISC 1000" section](#try-downloading-and-building-linux-for-openrisc-1000).
+   * **_These times can be measured and checked as part of the setup process [described in the "Pre-work for the Miniconf" section below](#pre-work-for-the-miniconf) and are clearly marked in red._**
+ * **~50gb** of free disk space
+ * **8gb** of RAM
+ * Using a virtual machine may work but is **<span style="color:#ff0000;">*not* recommended</span>**.
+ * Either
+   * Option 1
+     * 1 * free USB-C port
+     * Ordered kit for USB-C computer.
+   * Option 2
+     * 1 * free USB-A (3.0 compatible) port
+     * Ordered kit for USB-A computer.
 
 # Pre-work for the Miniconf
 
@@ -169,9 +169,9 @@ NOTE : If you get an error about missing vers, that means your vivado has not be
 
 
 
-*   (LX P=arty C=or1k) $ mkdir /opt/Xilinx
-*   (LX P=arty C=or1k) $ mkdir /opt/Xilinx/Vivado
-*   (LX P=arty C=or1k) $ ln -s $current_installation_dir_vivado /opt/Xilinx
+ * (LX P=arty C=or1k) $ mkdir /opt/Xilinx
+ * (LX P=arty C=or1k) $ mkdir /opt/Xilinx/Vivado
+ * (LX P=arty C=or1k) $ ln -s $current_installation_dir_vivado /opt/Xilinx
 
 
 ```
