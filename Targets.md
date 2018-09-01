@@ -6,7 +6,7 @@ A SoC which has **only** a Soft CPU and UART. The firmware is executed from ROM 
 
 ### base
 
-A "base" SoC SoC which has Soft CPU, memory interfaces (such as DDR or external SRAM), UART working and a few minor basic peripherals added.
+A "base" SoC SoC which has Soft CPU, on board memory interfaces (such as DDR or external SRAM), UART working and a few minor basic peripherals added.
 
 ### net
 
