@@ -1,5 +1,3 @@
----
-
 ### Configuring the Atlys
 
 Before loading the gateware you need to set the jumpers correctly and connect
