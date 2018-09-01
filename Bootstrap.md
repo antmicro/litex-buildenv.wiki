@@ -1,4 +1,4 @@
-The LiteX Build Environment provides a bootstrap script to download and set up the environment automatically.
+The LiteX Build Environment [provides a bootstrap script](https://github.com/timvideos/litex-buildenv/blob/master/scripts/bootstrap.sh) to download and set up the environment automatically.
 
 Run the bootstrap script to build an environment required for building the
 firmware:
