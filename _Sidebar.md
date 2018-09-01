@@ -18,6 +18,7 @@
  * [[Gateware]]
    * [[LiteX]]
    * [[Soft CPU]]
+   * [[Targets]]
    * [[Peripherals]]
      * [[Storage]]
      * [[Interface]]
