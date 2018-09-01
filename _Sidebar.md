@@ -1,3 +1,4 @@
+ * [[Glossary]]
 
  * [[Boards]]
    * [[Boards: Supported]]
