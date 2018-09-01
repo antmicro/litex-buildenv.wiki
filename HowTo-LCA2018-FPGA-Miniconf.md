@@ -22,8 +22,7 @@ This aim of these setup instructions are to do the following;
 The first thing we will be doing at the Miniconf is confirming these processes also work with your hardware.
 
 
-# For support please join  \
-[#timvideos on irc.freenode.net](http://webchat.freenode.net/?channels=%23timvideos%2C%23linux.conf.au&uio=d4)
+# For support please join [#timvideos on irc.freenode.net](http://webchat.freenode.net/?channels=%23timvideos%2C%23linux.conf.au&uio=d4)
 
 
 # Requirements
@@ -54,10 +53,6 @@ The first thing we will be doing at the Miniconf is confirming these processes a
         *   1 * free USB-A (3.0 compatible) port
         *   Ordered kit for USB-A computer.
 
-
-#
-
-
 # Pre-work for the Miniconf
 
 Everyone attending the tutorial must have completed this pre-work before the tutorial. The pre-work will be checked at the start of the tutorial and anyone who hasn't done the pre-work will be asked to leave, even if they have a valid ticket (no refund will be given).
@@ -65,7 +60,7 @@ Everyone attending the tutorial must have completed this pre-work before the tut
 
 ## Download & Install Vivado
 
-**The Xilinx Vivado toolchain is 16GB and may take many hours to download. **
+**The Xilinx Vivado toolchain is 16GB and may take many hours to download.**
 
 Follow the [instructions on the LiteX BuildEnv Wiki to download, install and get a license to Vivado](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado).
 
@@ -88,22 +83,17 @@ $ make install
 
 
 Reload udev rules:
-
-
 ```
 $ sudo udevadm control --reload-rules
 ```
 
 
 Get the right permissions
-
-
 ```
 $ sudo adduser $USER video
 $ sudo adduser $USER dialout
 $ sudo reboot
 ```
-
 
 
 ## Download & setup the LiteX Build Environment
@@ -118,7 +108,6 @@ $ source ./scripts/enter-env.sh
 (LX P=arty C=or1k) $
 ```
 
-
 You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
 
 **NOTE:** if you see an error like "bash: lm32-elf-ld: command not found..." you probably forgot to do the exports above.
@@ -127,8 +116,6 @@ You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
 ## Resuming Development
 
 So you walked away and now need to start a new session. Here's how:
-
-
 ```
 $ cd litex-buildenv
 $ export CPU=or1k PLATFORM=arty TARGET=net
@@ -145,8 +132,6 @@ $ source ./scripts/enter-env.sh
 This tests that you have Vivado successfully installed and are able to build gateware for the FPGA within a reasonable amount of time.
 
 Enter the LiteX Build Environment and then type;
-
-
 ```
 (LX P=arty C=or1k) $ make gateware
 …
@@ -231,62 +216,40 @@ This tests you are able to run the firmware under emulation and thus the firmwar
 #### Ubuntu / Debian
 
 You need atftpd net boot images inside QEMU
-
-
 ```
 $ sudo apt-get install atftpd
 ```
 
-
 You also need some build dependencies;
-
-
 ```
 $ sudo apt-get install libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools
 $ sudo apt install bison flex
 $ sudo apt build-dep qemu # maybe?
 ```
 
-
 You may also need to add an app exclusion for ufw, to allow inbound tftp connections:
-
-
 ```
 $ sudo ufw allow tftp
 $ sudo ufw allow 6069
 ```
 
-
-
 ### Fedora
 
 You need tftpd to net boot images inside QEMU
-
-
 ```
 $ sudo dnf install tftp-server
 ```
 
-
-
-    You also need some build dependencies;
-
-
+You also need some build dependencies;
 ```
-    $ sudo dnf install glib2-devel pixman-devel libftdi-devel uml_utilities openvpn bison flex
+$ sudo dnf install glib2-devel pixman-devel libftdi-devel uml_utilities openvpn bison flex
 ```
 
-
-
-    On Fedora you may need to configure your firewall with;
-
-
+On Fedora you may need to configure your firewall with;
 ```
-    $ sudo firewall-cmd --zone=FedoraWorkstation --add-service tftp
-    $ sudo firewall-cmd --zone=FedoraWorkstation --add-port 6069/udp
+$ sudo firewall-cmd --zone=FedoraWorkstation --add-service tftp
+$ sudo firewall-cmd --zone=FedoraWorkstation --add-port 6069/udp
 ```
-
-
 
 ### Note about tftp setup
 
@@ -310,8 +273,6 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 ### Net booting firmware in QEmu
 
 Enter the LiteX Build Environment and then type
-
-
 ```
 (LX P=arty C=or1k) $ ./scripts/build-qemu.sh
 ```
@@ -320,8 +281,6 @@ Enter the LiteX Build Environment and then type
 This will build QEmu, and create the tap interface (shared between the host and QEmu) the first time, and then start the tftp server on that interface.
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
-
-
 ```
 (LX P=arty C=or1k) $ make tftpd_stop          # Stop any previously run tftp server
 (LX P=arty C=or1k) $ make tftpd_start         # Start the tftp server again
@@ -329,8 +288,6 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 
 
 After running **<code>./scripts/build-qemu.sh</code>**, If you see something like this:
-
-
 ```
     Reading value 00000000 fr MDIO PHY 00000000 REG 0000001f
     reg 31: 0000
@@ -345,8 +302,6 @@ After running **<code>./scripts/build-qemu.sh</code>**, If you see something lik
 
 
 Then you're good to go. Now you should check that you can telnet to the firmware:
-
-
 ```
     $ telnet 192.168.100.50 23
     Trying 192.168.100.50...
@@ -371,24 +326,18 @@ This tests you are able to build Linux and boot it under emulation.
 Install the tools required to build the Linux kernel on your computer.
 
 On Ubuntu, you can get these tools by running:
-
-
 ```
 $ sudo apt-get install build-essential libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
 ```
 
 
 On Red Hat based systems like Fedora, Scientific Linux, and CentOS you can run:
-
-
 ```
 $ sudo yum install gcc make git ctags ncurses-devel openssl-devel
 ```
 
 
 And on SUSE based systems (like SLES and Leap), you can run:
-
-
 ```
 $ sudo zypper in git gcc ncurses-devel libopenssl-devel ctags cscope
 ```
@@ -433,8 +382,6 @@ After the build has completed, you should have a **<code>firmware.bin</code>** i
  in red <span style="text-decoration:underline;"><span style="color:#ff0000;">above<span style="color:#ff0000;"> is less than 5 minutes.</span></span></span></span>**
 
 Then try making an image by running make image like so;
-
-
 ```
 (LX P=arty C=or1k.linux F=linux) $ make image
 ...
@@ -453,17 +400,13 @@ ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
 (LX P=arty C=or1k.linux F=linux) $
 ```
 
-
 After the image creation has completed, you should have a **<code>image-gateware+bios+linux.bin</code>** inside the <strong><code>build/arty_net_or1k.linux/</code></strong> directory.
-
 
 ## Run Linux in QEMU
 
 Enter the LiteX environment and run the ./scripts/build-qemu.sh script
 
 For Centos-7, you will need to run  ./scripts/build-linux.sh"./scripts/build-linux.sh"require centos,
-
-
 ```
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-qemu.sh
 ...
@@ -473,8 +416,6 @@ buildroot login:
 
 
 Once at the "`buildroot login:`" screen, you should be able to login with the username "`root`";
-
-
 ```
 Welcome to Buildroot
 buildroot login: root
@@ -488,8 +429,6 @@ etc      lib32    mnt      root     sys      var
 
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use;
-
-
 ```
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_stop    # Stop any previously run tftp server
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start   # Start the tftp server again
@@ -497,13 +436,7 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 
 
 
-# The instructions from here can only be done  \
-**after you receive hardware. ** \
-You can stop here if completing the prework.
-
-
-#
-
+# The instructions from here can only be done **after you receive hardware.** You can stop here if completing the prework.
 
 # Set up at the Miniconf
 
@@ -511,8 +444,6 @@ You can stop here if completing the prework.
 ## Re-enter LiteX Environment
 
 If you have exited the LiteX environment, you will need to re-enter it.
-
-
 ```
 See "Resuming Development" above.
 
@@ -570,14 +501,10 @@ gateware version info
 
 
 If you see no output, press 'Enter' a few times. You can then kick off the firmware loading process again:
-
-
 ```
 BIOS> serialboot
 Booting from serial...
 ```
-
-
 
 ## Get Ethernet to bare metal firmware working
 
@@ -603,15 +530,12 @@ iface enx00e04c680b24 inet static
 
 After changing this file, restart Network Manager with;
 
-
 ```
 $ sudo service network-manager restart
 ```
 
 
 You should then check that network manager is not managing the **<code>enx00e04c680b24</code>** interface using the following and look for a status of "unmanaged"; if you see a status of "connected" or "unavailable" that means that Network Manager is trying to manage that interface (and it either has ethernet carrier or does not have carrier respectively).
-
-
 ```
 $ nmcli dev status
 DEVICE           TYPE      STATE         CONNECTION
@@ -625,16 +549,12 @@ tap0             tun       unmanaged     --
 
 
 Delete the tap interface (or reboot)
-
-
 ```
 $ sudo ip link delete dev tap0
 ```
 
 
 Bring up the Ethernet device with ifup;
-
-
 ```
 $ sudo ifup enx00e04c680b24
 ```
@@ -661,16 +581,12 @@ ONBOOT=no
 
 
 After creating (or changing) this file, restart Network Manager with:
-
-
 ```
 $ sudo systemctl restart NetworkManager
 ```
 
 
 You should then check that network manager is not managing the **<code>enx00e04c680b24</code>** interface using the following and look for a status of "unmanaged"; if you see a status of "connected" or "unavailable" that means that Network Manager is trying to manage that interface (and it either has ethernet carrier or does not have carrier respectively).
-
-
 ```
 $ nmcli dev status
 DEVICE           TYPE      STATE         CONNECTION
@@ -684,16 +600,12 @@ tap0             tun       unmanaged     --
 
 
 Delete the tap interface (or reboot)
-
-
 ```
 $ sudo ip link delete dev tap0
 ```
 
 
 Bring up the Ethernet device with ifup;
-
-
 ```
 $ sudo ifup enx00e04c680b24
 ```
@@ -705,16 +617,12 @@ $ sudo ifup enx00e04c680b24
 If you don't have network manager installed, you can just manually configure the network interface using ifconfig or ip. **Note:** Your interface name (shown in **<code>red</code>**) is unique to each USB hub. Make sure you are using your own value.
 
 Using ifconfig
-
-
 ```
 $ sudo ifconfig enx00e04c680b24 inet 192.168.100.100 up
 ```
 
 
 Using IP
-
-
 ```
 $ sudo ip addr add 192.168.100.100/24 dev enx00e04c680b24
 $ sudo ip link set enx00e04c680b24 up
@@ -725,8 +633,6 @@ $ sudo ip link set enx00e04c680b24 up
 ## Boot Linux via tftp
 
 After you have configured your network, you should be able to boot Linux via tftp on your hardware!
-
-
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 (LX P=arty C=or1k.linux F=linux) $
@@ -734,8 +640,6 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 
 
 Restart tftpd server to make sure it is running;
-
-
 ```
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_stop
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start
@@ -764,8 +668,6 @@ Create a bridge
 
 
 Add interfaces to the bridge
-
-
 ```
 $ sudo brctl addif br0 tap0
 $ sudo brctl addif br0 enx00e04c680b24
@@ -773,8 +675,6 @@ $ sudo brctl addif br0 enx00e04c680b24
 
 
 Configure the bridge to be 192.168.100.100
-
-
 ```
 $ sudo ifconfig br0 192.168.100.100 netmask 255.255.255.0
 ```
