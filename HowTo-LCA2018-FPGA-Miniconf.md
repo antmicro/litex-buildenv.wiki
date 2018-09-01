@@ -4,7 +4,7 @@ https://j.mp/pre-fpga-lca2018
 
 [TOC]
 
-# Aim {#aim}
+# Aim
 
 This aim of these setup instructions are to do the following;
 
@@ -26,7 +26,7 @@ The first thing we will be doing at the Miniconf is confirming these processes a
 [#timvideos on irc.freenode.net](http://webchat.freenode.net/?channels=%23timvideos%2C%23linux.conf.au&uio=d4)
 
 
-# Requirements {#requirements}
+# Requirements
 
 **<span style="color:#ff0000;">To do this tutorial you will need;</span>**
 
@@ -58,24 +58,24 @@ The first thing we will be doing at the Miniconf is confirming these processes a
 #
 
 
-# Pre-work for the Miniconf {#pre-work-for-the-miniconf}
+# Pre-work for the Miniconf
 
 Everyone attending the tutorial must have completed this pre-work before the tutorial. The pre-work will be checked at the start of the tutorial and anyone who hasn't done the pre-work will be asked to leave, even if they have a valid ticket (no refund will be given).
 
 
-## Download & Install Vivado {#download-&-install-vivado}
+## Download & Install Vivado
 
 **The Xilinx Vivado toolchain is 16GB and may take many hours to download. **
 
 Follow the [instructions on the LiteX BuildEnv Wiki to download, install and get a license to Vivado](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado).
 
 
-## Download & Install LiteX Dependencies {#download-&-install-litex-dependencies}
+## Download & Install LiteX Dependencies
 
 Install bash, wget and realpath (part of coreutils in newer Ubuntu / Debian).
 
 
-## Download & setup udev rules {#download-&-setup-udev-rules}
+## Download & setup udev rules
 
 
 ```
@@ -106,7 +106,7 @@ $ sudo reboot
 
 
 
-## Download & setup the LiteX Build Environment {#download-&-setup-the-litex-build-environment}
+## Download & setup the LiteX Build Environment
 
 
 ```
@@ -124,7 +124,7 @@ You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
 **NOTE:** if you see an error like "bash: lm32-elf-ld: command not found..." you probably forgot to do the exports above.
 
 
-## Resuming Development {#resuming-development}
+## Resuming Development
 
 So you walked away and now need to start a new session. Here's how:
 
@@ -140,7 +140,7 @@ $ source ./scripts/enter-env.sh
 **NOTE:** if you see an error like "bash: lm32-elf-ld: command not found..." you probably forgot to do the exports above.
 
 
-## Test building gateware {#test-building-gateware}
+## Test building gateware
 
 This tests that you have Vivado successfully installed and are able to build gateware for the FPGA within a reasonable amount of time.
 
@@ -220,15 +220,15 @@ After the build has completed, you should have a **<code>image-gateware+bios+fir
 is less than 15 minutes<span style="color:#ff0000;">! </span></span></span></span></span>**
 
 
-## Try running test firmware inside QEMU {#try-running-test-firmware-inside-qemu}
+## Try running test firmware inside QEMU
 
 This tests you are able to run the firmware under emulation and thus the firmware was built correctly and your networking is working correctly.
 
 
-### Dependencies {#dependencies}
+### Dependencies
 
 
-#### Ubuntu / Debian {#ubuntu-debian}
+#### Ubuntu / Debian
 
 You need atftpd net boot images inside QEMU
 
@@ -258,7 +258,7 @@ $ sudo ufw allow 6069
 
 
 
-### Fedora {#fedora}
+### Fedora
 
 You need tftpd to net boot images inside QEMU
 
@@ -288,7 +288,7 @@ $ sudo dnf install tftp-server
 
 
 
-### Note about tftp setup {#note-about-tftp-setup}
+### Note about tftp setup
 
 If you already have a tftpd installed and configured, you're going to have problems here. This can include things started by inetd. You'll know this is the case if you get a "`cannot bind to 192.168.100.100 port 69 udp`" error from the below steps.
 
@@ -307,7 +307,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 **_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
 
 
-### Net booting firmware in QEmu {#net-booting-firmware-in-qemu}
+### Net booting firmware in QEmu
 
 Enter the LiteX Build Environment and then type
 
@@ -361,12 +361,12 @@ Then you're good to go. Now you should check that you can telnet to the firmware
 Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl-c" in the build-qemu session to exit qemu.
 
 
-## Try downloading and building Linux for OpenRISC 1000 {#try-downloading-and-building-linux-for-openrisc-1000}
+## Try downloading and building Linux for OpenRISC 1000
 
 This tests you are able to build Linux and boot it under emulation.
 
 
-### Dependencies {#dependencies}
+### Dependencies
 
 Install the tools required to build the Linux kernel on your computer.
 
@@ -395,7 +395,7 @@ $ sudo zypper in git gcc ncurses-devel libopenssl-devel ctags cscope
 
 
 
-### Doing the build of Linux {#doing-the-build-of-linux}
+### Doing the build of Linux
 
 Enter the environment and run the ./scripts/build-linux.sh, notice the two new exports in red!
 
@@ -457,7 +457,7 @@ ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
 After the image creation has completed, you should have a **<code>image-gateware+bios+linux.bin</code>** inside the <strong><code>build/arty_net_or1k.linux/</code></strong> directory.
 
 
-## Run Linux in QEMU {#run-linux-in-qemu}
+## Run Linux in QEMU
 
 Enter the LiteX environment and run the ./scripts/build-qemu.sh script
 
@@ -505,10 +505,10 @@ You can stop here if completing the prework.
 #
 
 
-# Set up at the Miniconf {#set-up-at-the-miniconf}
+# Set up at the Miniconf
 
 
-## Re-enter LiteX Environment {#re-enter-litex-environment}
+## Re-enter LiteX Environment
 
 If you have exited the LiteX environment, you will need to re-enter it.
 
@@ -522,7 +522,7 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 
 
 
-## Test loading the gateware {#test-loading-the-gateware}
+## Test loading the gateware
 
 **_This step will only work if you have a FPGA attached to your machine._**
 
@@ -579,14 +579,14 @@ Booting from serial...
 
 
 
-## Get Ethernet to bare metal firmware working {#get-ethernet-to-bare-metal-firmware-working}
+## Get Ethernet to bare metal firmware working
 
 Due to the Ethernet link being reset multiple times during the FPGA programming and booting sequence, your network needs to be manually configured to remain up rather than using automated management with network manager or systemd.
 
 You have been provided a USB Hub with an inbuilt Ethernet controller for connecting to the Arty. This should mean you don't need to break or affect your normal networking set up.
 
 
-### Debian Network Setup {#debian-network-setup}
+### Debian Network Setup
 
 Debian uses /etc/network/interfaces to control static configurations.
 
@@ -641,7 +641,7 @@ $ sudo ifup enx00e04c680b24
 
 
 
-### RedHat / Fedora Setup {#redhat-fedora-setup}
+### RedHat / Fedora Setup
 
 Redhat / Fedora uses `/etc/sysconfig/network-scripts/ifcfg-INTERFACE` script files to control static network interface configurations.
 
@@ -700,7 +700,7 @@ $ sudo ifup enx00e04c680b24
 
 
 
-### Manual Network Configuration {#manual-network-configuration}
+### Manual Network Configuration
 
 If you don't have network manager installed, you can just manually configure the network interface using ifconfig or ip. **Note:** Your interface name (shown in **<code>red</code>**) is unique to each USB hub. Make sure you are using your own value.
 
@@ -722,7 +722,7 @@ $ sudo ip link set enx00e04c680b24 up
 
 
 
-## Boot Linux via tftp {#boot-linux-via-tftp}
+## Boot Linux via tftp
 
 After you have configured your network, you should be able to boot Linux via tftp on your hardware!
 
@@ -750,11 +750,7 @@ You should get to a buildroot: login prompt.  You can login as "root" with no pa
 
 Note that the disk image served over TFTP does not include IP networking, telnetd, etc, so you will not be able to telnet to the Linux image booted via TFTP (only log in on the console).
 
-
-#
-
-
-# Advanced Setup {#advanced-setup}
+# Advanced Setup
 
 These set up instructions are **optional** and should only be attempted by advanced users!
 
