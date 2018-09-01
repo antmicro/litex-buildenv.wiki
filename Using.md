@@ -197,3 +197,14 @@ make view
 # or
 scripts/view-hdmi2usb.sh
 ```
+
+## 6) Loading permanently
+
+If you are happy with the firmware you can load it onto the board so that if
+persists after power cycle.
+
+
+```
+make flash
+```
+
