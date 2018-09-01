@@ -1,5 +1,6 @@
  * [[Getting Started]]
    * [[Bootstrap]]
+   * [[Using]]
    * [[Glossary]]  
 
  * [[Boards]]
