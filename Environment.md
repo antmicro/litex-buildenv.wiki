@@ -98,4 +98,13 @@
 
  * `make load` - Load firmware temporarily onto your board. Should come back from a power cycle in the previous state.
  * `make flash` - Permanently write firmware onto your board. After a power cycle the board will come up with your flashed configuration.
- 
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
