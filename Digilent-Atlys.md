@@ -1,10 +1,5 @@
 The Digilent Atlys board is the primary development platform for the HDMI2USB project.
 
- * [[Digilent Atlys Getting Started]]
- * [[Digilent Atlys Customization]]
- * [[Digilent Atlys Loading Firmware]]
- * [[Digilent Atlys Switches, Buttons and Status LEDs]]
- * [[Digilent Atlys Jumpers and Video Connections]]
 ## Steps for using your Atlys Board as a HDMI2USB device
 
 Step 0 - [Buy Atlys Board from Digilent](http://www.digilentinc.com/ATLYS/)
@@ -23,7 +18,9 @@ This step is **only required** if you need to "unbrick" a Digilent Atlys board w
 <br>
 <br>
 
-First find JP9 next to `USB PROG` connector. 
+## Customizing
+
+First find JP9 next to `USB PROG` connector.
 See image ![board top](https://raw.githubusercontent.com/timvideos/HDMI2USB_History/master/release/R1/doc/board-top.jpg)
 
 Turn over the board and look at the bottom of JP9
@@ -44,76 +41,9 @@ After following modifications use the listed process below;
 6. Power cycle the board.
  * Please see https://github.com/timvideos/HDMI2USB-misoc-firmware repo.
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+# Jumper Configuration
 
-<hr>
-<hr>
-<hr>
-
-# Old/Obsolete stuff
-
-***
-
-**FIXME(write script!)** *If you are an testing user, please try our [quick setup script](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/blob/master/setup.sh) from the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.*
-
-***
-
-There are multiple ways to load the Digilent Atlys board with firmware. The loading process occurs in 3 stages;
-
- * [Stage -1] - Set jumpers on the FPGA correctly.
- * [Stage 0] - Flash the Cypress FX2 chip with firmware suitable for flashing the FPGA
- * [Stage 1] - Flash the Xilinx Spartan-6 FPGA with HDMI2USB firmware
- * [Stage 2] - Flash the Cypress FX2 chip with HDMI2USB firmware *(nothing happens until you complete the following steps)*
- * [Stage 3] - Pull USB plug out of the computer, plug the USB plug back into the computer, the HDMI2USB device should appear.
-
-For each stage you must use at most **ONE** of the options.
-
-Prebuilt firmware blobs for the HDMI2USB can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
-
-<img src="https://docs.google.com/drawings/d/1DTWLqliTIxwiDRj7pmoYrW_TgtqNukXJaZddgkvEMb0/pub?w=996&amp;h=504">
-
-# Stage -1
-
-***FIXME: Write instructions for the correct jumper configuration of the board.***
+**FIXME: Write instructions for the correct jumper configuration of the board.**
 
 As the HDMI2USB firmware manipulates the EDID information the following jumpers must be **removed**;
  * JP2 (which connects the EDID lines from J1/HDMI IN to JA/HDMI OUT).
@@ -121,39 +51,14 @@ As the HDMI2USB firmware manipulates the EDID information the following jumpers 
 
 This is described in the [Atlys™ Board Reference Manual](http://www.digilentinc.com/Data/Products/ATLYS/Atlys_rm_V2.pdf) on "Video Input and Output (HDMI Ports)" (page 13).
 
+# Programming the FPGA
 
-# Stage 0 
+If you wish to program the Digilent Atlys outside of the LiteX Build Environment directly you can use;
 
-Out of the factory the Digilent Atlys board has Adept compatible firmware loaded. If you haven't written anything to the Cypress FX2's **flash** you can skip this stage.
-
-***FIXME: Write instructions if you have changed the Cypress FX chip's flash.***
-
-# Stage 1
-
-You must install **either**;
-
-* TODO: The [[libFPGAlink]] tool -- Follow these instructions if you are just using/testing a HDMI2USB.
-
-**or**
-
-* The [Xilinx IMPACT Tool](#xilinx-impact-tool) -- Follow these instructions if you are developing HDMI2USB firmware.
-
-**or**
-
-* The [Digilent Adept Tools](#digilent-adept-tools) -- Follow these instructions if you are just using/testing a HDMI2USB and already have the Digilent Adept Tools installed or wish to use one of their special features.
-
-
-#### Firmware Needed - hdmi2usb.**bit**
-
-In both cases, you will need the hdmi2usb.**bit** file for this stage. Prebuilt firmware blob can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
- * [Quick link to latest stable firmware](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/raw/master/hdmi2usb.bit).
- * [Quick link to latest testing firmware](https://FIXME).
-
-***
+* The [Xilinx IMPACT Tool](#xilinx-impact-tool)
+* The [Digilent Adept Tools](#digilent-adept-tools)
 
 ## Digilent Adept Tools
-
-_Follow either this section **or** the [Xilinx IMPACT Tool](#xilinx-impact-tool) section_
 
 To use this method you must have the [Adept 2.XX.XX Utilities](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) installed and [Adept 2.XX.XX Runtime](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2) installed.
 
@@ -189,24 +94,19 @@ $
 ```
  * Step 7 - Run `djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit`, output should be as follows; If it doesn't, see the [[Troubleshooting Digilent Adept tools]] section
 ```bash
-$ djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit 
+$ djtgcfg prog -d Atlys -i 0 -f hdmi2usb.bit
 Programming device. Do not touch your board. This may take a few minutes...
 Programming succeeded.
 $
 ```
- * Step 8 - The DONE light near the red RESET button should light up. 
+ * Step 8 - The DONE light near the red RESET button should light up.
 
-You have now completed Stage 1 - continue to Stage 2 to program the Cypress FX2 chip.
-
-***
 
 ## Xilinx IMPACT Tool
 
-_Follow either the [Digilent Adept Tools](#digilent-adept-tools) section **or** this section_
+The Xilinx IMPACT tool is useful if you are developing code in Xilinx ISE, so you can do one click download in the Xilinx Design tools.
 
-The Xilinx IMPACT tool is useful if you are developing HDMI2USB firmware, so you can do one click download in the Xilinx Design tools.
-
-IMPACT must be installed from the Xilinx Design Tools suite. Follow the [[Digilent Atlys Board: Adept Setup for Xilinx ISE]] for complete install instructions.
+IMPACT must be installed from the Xilinx Design Tools suite.
 
 ### Using the GUI
 
@@ -218,11 +118,9 @@ To avoid having to use the Impact GUI, the following script can be used https://
 impact -batch download.cmd
 ```
 
-***
-
 ## Checking Stage 1
 
-Once Stage 1 has been loaded onto the Atlys board, the HDMI matrix will be initialized. 
+Once Stage 1 has been loaded onto the Atlys board, the HDMI matrix will be initialized.
 
 The HDMI output ports should be showing the following graphic:
 
@@ -230,12 +128,12 @@ The HDMI output ports should be showing the following graphic:
 
 If you plug a device into the HDMI input ports, it should successfully detect a 1024x768 screen input. You should be able to switch to it via the buttons. See [[Digilent Atlys Board: Switches, Buttons and Status LEDs]] page for more information.
 
-# Stage 2
+# Programing the Cypress FX2
 
 Once you complete Stage 2 you be unable to go back to Stage 1 without a power cycle.
 
 You must **either** use;
-* The [fxload](#fxload) 
+* The [fxload](#fxload)
 
 **or**
 
@@ -246,8 +144,6 @@ You must **either** use;
 In both cases, you will need the hdmi2usb.**hex** file for this stage. Prebuilt firmware blob can be found in the [HDMI2USB-firmware-prebuilt](https://github.com/timvideos/HDMI2USB-firmware-prebuilt) repository.
  * [Quick link to latest stable firmware](https://github.com/timvideos/HDMI2USB-firmware-prebuilt/raw/master/hdmi2usb.hex).
  * [Quick link to latest testing firmware](https://FIXME).
-
-***
 
 ## fxload
 
@@ -273,16 +169,12 @@ $
 
  * Step 2 - Load the Cypress chip with the firmware using `./fxload -vvv -t fx2 -D 1443:0007 -I hdmi2usb.hex`. **This command will appear to return instantly!**
 
-***
-
 ## fx2loader
 
 You should also be able to use http://www.makestuff.eu/wordpress/software/fx2tools/
 ```
 ./fx2loader --vidpid=1443:0007 hdmi2usb.hex ram
 ```
-
-***
 
 # Stage 3
 
@@ -362,8 +254,7 @@ $ dmesg
 
 # Old/Obsolete stuff
 
-This information is copied from the [Status LEDs, Push buttons and Jumpers
-section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a/mithis.com/document/d/1sEhcLmseSLfqr2kH5UtSyMhg5yaNTnCkdNkSvA_ayq4/edit#heading=h.1rpnsf47mqjp). Make sure they are kept in sync!
+This information is copied from the [Status LEDs, Push buttons and Jumpers section in the "HDMI2USB - Developers Guide" document](https://docs.google.com/a/mithis.com/document/d/1sEhcLmseSLfqr2kH5UtSyMhg5yaNTnCkdNkSvA_ayq4/edit#heading=h.1rpnsf47mqjp). Make sure they are kept in sync!
 
 # Buttons
 

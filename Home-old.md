@@ -27,14 +27,6 @@ More information about the device can be found in the [wiki @ https://github.com
  * [[Resolutions]] - Information on video resolutions.
 
 Do you have a Digilent Atlys Board and want to use it for HDMI2USB development? Go to the following page:
-
-### [[Digilent Atlys Board]]
-
- * [[Digilent Atlys Board: Getting Started]]
- * [[Digilent Atlys Board: Customization]]
- * [[Digilent Atlys Board: Loading Firmware]]
- * [[Digilent Atlys Board: Switches, Buttons and Status LEDs]]
- * [[Digilent Atlys Board: Jumpers and Video Connections]]
 <br>
 <br>
 <br>
