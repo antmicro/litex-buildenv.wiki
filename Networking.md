@@ -213,23 +213,18 @@ $ sudo ip link set enx00e04c680b24 up
 
 ## Advanced Networking Setup
 
-These set up instructions are **optional** and should only be attempted by advanced users!
-
-<span style="color:#434343;">Setting up Bridge Config</span>
-
 If can be useful to have the 192.168.100.100 on both your ethernet interface *and* inside QEmu so you can quickly switch back and forth between them. You can do this by using the Linux bridge interface.
 
 Create a bridge
-
-**<code>$</code>** <strong><code>sudo brctl addbr br0</code></strong> \
-
+```
+$ sudo brctl addbr br0
+```
 
 Add interfaces to the bridge
 ```
 $ sudo brctl addif br0 tap0
 $ sudo brctl addif br0 enx00e04c680b24
 ```
-
 
 Configure the bridge to be 192.168.100.100
 ```
