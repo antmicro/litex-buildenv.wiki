@@ -22,6 +22,7 @@
    * [[Dev on Linux]]
    * [[Dev on Mac]]
    * [[Dev on Windows]]
+   * [[Networking]]
 
  * [[Gateware]]
    * [[LiteX]]
