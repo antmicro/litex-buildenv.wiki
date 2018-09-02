@@ -17,7 +17,7 @@ $ sudo ufw allow tftp
 $ sudo ufw allow 6069
 ```
 
-### Fedora
+#### Fedora
 
 You need tftpd server to net boot firmware;
 ```
@@ -48,7 +48,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 
 **_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
 
-### TFTP Server control
+## TFTP Server control
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
@@ -56,7 +56,7 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 (LX P=arty C=or1k) $ make tftpd_start         # Start the tftp server again
 ```
 
-### Net booting firmware in QEmu
+## Net booting firmware in QEmu
 
 Enter the LiteX Build Environment and then type
 ```
