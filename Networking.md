@@ -149,9 +149,9 @@ Redhat / Fedora uses `/etc/sysconfig/network-scripts/ifcfg-INTERFACE` script fil
 
 Create an <code>/etc/sysconfig/network-scripts/ifcfg-<strong>enx00e04c680b24</strong></code> file. 
 
-**Note:** Your interface name (shown in <strong><code>red</code></strong>) is unique to each USB hub. Make sure you are using your own value in the name of the file, and below.
+**Note:** Your interface name is unique to each USB hub. Make sure you are using your own value in the name of the file, and below.
 
-    DEVICE=**<code>enx00e04c680b24</code></strong>
+    `DEVICE=enx00e04c680b24`
 
 
     ```
