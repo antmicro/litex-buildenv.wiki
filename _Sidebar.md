@@ -54,5 +54,10 @@
    * [[HDMI2USB]]
    * [[FuPy]]
 
+ * [[Emulation & Simulation]]
+   * [[QEMU]]
+   * [[Renode]]
+   * [[Sim Target]]
+
  * [[Other Topics]]
    * [[Litex for Hardware Engineers]]
