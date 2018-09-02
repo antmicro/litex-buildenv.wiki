@@ -66,7 +66,7 @@ Enter the LiteX Build Environment and then type
 This will build QEmu, and create the tap interface (shared between the host and QEmu) the first time, and then start the tftp server on that interface.
 
 After running **<code>./scripts/build-qemu.sh</code>**, If you see something like this:
-```
+    ```
     Reading value 00000000 fr MDIO PHY 00000000 REG 0000001f
     reg 31: 0000
     Datasync
@@ -76,11 +76,11 @@ After running **<code>./scripts/build-qemu.sh</code>**, If you see something lik
     Etherbone listening on port 1234
     Telnet listening on port 23
     H2U 00:00:00>
-```
+    ```
 
 
 Then you're good to go. Now you should check that you can telnet to the firmware:
-```
+    ```
     $ telnet 192.168.100.50 23
     Trying 192.168.100.50...
     Connected to 192.168.100.50.
@@ -88,8 +88,7 @@ Then you're good to go. Now you should check that you can telnet to the firmware
 
     <hit enter a couple of times>
     H2U 00:00:42>
-```
-
+    ```
 
 Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl-c" in the build-qemu session to exit qemu.
 
@@ -103,11 +102,11 @@ You have been provided a USB Hub with an inbuilt Ethernet controller for connect
 
 Debian uses /etc/network/interfaces to control static configurations.
 
-Add the following to your  **<code>/etc/network/interfaces</code>** file. <strong>Note:</strong> Your interface name (shown in <strong><code>red</code></strong>) is unique to each USB hub. Make sure you are using your own value.
+Add the following to your `/etc/network/interfaces` file. 
 
+**Note:** Your interface name is unique to each USB hub. Make sure you are using your own value.
 
 ```
-
 iface enx00e04c680b24 inet static
 	address 192.168.100.100
 	netmask 255.255.255.0
@@ -121,7 +120,8 @@ $ sudo service network-manager restart
 ```
 
 
-You should then check that network manager is not managing the **<code>enx00e04c680b24</code>** interface using the following and look for a status of "unmanaged"; if you see a status of "connected" or "unavailable" that means that Network Manager is trying to manage that interface (and it either has ethernet carrier or does not have carrier respectively).
+You should then check that network manager is not managing the **`enx00e04c680b24`** interface using the following and look for a status of "unmanaged"; if you see a status of "connected" or "unavailable" that means that Network Manager is trying to manage that interface (and it either has ethernet carrier or does not have carrier respectively).
+
 ```
 $ nmcli dev status
 DEVICE           TYPE      STATE         CONNECTION
@@ -132,7 +132,6 @@ enx00e04c680b24  ethernet  unmanaged     --
 lo               loopback  unmanaged     --
 tap0             tun       unmanaged     --
 ```
-
 
 Delete the tap interface (or reboot)
 ```
@@ -148,19 +147,20 @@ $ sudo ifup enx00e04c680b24
 
 Redhat / Fedora uses `/etc/sysconfig/network-scripts/ifcfg-INTERFACE` script files to control static network interface configurations.
 
-Create an <code>/etc/sysconfig/network-scripts/ifcfg-<strong>enx00e04c680b24</strong></code> file. <strong>Note:</strong> Your interface name (shown in <strong><code>red</code></strong>) is unique to each USB hub. Make sure you are using your own value in the name of the file, and below.
+Create an <code>/etc/sysconfig/network-scripts/ifcfg-<strong>enx00e04c680b24</strong></code> file. 
 
+**Note:** Your interface name (shown in <strong><code>red</code></strong>) is unique to each USB hub. Make sure you are using your own value in the name of the file, and below.
 
     DEVICE=**<code>enx00e04c680b24</code></strong>
 
 
-```
+    ```
     NM_CONTROLLED=no
-ONBOOT=no
+    ONBOOT=no
     BOOTPROTO=static
     IPADDR=192.168.100.100
     NETMASK=255.255.255.0
-```
+    ```
 
 
 After creating (or changing) this file, restart Network Manager with:
