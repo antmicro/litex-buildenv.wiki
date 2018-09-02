@@ -1,1 +1,0 @@
-# This page has moved to [litex-buildenv Wiki](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado).
