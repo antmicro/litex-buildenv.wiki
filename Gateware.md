@@ -2,8 +2,8 @@
 
 `<platform>-<gateware>-<firmware>`
 
-Platform is described by `<board>[.<variant>][+<expansion module>]`
-Expansion module is `+<expansion module>@<on connector>[.<board>]`
+ * Platform is described by `<board>[.<variant>][+<expansion module>]`
+ * Expansion module is `+<expansion module>@<on connector>[.<board>]`
 
 #### Examples
 
