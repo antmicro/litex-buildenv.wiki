@@ -196,7 +196,7 @@ $ dmesg
 [150303.833885] cdc_acm 2-1.1:1.2: ttyACM0: USB ACM device
 ```
 
- * Step 4 - Use the device as required. 
+ * Step 4 - Use the device as required.
     * See [[Viewing]] for how to view the output on Linux.
     * See [[Cabling]] for how to connect the cables to the device.
 
@@ -260,7 +260,7 @@ This information is copied from the [Status LEDs, Push buttons and Jumpers secti
 
 | Button    | Description |
 | --------- | ------------------------- |
-| BTNU (N4) | Selects HDMI 0 as output. | 
+| BTNU (N4) | Selects HDMI 0 as output. |
 | BTNL (P4) | Selects HDMI 1 as output. |
 | BTNR (F6) | ???  |
 | BTND (P3) | Selects test pattern as output.  |
@@ -280,12 +280,12 @@ This information is copied from the [Status LEDs, Push buttons and Jumpers secti
 
 | LED  | Description |
 | -----| ------------------------- |
-| LED0 | Indicates HDMI 0 input is connected. 
+| LED0 | Indicates HDMI 0 input is connected.
 | LED1 | Indicates HDMI 1 input is connected.
 | LED2 | If on then UVC is MJPEG if off then output is RAW.
-| LED3 | Flab B (Full Flag) of cypress USB device. 
-| LED4 | Flab C (Empty Flag) of cypress USB device. 
-| LED5 | SLWR signal to cypress USB device. 
+| LED3 | Flab B (Full Flag) of cypress USB device.
+| LED4 | Flab C (Empty Flag) of cypress USB device.
+| LED5 | SLWR signal to cypress USB device.
 | LED7:6 | Combination of LED7 and 6 tells which input source is selected as output to HDMI matrix and USB.
 
 ## Expected Status
@@ -432,7 +432,7 @@ Make sure the jumpers in the `Notes` section above are set. Then you need the fo
 ```
 USB Micro PROG --> Capture Computer
 
-Presenters Laptop --> HDMI Input 0 
+Presenters Laptop --> HDMI Input 0
 Capture Computer  --> HDMI Input 1
 
 HDMI Output 0 --> Projector
@@ -443,30 +443,30 @@ HDMI Output 1 --> Confidence Monitor
 
 ### HDMI Connectors
 
-|              | J1: IN         |  J2: Out      |    J3: IN        |             | JA: BiDi | 
+|              | J1: IN         |  J2: Out      |    J3: IN        |             | JA: BiDi |
 | ------------ | -------------- | ------------- | ---------------- | ----------- | -------- |
 | **Type** | HDMI Type A | HDMI Type A | HDMI Type A | - | HDMI Micro D |
 | **Location** |  | | | - | |
 | **Pin / Signal** | **FPGA Pin** | **FPGA Pin** | **FPGA Pin** | **Pin/Signal** | **FPGA Pin** |
-|  1: D2+      | B12            |  B8           |    J16           |  1: HPD     | JP3*     | 
-|  2: D2_S     | GND            |  GND          |    GND           |  2: RES     | VCCB2    | 
-|  3: D2-      | A12            |  A8           |    J18           |  3: D2+     | N5       | 
-|  4: D1+      | B11            |  C7           |    L17           |  4: D2_S    | GND      | 
-|  5: D1_S     | GND            |  GND          |    GND           |  5: D2-     | P6       | 
-|  6: D1-      | A11            |  A7           |    L18           |  6: D1+     | T4       | 
-|  7: D0+      | G9             |  D8           |    K17           |  7: D1_S    | GND      | 
-|  8: D0_S     | GND            |  GND          |    GND           |  8: D1-     | V4       | 
-|  9: D0-      | F9             |  C8           |    K18           |  9: D0+     | R3       | 
-| 10: Clk+     | D11            |  B6           |    H17           | 10: D0_S    | GND      | 
-| 11: Clk_S    | GND            |  GND          |    GND           | 11: D0-     | T3       | 
-| 12: Clk-     | C11            |  A6           |    H18           | 12: Clk+    | T9       | 
-| 13: CEC      | NC             |  0K to Gnd    |    NC            | 13: Clk_S   | GND      | 
-| 14: RES      | NC             |  NC           |    NC            | 14: Clk-    | V9       | 
-| 15: SCL      | C13            |  D9           |    M16           | 15: CEC     | VCCB2    | 
-| 16: SDA      | A13            |  C9           |    M18           | 16: Gnd     | GND      | 
-| 17: Gnd      | GND            |  GND          |    GND           | 17: SCL     | C13[2]   | 
-| 18: 5V       | JP4[1]         |  5V           |    JP8[1]        | 18: SCA     | A13[2]   | 
-| 19: HPD      | 1K to 5V       |  NC           |    1K to 5V      | 19: 5V      | JP3      | 
+|  1: D2+      | B12            |  B8           |    J16           |  1: HPD     | JP3      |
+|  2: D2_S     | GND            |  GND          |    GND           |  2: RES     | VCCB2    |
+|  3: D2-      | A12            |  A8           |    J18           |  3: D2+     | N5       |
+|  4: D1+      | B11            |  C7           |    L17           |  4: D2_S    | GND      |
+|  5: D1_S     | GND            |  GND          |    GND           |  5: D2-     | P6       |
+|  6: D1-      | A11            |  A7           |    L18           |  6: D1+     | T4       |
+|  7: D0+      | G9             |  D8           |    K17           |  7: D1_S    | GND      |
+|  8: D0_S     | GND            |  GND          |    GND           |  8: D1-     | V4       |
+|  9: D0-      | F9             |  C8           |    K18           |  9: D0+     | R3       |
+| 10: Clk+     | D11            |  B6           |    H17           | 10: D0_S    | GND      |
+| 11: Clk_S    | GND            |  GND          |    GND           | 11: D0-     | T3       |
+| 12: Clk-     | C11            |  A6           |    H18           | 12: Clk+    | T9       |
+| 13: CEC      | NC             |  0K to Gnd    |    NC            | 13: Clk_S   | GND      |
+| 14: RES      | NC             |  NC           |    NC            | 14: Clk-    | V9       |
+| 15: SCL      | C13            |  D9           |    M16           | 15: CEC     | VCCB2    |
+| 16: SDA      | A13            |  C9           |    M18           | 16: Gnd     | GND      |
+| 17: Gnd      | GND            |  GND          |    GND           | 17: SCL     | C13[2]   |
+| 18: 5V       | JP4[1]         |  5V           |    JP8[1]        | 18: SCA     | A13[2]   |
+| 19: HPD      | 1K to 5V       |  NC           |    1K to 5V      | 19: 5V      | JP3      |
 
   * [1]: jumper can disconnect Vdd
   * [2]: shared with J1 I2C signals via jumper JP2
