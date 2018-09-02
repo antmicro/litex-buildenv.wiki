@@ -1,7 +1,7 @@
-Using Windows to develop Litex
+Using Base On Windows to develop LiteX Build Environment
 ===============================
 
-Linux runs pretty well on Windows.  Well enough to build and use Litex.
+Linux runs pretty well on Windows, well enough to build and use LiteX Build Environment.
 
 Pre-work
 --------

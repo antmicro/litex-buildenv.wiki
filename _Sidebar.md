@@ -1,3 +1,8 @@
+ * [[Getting Started]]
+   * [[Bootstrap]]
+   * [[Using]]
+   * [[Common Errors]]
+   * [[Glossary]]  
 
  * [[Boards]]
    * [[Boards: Supported]]
@@ -18,6 +23,7 @@
  * [[Gateware]]
    * [[LiteX]]
    * [[Soft CPU]]
+   * [[Targets]]
    * [[Peripherals]]
      * [[Storage]]
      * [[Interface]]
@@ -41,6 +47,8 @@
    * [[Dev on Windows]]
 
  * [[Applications]]
+   * [[HDMI2USB]]
+   * [[FuPy]]
 
  * [[Other Topics]]
    * [[Litex for Hardware Engineers]]

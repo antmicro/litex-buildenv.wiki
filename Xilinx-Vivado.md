@@ -4,6 +4,8 @@ Vivado is free as in beer but **not** free as in freedom, this is the only non-F
 
 We are using *"Vivado Design Suite - HLx Editions"* and the *2017.3* release (Other 2017/2018 releases *may* work, but it is not guaranteed). You will also need the free WebPack license.
 
+[[Xilinx Vivado]] does **not** support the Spartan 6 or Spartan 3 series of parts (such as found on the Atlys. MimasV2 and Opsis boards), for these FPGAs you will need to use [[Xilinx ISE]] instead.
+
 <br><br><br>
 
 # Download & Install Vivado
