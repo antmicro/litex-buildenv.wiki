@@ -1,6 +1,6 @@
 # USB ID table
 
- * This page is published at https://github.com/timvideos/HDMI2USB/wiki/USB-IDs
+ * This page is published at https://github.com/timvideos/litex-buildenv/wiki/USB-IDs
  * [More information about the Opsis USB IDs can be found in the developer documentation](https://opsis.hdmi2usb.tv/getting-started/usb-ids.html).
 
 ### Primary USB IDs
