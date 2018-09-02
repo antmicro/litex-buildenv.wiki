@@ -2,8 +2,8 @@
 
 `<platform>-<gateware>-<firmware>`
 
- `<board>[.<variant>][+<expansion module>]`
- `+<expansion module>@<on connector>[.<board>]`
+Platform is described by `<board>[.<variant>][+<expansion module>]`
+Expansion module is `+<expansion module>@<on connector>[.<board>]`
 
 #### Examples
 
@@ -13,17 +13,17 @@
 
 ##### Advanced Opsis
 
-An Opsis board with;
- * a LowSpeedIO (liso) in the TOFE socket
-   * An XYZ module on the LowSpeedIO's *Arduino* header.
-   * A pmoduart module on the LowSpeedIO's *pmod1* header.
+ * An Opsis board with;
+   * a LowSpeedIO (liso) in the TOFE socket
+     * An XYZ module on the LowSpeedIO's *Arduino* header.
+     * A pmoduart module on the LowSpeedIO's *pmod1* header.
 
 `opsis+lsio@tofe+xyz@arduino.lsio+pmoduart@pmod1.lsio`
 
-`opsis+`
- * `lsio@tofe+`
-   * `xyz@arduino.lsio+`
-   * `pmoduart@pmod1.lsio`
+* `opsis+`
+   * `lsio@tofe+`
+     * `xyz@arduino.lsio+`
+     * `pmoduart@pmod1.lsio`
 
 ##### Multiple sockets
 
