@@ -26,6 +26,7 @@
  * [[Gateware]]
    * [[LiteX]]
    * [[Soft CPU]]
+     * [[BIOS]]
    * [[Targets]]
    * [[Peripherals]]
      * [[Storage]]
