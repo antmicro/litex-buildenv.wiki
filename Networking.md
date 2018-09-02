@@ -46,7 +46,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 
 **NOTE**: A LiteX BIOS change around 2018-01-18 allowed it to support both TFTP boot from a high-numbered port (UDP/6069 was chosen in timvideos/litex-buildenv) and also to fall back to the well known UDP/69.  If you installed/updated your litex-buildenv on/after 2018-01-18 try checking for tftpd running on UDP/6069 instead (which will hopefully reduce the conflicts with tftpd running as a system daemon).
 
-**_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
+**FIXME:** We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3).
 
 ## TFTP Server control
 
