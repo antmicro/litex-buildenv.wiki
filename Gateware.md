@@ -15,10 +15,10 @@
 
  * An Opsis board with;
    * a LowSpeedIO (liso) in the TOFE socket
-     * An XYZ module on the LowSpeedIO's *Arduino* header.
+     * An FooBar module on the LowSpeedIO's *Arduino* header.
      * A pmoduart module on the LowSpeedIO's *pmod1* header.
 
-`opsis+lsio@tofe+xyz@arduino.lsio+pmoduart@pmod1.lsio`
+`opsis+lsio@tofe+foobar@arduino.lsio+pmoduart@pmod1.lsio`
 
 * `opsis+`
    * `lsio@tofe+`
