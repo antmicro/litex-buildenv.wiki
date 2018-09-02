@@ -199,13 +199,14 @@ $ sudo ifup enx00e04c680b24
 
 If you don't have network manager installed, you can just manually configure the network interface using ifconfig or ip. **Note:** Your interface name (shown in **<code>red</code>**) is unique to each USB hub. Make sure you are using your own value.
 
-Using ifconfig
+#### Using ifconfig
+
 ```
 $ sudo ifconfig enx00e04c680b24 inet 192.168.100.100 up
 ```
 
+#### Using IP
 
-Using IP
 ```
 $ sudo ip addr add 192.168.100.100/24 dev enx00e04c680b24
 $ sudo ip link set enx00e04c680b24 up
