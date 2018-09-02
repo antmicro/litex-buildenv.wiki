@@ -4,8 +4,8 @@
    * [[Common Errors]]
    * [[Glossary]]  
    * [[HowTos]]
-      * [[HowTo LCA2018 FPGA Miniconf]]
-      * [[HowTo FuPy Arty A7]]
+      * [LCA2018 FPGA Miniconf](HowTo-LCA2018-FPGA-Miniconf.md)
+      * [FuPy Arty A7](HowTo-FuPy-Arty-A7.md)
 
  * [[Boards]]
    * [[Boards: Supported]]
