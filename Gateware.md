@@ -5,13 +5,13 @@
  `<board>[.<variant>][+<expansion module>]`
  `+<expansion module>@<on connector>[.<board>]`
 
-##### Examples
+#### Examples
 
-###### Simple Opsis
+##### Simple Opsis
 
  * opsis+lsio@tofe
 
-###### Advanced Opsis
+##### Advanced Opsis
 
 An Opsis board with;
  * a LowSpeedIO (liso) in the TOFE socket
@@ -23,7 +23,7 @@ opsis+
    * xyz@arduino.lsio+
    * pmoduart@pmod1.lsio
 
-###### Multiple sockets
+##### Multiple sockets
 
 Board with two TOFE sockets which are both populated with LowSpeedIO boards.
 
@@ -33,11 +33,11 @@ Board with two TOFE sockets which are both populated with LowSpeedIO boards.
    * liso@tofe2+
       * xyz@arduino.liso.tofe2
 
-###### Opsis with AXIOM
+##### Opsis with AXIOM
 
  * opsis+tofe.axiom+a
 
-###### Board variants
+##### Board variants
 
 The two minispartan6 variants;
 
