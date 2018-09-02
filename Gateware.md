@@ -1,9 +1,6 @@
 ### Naming
 
-
-Platform
-
-<platform>-<gateware>-<firmware>
+`<platform>-<gateware>-<firmware>`
 
  `<board>[.<variant>][+<expansion module>]`
  `+<expansion module>@<on connector>[.<board>]`
