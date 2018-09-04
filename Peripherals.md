@@ -1,0 +1,3 @@
+Import data from the [LiteX/MiSoC Architectures (Arch) and Operating Systems (OS) Google DoC](https://docs.google.com/document/d/1dWYUMVC8n_F4rtF1Eg7_mjpBFVuT5eWKjuZlBdSp-3U/edit#heading=h.q7iw8otem7nc).
+
+There is also a table of information in [the **litex (liteDRAM, liteVideo, liteEth) Supported boards & Interfaces** spreadsheet](https://docs.google.com/spreadsheets/d/1q5CUI289TjGw9c66wAesOHlvH8RVo-OK6_yJ4btzZPA/edit).
