@@ -17,7 +17,7 @@ cd openocd_riscv
 wget https://raw.githubusercontent.com/m-labs/VexRiscv-verilog/master/cpu0.yaml
 sudo apt-get install -y libyaml-dev libtool autoconf build-essential git pkg-config pkgconf # or other equivalent command
 ./bootstrap
-./configure --enable-dummy
+./configure --enable-dummy --disable-werror
 make
 ./src/openocd -c 'interface dummy' \
               -c 'adapter_khz 1' \
