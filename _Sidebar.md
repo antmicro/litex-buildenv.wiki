@@ -41,6 +41,7 @@
        * [[PMOD]]
        * [[TOFE]]
        * [[AXIOM]]
+   * [[Images]]
 
  * [[Firmware]]
    * [[Bare Metal]]
