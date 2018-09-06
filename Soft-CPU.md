@@ -26,6 +26,8 @@ The RISC V soft CPUs support `rv32i` on smaller FPGAs, and `rv32im` on larger FP
 
  * [J-Core Open Processor](http://j-core.org/) -- a [Hitachi SuperH](https://en.wikipedia.org/wiki/SuperH) instruction set clean room implementation
 
+ * [`darkrisc`](https://github.com/darklife/darkriscv) -- a work in progress minimal RISC V instruction set CPU, implementing *most of* `rv32i`
+
 ## LiteX CPU cores
 
 The [LiteX CPU core definitions](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu) are the definitive list of possibly supported CPUs, but some additional support may be needed in the `litex-buildenv` in order to actually use some of those CPU cores.
