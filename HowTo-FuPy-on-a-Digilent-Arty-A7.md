@@ -1,4 +1,4 @@
-# Arty A7 Setup
+# Digilent Arty A7 Setup
 
 ## Introduction
 
