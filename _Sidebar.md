@@ -13,6 +13,7 @@
    * [[Boards: Supported]]
    * [[Boards: In Progress]]
    * [[Boards: Proposed]]
+   * [[Boards: Adding]]
 
  * [[Environment]]
    * [[conda]]
