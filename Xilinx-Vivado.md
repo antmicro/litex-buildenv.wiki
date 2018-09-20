@@ -72,6 +72,7 @@ We only need the minimal features -- untick all but the following:
  * Design Tools / Vivado Design Suite / Vivado
  * Devices / Production Devices / 7 Series / <all>
 
+["Installing Vivado screen shots"](Xilinx-Vivado-screen-shots)
 <br><br><br>
 
 ## Setting up a license
