@@ -1,17 +1,17 @@
 ![welcome](screen_shots/1_welcome.png)
 
-![accept](2_accept.png)
+![accept](screen_shots/2_accept.png)
 
-![select_WebPACK](3_select_WebPACK.png)
+![select_WebPACK](screen_shots/3_select_WebPACK.png)
 
-![customiz](4_customize.png)
+![customiz](screen_shots/4_customize.png)
 
-![dir](5_dir.png)
+![dir](screen_shots/5_dir.png)
 
-![summary](6_summary.png)
+![summary](screen_shots/6_summary.png)
 
-![update1](A1_update1.png)
+![update1](screen_shots/A1_update1.png)
 
-![update_summary](A2_update_summary.png)
+![update_summary](screen_shots/A2_update_summary.png)
 
-![progress_bar_graphs](progress_bar_graphs.png)
+![progress_bar_graphs](screen_shots/progress_bar_graphs.png)
