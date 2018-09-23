@@ -2,9 +2,10 @@ For [Series 7 FPGAs](https://www.xilinx.com/support/documentation/selection-guid
 
 Vivado is free as in beer but **not** free as in freedom, this is the only non-FOSS tool used.
 
-We are using *"Vivado Design Suite - HLx Editions"* and the *2017.3* release (Other 2017/2018 releases *may* work, but it is not guaranteed). You will also need the free WebPack license.
+We are using *"Vivado Design Suite - HLx Editions"*. 
+You will also need the free WebPack license.
 
-[[Xilinx Vivado]] does **not** support the Spartan 6 or Spartan 3 series of parts (such as found on the Atlys. MimasV2 and Opsis boards), for these FPGAs you will need to use [[Xilinx ISE]] instead.
+Vivado does not support the Spartan 6 or Spartan 3 series of parts (such as found on the Atlys. MimasV2 and Opsis boards), for these FPGAs you will need to use [[Xilinx ISE]] instead.
 
 <br><br><br>
 
@@ -72,6 +73,7 @@ We only need the minimal features -- untick all but the following:
  * Design Tools / Vivado Design Suite / Vivado
  * Devices / Production Devices / 7 Series / <all>
 
+["Installing Vivado screen shots"](Xilinx-Vivado-screen-shots)
 <br><br><br>
 
 ## Setting up a license
