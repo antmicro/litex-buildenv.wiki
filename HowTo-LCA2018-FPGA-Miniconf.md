@@ -207,19 +207,15 @@ This tests you are able to run the firmware under emulation and thus the firmwar
 
 #### Ubuntu / Debian
 
-You need atftpd net boot images inside QEMU
+You need atftpd net boot images inside QEMU, qemu build dependencies, and some other stuff.
 ```
-sudo apt-get install atftpd
-```
-
-You also need some build dependencies;
-```
-sudo apt-get install libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools
-sudo apt install bison flex
-sudo apt build-dep qemu # maybe?
+sudo apt-get install atftpd libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools bison flex
+sudo apt build-dep qemu
 ```
 
 You may also need to add an app exclusion for ufw, to allow inbound tftp connections:
+=======
+If you are running the ufw firewall (or whatever firewall) you may need to add an app exclusion to allow inbound tftp connections:
 ```
 sudo ufw allow tftp
 sudo ufw allow 6069
@@ -262,7 +258,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 **_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
 
 
-### Net booting firmware in QEmu
+### Net booting firmware in QEMU
 
 Enter the LiteX Build Environment and then type
 ```
@@ -270,7 +266,7 @@ Enter the LiteX Build Environment and then type
 ```
 
 
-This will build QEmu, and create the tap interface (shared between the host and QEmu) the first time, and then start the tftp server on that interface.
+This will build QEMU, and create the tap interface (shared between the host and QEMU) the first time, and then start the tftp server on that interface.
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
@@ -652,7 +648,7 @@ These set up instructions are **optional** and should only be attempted by advan
 
 <span style="color:#434343;">Setting up Bridge Config</span>
 
-If can be useful to have the 192.168.100.100 on both your ethernet interface *and* inside QEmu so you can quickly switch back and forth between them. You can do this by using the Linux bridge interface.
+If can be useful to have the 192.168.100.100 on both your ethernet interface *and* inside QEMU so you can quickly switch back and forth between them. You can do this by using the Linux bridge interface.
 
 Create a bridge
 
