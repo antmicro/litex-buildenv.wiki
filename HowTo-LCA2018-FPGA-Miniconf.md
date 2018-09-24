@@ -215,19 +215,12 @@ This tests you are able to run the firmware under emulation and thus the firmwar
 
 #### Ubuntu / Debian
 
-You need atftpd net boot images inside QEMU
+You need atftpd net boot images inside QEMU, qemu build dependencies, and some other stuff.
 ```
-$ sudo apt-get install atftpd
+$ sudo apt build-dep qemu
+$ sudo apt-get install atftpd libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools bison flex 
 ```
-
-You also need some build dependencies;
-```
-$ sudo apt-get install libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools
-$ sudo apt install bison flex
-$ sudo apt build-dep qemu # maybe?
-```
-
-You may also need to add an app exclusion for ufw, to allow inbound tftp connections:
+If you are running the ufw firewall (or whatever firewall) you may need to add an app exclusion to allow inbound tftp connections:
 ```
 $ sudo ufw allow tftp
 $ sudo ufw allow 6069
