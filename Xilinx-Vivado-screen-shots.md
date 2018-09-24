@@ -16,4 +16,7 @@
 
 ![update_summary](screen_shots/A2_update_summary.png)
 
+![B1_help_manage_license](screen_shots/B1_help_manage_license.png)
+
+![B2_license_manager](screen_shots/B2_license_manager.png)
 
