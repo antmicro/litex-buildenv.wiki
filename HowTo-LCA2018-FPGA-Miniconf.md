@@ -1,14 +1,12 @@
 # Linux.conf.au 2018 FPGA Miniconf Set Up Instructions
 
-https://j.mp/pre-fpga-lca2018
-
-[TOC]
-
 # Aim
 
-This aim of these setup instructions are to do the following;
+This aim of these instructions is to get your machine prepped: packages installed, repos cloned, permissions set, firewalls configured, etc.  Learning about FPGAs and all the tools will come later.
 
- * Make sure that your hardware meets the minimum requirements to complete the Miniconf work in reasonable amount of time.
+If you are not ready when the event starts, you may be asked to leave to make room for someone who is ready.
+
+ * Make sure that your hardware is fast enough.
  * Get the Xilinx Vivado FPGA toolchain downloaded, installed and set up. The process will check;
    * You have successfully installed the toolchain and gotten a license.
    * You are able to produce stuff which can be loaded onto an FPGA.
@@ -19,8 +17,6 @@ This aim of these setup instructions are to do the following;
    * You are able to netboot the system under emulation (checking your network setup / firewall / etc).
    * You are able to build Linux and boot it under emulation.
 
-The first thing we will be doing at the Miniconf is confirming these processes also work with your hardware.
-
 
 # For support please join [#timvideos on irc.freenode.net](http://webchat.freenode.net/?channels=%23timvideos%2C%23linux.conf.au&uio=d4)
 
@@ -28,8 +24,6 @@ The first thing we will be doing at the Miniconf is confirming these processes a
 # Requirements
 
 **<span style="color:#ff0000;">To do this tutorial you will need;</span>**
-
-
 
  * A x86-64bit computer running modern Linux Distro **(ARM and x86-32bit is not supported)**,
    * Tested distros include;
@@ -39,12 +33,10 @@ The first thing we will be doing at the Miniconf is confirming these processes a
      * Debian "testing" on 2017-11-11 (Debian Sid /may/ also work)
    * Your shell must be bash (for now)
  * Your computer must be fast enough to do the following quickly (under 10mins).
-   * Compile FPGA "gateware" with Vivado - [see the Test building gateware section](#test-building-gateware).
-   * Compile the or1k Linux kernel configuration from scratch - [see the "Try downloading and building Linux for OpenRISC 1000" section](#try-downloading-and-building-linux-for-openrisc-1000).
-   * **_These times can be measured and checked as part of the setup process [described in the "Pre-work for the Miniconf" section below](#pre-work-for-the-miniconf) and are clearly marked in red._**
+   * Compile FPGA "gateware" with Vivado
+   * Compile the or1k Linux kernel configuration from scratch
  * **~50gb** of free disk space
  * **8gb** of RAM
- * Using a virtual machine may work but is **<span style="color:#ff0000;">*not* recommended</span>**.
  * Either
    * Option 1
      * 1 * free USB-C port
@@ -84,15 +76,15 @@ $ make install
 
 Reload udev rules:
 ```
-$ sudo udevadm control --reload-rules
+sudo udevadm control --reload-rules
 ```
 
 
 Get the right permissions
 ```
-$ sudo adduser $USER video
-$ sudo adduser $USER dialout
-$ sudo reboot
+sudo adduser $USER video
+sudo adduser $USER dialout
+sudo reboot
 ```
 
 
@@ -217,39 +209,39 @@ This tests you are able to run the firmware under emulation and thus the firmwar
 
 You need atftpd net boot images inside QEMU
 ```
-$ sudo apt-get install atftpd
+sudo apt-get install atftpd
 ```
 
 You also need some build dependencies;
 ```
-$ sudo apt-get install libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools
-$ sudo apt install bison flex
-$ sudo apt build-dep qemu # maybe?
+sudo apt-get install libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools
+sudo apt install bison flex
+sudo apt build-dep qemu # maybe?
 ```
 
 You may also need to add an app exclusion for ufw, to allow inbound tftp connections:
 ```
-$ sudo ufw allow tftp
-$ sudo ufw allow 6069
+sudo ufw allow tftp
+sudo ufw allow 6069
 ```
 
 ### Fedora
 
 You need tftpd to net boot images inside QEMU
 ```
-$ sudo dnf install tftp-server
+sudo dnf install tftp-server
 ```
 
 You also need some build dependencies;
 ```
-$ sudo dnf install glib2-devel pixman-devel libftdi-devel uml_utilities openvpn bison flex
+sudo dnf install glib2-devel pixman-devel libftdi-devel uml_utilities openvpn bison flex
 ```
 
 On Fedora you may need to configure your firewall with;
 ```
-$ sudo firewall-cmd --zone=FedoraWorkstation --add-service tftp
-$ sudo firewall-cmd --zone=FedoraWorkstation --add-port 6069/udp
-```
+sudo firewall-cmd --zone=FedoraWorkstation --add-service tftp
+sudo firewall-cmd --zone=FedoraWorkstation --add-port 6069/udp
+
 
 ### Note about tftp setup
 
@@ -327,19 +319,19 @@ Install the tools required to build the Linux kernel on your computer.
 
 On Ubuntu, you can get these tools by running:
 ```
-$ sudo apt-get install build-essential libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
+sudo apt-get install build-essential libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
 ```
 
 
 On Red Hat based systems like Fedora, Scientific Linux, and CentOS you can run:
 ```
-$ sudo yum install gcc make git ctags ncurses-devel openssl-devel
+sudo yum install gcc make git ctags ncurses-devel openssl-devel
 ```
 
 
 And on SUSE based systems (like SLES and Leap), you can run:
 ```
-$ sudo zypper in git gcc ncurses-devel libopenssl-devel ctags cscope
+sudo zypper in git gcc ncurses-devel libopenssl-devel ctags cscope
 ```
 
 
@@ -531,7 +523,7 @@ iface enx00e04c680b24 inet static
 After changing this file, restart Network Manager with;
 
 ```
-$ sudo service network-manager restart
+sudo service network-manager restart
 ```
 
 
@@ -550,13 +542,13 @@ tap0             tun       unmanaged     --
 
 Delete the tap interface (or reboot)
 ```
-$ sudo ip link delete dev tap0
+sudo ip link delete dev tap0
 ```
 
 
 Bring up the Ethernet device with ifup;
 ```
-$ sudo ifup enx00e04c680b24
+sudo ifup enx00e04c680b24
 ```
 
 
@@ -582,7 +574,7 @@ ONBOOT=no
 
 After creating (or changing) this file, restart Network Manager with:
 ```
-$ sudo systemctl restart NetworkManager
+sudo systemctl restart NetworkManager
 ```
 
 
@@ -601,13 +593,13 @@ tap0             tun       unmanaged     --
 
 Delete the tap interface (or reboot)
 ```
-$ sudo ip link delete dev tap0
+sudo ip link delete dev tap0
 ```
 
 
 Bring up the Ethernet device with ifup;
 ```
-$ sudo ifup enx00e04c680b24
+sudo ifup enx00e04c680b24
 ```
 
 
@@ -618,14 +610,14 @@ If you don't have network manager installed, you can just manually configure the
 
 Using ifconfig
 ```
-$ sudo ifconfig enx00e04c680b24 inet 192.168.100.100 up
+sudo ifconfig enx00e04c680b24 inet 192.168.100.100 up
 ```
 
 
 Using IP
 ```
-$ sudo ip addr add 192.168.100.100/24 dev enx00e04c680b24
-$ sudo ip link set enx00e04c680b24 up
+sudo ip addr add 192.168.100.100/24 dev enx00e04c680b24
+sudo ip link set enx00e04c680b24 up
 ```
 
 
@@ -669,12 +661,14 @@ Create a bridge
 
 Add interfaces to the bridge
 ```
-$ sudo brctl addif br0 tap0
-$ sudo brctl addif br0 enx00e04c680b24
+sudo brctl addif br0 tap0
+sudo brctl addif br0 enx00e04c680b24
 ```
 
 
 Configure the bridge to be 192.168.100.100
 ```
-$ sudo ifconfig br0 192.168.100.100 netmask 255.255.255.0
+sudo ifconfig br0 192.168.100.100 netmask 255.255.255.0
 ```
+
+original doc:  https://j.mp/pre-fpga-lca2018
