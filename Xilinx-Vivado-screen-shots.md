@@ -8,7 +8,7 @@
 
 ![dir](screen_shots/5_dir.png)
 
-![progress_bar_graphs](6_screen_shots/progress_bar_graphs.png)
+![progress_bar_graphs](screen_shots/6_progress_bar_graphs.png)
 
 ![summary](screen_shots/7_summary.png)
 
