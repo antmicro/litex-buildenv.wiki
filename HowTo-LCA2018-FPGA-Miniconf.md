@@ -263,7 +263,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 **_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
 
 
-### Net booting firmware in QEmu
+### Net booting firmware in QEMU
 
 Enter the LiteX Build Environment and then type
 ```
@@ -271,7 +271,7 @@ Enter the LiteX Build Environment and then type
 ```
 
 
-This will build QEmu, and create the tap interface (shared between the host and QEmu) the first time, and then start the tftp server on that interface.
+This will build QEMU, and create the tap interface (shared between the host and QEMU) the first time, and then start the tftp server on that interface.
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
@@ -653,7 +653,7 @@ These set up instructions are **optional** and should only be attempted by advan
 
 <span style="color:#434343;">Setting up Bridge Config</span>
 
-If can be useful to have the 192.168.100.100 on both your ethernet interface *and* inside QEmu so you can quickly switch back and forth between them. You can do this by using the Linux bridge interface.
+If can be useful to have the 192.168.100.100 on both your ethernet interface *and* inside QEMU so you can quickly switch back and forth between them. You can do this by using the Linux bridge interface.
 
 Create a bridge
 
