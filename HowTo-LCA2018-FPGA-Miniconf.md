@@ -237,7 +237,7 @@ On Fedora you may need to configure your firewall with;
 ```
 sudo firewall-cmd --zone=FedoraWorkstation --add-service tftp
 sudo firewall-cmd --zone=FedoraWorkstation --add-port 6069/udp
-
+```
 
 ### Note about tftp setup
 
