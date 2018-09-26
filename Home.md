@@ -24,7 +24,7 @@ These include;
 ## [[Boards]]
 
 The LiteX Build Environment supports a
-[large number of FPGA boards](Boards.md), but not all boards can be used for
+[large number of FPGA boards](https://docs.google.com/spreadsheets/d/1XTHfdYXuvwoYdPXm4M6qDA0D2fZCPy220-9q6qZpTw4/edit?usp=sharing), but not all boards can be used for
 all projects.
 
 ## [[Firmware]]
