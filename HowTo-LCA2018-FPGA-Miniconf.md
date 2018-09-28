@@ -394,7 +394,6 @@ After the image creation has completed, you should have a **<code>image-gateware
 
 Enter the LiteX environment and run the ./scripts/build-qemu.sh script
 
-For Centos-7, you will need to run  ./scripts/build-linux.sh"./scripts/build-linux.sh"require centos,
 ```
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-qemu.sh
 ...
