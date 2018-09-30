@@ -665,6 +665,12 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 
 Restart tftpd server to make sure it is running;
 ```
+$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+
+(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
+...
+(LX P=arty C=or1k.linux F=linux) $
+
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_stop
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start
 
