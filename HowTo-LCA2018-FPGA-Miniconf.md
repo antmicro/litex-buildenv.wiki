@@ -90,11 +90,11 @@ sudo reboot
 
 
 ```
-$ git clone https://github.com/timvideos/litex-buildenv.git
-$ cd litex-buildenv
-$ export CPU=or1k PLATFORM=arty TARGET=net
-$ ./scripts/download-env.sh
-$ source ./scripts/enter-env.sh
+git clone https://github.com/timvideos/litex-buildenv.git
+cd litex-buildenv
+export CPU=or1k PLATFORM=arty TARGET=net
+./scripts/download-env.sh
+source ./scripts/enter-env.sh
 (LX P=arty C=or1k) $
 ```
 
@@ -107,9 +107,9 @@ You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
 
 So you walked away and now need to start a new session. Here's how:
 ```
-$ cd litex-buildenv
-$ export CPU=or1k PLATFORM=arty TARGET=net
-$ source ./scripts/enter-env.sh
+cd litex-buildenv
+export CPU=or1k PLATFORM=arty TARGET=net
+source ./scripts/enter-env.sh
 (LX P=arty C=or1k) $
 ```
 
