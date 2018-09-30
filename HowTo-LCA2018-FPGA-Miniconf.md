@@ -428,19 +428,17 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 
 ## Re-enter LiteX Environment
 
-If you have exited the LiteX environment, you will need to re-enter it.
+If you have exited the LiteX environment, you will need to re-enter it. See "Resuming Development" above.
 ```
-See "Resuming Development" above.
-
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 (LX P=arty C=or1k.linux F=linux) $
 ```
 
-
-
 ## Test loading the gateware and HDMI2USB bare metal firmware via serial
 
 **_This step will only work if you have a FPGA attached to your machine._**
+
+**_Make sure that `FIRMWARE=firmware` for this test._**
 
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
