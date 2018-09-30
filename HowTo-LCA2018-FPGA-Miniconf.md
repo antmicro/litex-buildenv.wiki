@@ -438,13 +438,13 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 
 
 
-## Test loading the gateware
+## Test loading the gateware and HDMI2USB bare metal firmware via serial
 
 **_This step will only work if you have a FPGA attached to your machine._**
 
-
 ```
-(LX P=arty C=or1k.linux F=linux) $ make gateware-load
+$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+(LX P=arty C=or1k.linux) $ make gateware-load
 openocd -f board/digilent_arty.cfg -c "init; pld load 0 build/arty_net_or1k//gateware/top.bit; exit"
 ...
 Info : clock speed 10000 kHz
@@ -491,7 +491,7 @@ BIOS> serialboot
 Booting from serial...
 ```
 
-## Get Ethernet to bare metal firmware working
+## Get Ethernet to HDMI2USB bare metal firmware working
 
 Due to the Ethernet link being reset multiple times during the FPGA programming and booting sequence, your network needs to be manually configured to remain up rather than using automated management with network manager or systemd.
 
