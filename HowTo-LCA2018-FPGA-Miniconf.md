@@ -66,11 +66,9 @@ Install bash, wget and realpath (part of coreutils in newer Ubuntu / Debian).
 
 
 ```
-$ git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
-
-
-$ cd HDMI2USB-mode-switch/udev
-$ make install
+git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
+cd HDMI2USB-mode-switch/udev
+make install
 ```
 
 
