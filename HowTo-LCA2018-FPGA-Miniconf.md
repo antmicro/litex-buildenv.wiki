@@ -432,6 +432,7 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 If you have exited the LiteX environment, you will need to re-enter it. See "Resuming Development" above.
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+$ source ./scripts/enter-env.sh
 (LX P=arty C=or1k.linux F=linux) $
 ```
 
@@ -443,6 +444,7 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+$ source ./scripts/enter-env.sh
 (LX P=arty C=or1k.linux) $ make gateware-load
 openocd -f board/digilent_arty.cfg -c "init; pld load 0 build/arty_net_or1k//gateware/top.bit; exit"
 ...
@@ -505,7 +507,6 @@ Add the following to your  **<code>/etc/network/interfaces</code>** file. <stron
 
 
 ```
-
 iface enx00e04c680b24 inet static
 	address 192.168.100.100
 	netmask 255.255.255.0
@@ -557,7 +558,7 @@ Create an <code>/etc/sysconfig/network-scripts/ifcfg-<strong>enx00e04c680b24</st
 
 ```
     NM_CONTROLLED=no
-ONBOOT=no
+    ONBOOT=no
     BOOTPROTO=static
     IPADDR=192.168.100.100
     NETMASK=255.255.255.0
@@ -634,7 +635,7 @@ Restart tftpd server to make sure it is running;
 ```
 
 
-You should get to a buildroot: login prompt.  You can login as "root" with no password.
+You should get to a `buildroot: login` prompt.  You can login as "root" with no password.
 
 Note that the disk image served over TFTP does not include IP networking, telnetd, etc, so you will not be able to telnet to the Linux image booted via TFTP (only log in on the console).
 
