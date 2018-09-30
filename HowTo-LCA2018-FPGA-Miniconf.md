@@ -191,8 +191,7 @@ After the build has completed, you should have a **<code>image-gateware+bios+fir
 **Building the gateware will be run multiple times during the miniconf.** It will be impossible to complete the tasks required during the day if this process takes too long. There is also no form of "incremental" build for FPGA gateware at the moment.
 
  \
-**<span style="color:#ff0000;">Please make sure the number shown in red <span style="text-decoration:underline;"><span style="color:#ff0000;">above<span style="color:#ff0000;">  \
-is less than 15 minutes<span style="color:#ff0000;">! </span></span></span></span></span>**
+**<span style="color:#ff0000;">Please make sure the number shown in red <span style="text-decoration:underline;"><span style="color:#ff0000;">above<span style="color:#ff0000;"> is less than 15 minutes<span style="color:#ff0000;">! </span></span></span></span></span>**
 
 
 ## Try running test firmware inside QEMU
