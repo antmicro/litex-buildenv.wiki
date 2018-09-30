@@ -657,18 +657,13 @@ Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl
 ## Boot Linux via tftp
 
 After you have configured your network, you should be able to boot Linux via tftp on your hardware!
-```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-(LX P=arty C=or1k.linux F=linux) $
-```
 
-
-Restart tftpd server to make sure it is running;
 ```
+$ # Enter the environment
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 (LX P=arty C=or1k.linux F=linux) $
 
-(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
+(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh	# Build Linux kernel
 ...
 ...
   AR      built-in.o
