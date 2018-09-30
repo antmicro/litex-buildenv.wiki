@@ -127,7 +127,7 @@ This tests that you have Vivado successfully installed and are able to build gat
 Enter the LiteX Build Environment and then type;
 ```
 (LX P=arty C=or1k) $ make gateware
-…
+...
 Creating bitstream load up from address 0x00000000
 Loading bitfile top.bit
 Writing file ./top.bin
@@ -151,6 +151,7 @@ INFO: [Common 17-206] Exiting Vivado at Tue Nov 14 23:11:28 2017...
 real    10m29.385s
 user    25m22.864s
 sys     1m47.932s
+(LX P=arty C=or1k) $
 ```
 
 
@@ -658,12 +659,46 @@ Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl
 
 After you have configured your network, you should be able to boot Linux via tftp on your hardware!
 
+#### Enter the environment
 ```
-$ # Enter the environment
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 (LX P=arty C=or1k.linux F=linux) $
+```
 
-(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh	# Build Linux kernel
+#### Build the gateware
+```
+(LX P=arty C=or1k.linux F=linux) $ make gateware
+...
+Creating bitstream load up from address 0x00000000
+Loading bitfile top.bit
+Writing file ./top.bin
+Writing log file ./top.prm
+===================================
+Configuration Memory information
+===================================
+File Format        BIN
+Interface          SPIX4
+Size               16M
+Start Address      0x00000000
+End Address        0x00FFFFFF
+
+Addr1         Addr2         Date                    File(s)
+0x00000000    0x0021728B    Nov 14 23:11:26 2017    top.bit
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_cfgmem completed successfully
+# quit
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 14 23:11:28 2017...
+
+real    10m29.385s
+user    25m22.864s
+sys     1m47.932s
+(LX P=arty C=or1k.linux F=linux) $
+```
+
+#### Build the Linux kernel
+
+```
+(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
 ...
 ...
   AR      built-in.o
@@ -682,11 +717,19 @@ sys	0m15.816s
 -rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
 + ln -sf .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_or1k.linux//software/linux/firmware.bin
 (LX P=arty C=or1k.linux F=linux) $
+```
 
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop		# Restart tftpd_server
+#### Restart tftpd server
+
+```
+(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start
-
 (LX P=arty C=or1k.linux F=linux) $ make tftp			# Copy Linux firmware to tftp server
+```
+
+#### Load the build
+
+```
 (LX P=arty C=or1k.linux F=linux) $ make gateware-load		# Load the gateware to the FPGA
 (LX P=arty C=or1k.linux F=linux) $ make firmware-connect	# Connect to the serial console
 ```
