@@ -20,6 +20,8 @@ If you are not ready when the event starts, you may be asked to leave to make ro
 
 # For support please join [#timvideos on irc.freenode.net](http://webchat.freenode.net/?channels=%23timvideos%2C%23linux.conf.au&uio=d4)
 
+---
+---
 
 # Requirements
 
@@ -45,6 +47,9 @@ If you are not ready when the event starts, you may be asked to leave to make ro
      * 1 * free USB-A (3.0 compatible) port
      * Ordered kit for USB-A computer.
 
+---
+---
+
 # Pre-work for the Miniconf
 
 Everyone attending the tutorial must have completed this pre-work before the tutorial. The pre-work will be checked at the start of the tutorial and anyone who hasn't done the pre-work will be asked to leave, even if they have a valid ticket (no refund will be given).
@@ -64,7 +69,6 @@ Install bash, wget and realpath (part of coreutils in newer Ubuntu / Debian).
 
 ## Download & setup udev rules
 
-
 ```
 git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
 cd HDMI2USB-mode-switch/udev
@@ -76,7 +80,6 @@ Reload udev rules:
 ```
 sudo udevadm control --reload-rules
 ```
-
 
 Get the right permissions
 ```
@@ -155,13 +158,11 @@ sys     1m47.932s
 
 **NOTE:** Get complaints about missing .so files, you need to install ncurses
 
-NOTE : If you get an error about missing vers, that means your vivado has not been installed correctly. The script checks for Vivado in /opt/Xilinx/Vivado. Either reinstall vivado in that location or soft link your installation directory, if installed somewhere else, by doing the following:
-
-
-
- * (LX P=arty C=or1k) $ mkdir /opt/Xilinx
- * (LX P=arty C=or1k) $ mkdir /opt/Xilinx/Vivado
- * (LX P=arty C=or1k) $ ln -s $current_installation_dir_vivado /opt/Xilinx
+**NOTE:** If you get an error about missing vers, that means your Vivado has not been installed correctly. The script checks for Vivado in /opt/Xilinx/Vivado. Either reinstall Vivado in that location or soft link your installation directory, if installed somewhere else, by doing the following:
+  ```
+  (LX P=arty C=or1k) $ mkdir /opt/Xilinx
+  (LX P=arty C=or1k) $ ln -s $current_installation_dir_vivado /opt/Xilinx
+  ```
 
 
 ```
@@ -190,7 +191,6 @@ After the build has completed, you should have a **<code>image-gateware+bios+fir
 
 **Building the gateware will be run multiple times during the miniconf.** It will be impossible to complete the tasks required during the day if this process takes too long. There is also no form of "incremental" build for FPGA gateware at the moment.
 
- \
 **<span style="color:#ff0000;">Please make sure the number shown in red <span style="text-decoration:underline;"><span style="color:#ff0000;">above<span style="color:#ff0000;"> is less than 15 minutes<span style="color:#ff0000;">! </span></span></span></span></span>**
 
 
@@ -205,13 +205,12 @@ This tests you are able to run the firmware under emulation and thus the firmwar
 #### Ubuntu / Debian
 
 You need atftpd net boot images inside QEMU, qemu build dependencies, and some other stuff.
+
 ```
 sudo apt-get install atftpd libpixman-1-dev pkg-config libglib2.0-dev python-minimal libftdi-dev uml-utilities openvpn net-tools bison flex
 sudo apt build-dep qemu
 ```
 
-You may also need to add an app exclusion for ufw, to allow inbound tftp connections:
-=======
 If you are running the ufw firewall (or whatever firewall) you may need to add an app exclusion to allow inbound tftp connections:
 ```
 sudo ufw allow tftp
@@ -338,7 +337,6 @@ Enter the environment and run the `./scripts/build-linux.sh`, notice the two new
 
 ```
 (LX P=arty C=or1k) $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-
 (LX P=arty C=or1k.linux F=linux) $
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
 ...
@@ -418,9 +416,13 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start   # Start the tftp server again
 ```
 
-
+---
+---
 
 # The instructions from here can only be done **after you receive hardware.** You can stop here if completing the prework.
+
+---
+---
 
 # Set up at the Miniconf
 
