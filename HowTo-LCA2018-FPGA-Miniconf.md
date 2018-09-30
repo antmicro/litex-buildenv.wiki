@@ -254,7 +254,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 **_<span style="color:#ff0000;">FIXME: We need better detection and set up of tftpd. See this [github issue](https://github.com/timvideos/litex-buildenv/issues/3)<span style="color:#ff0000;">.</span></span>_**
 
 
-### Net booting firmware in QEMU
+### Net booting HDMI2USB bare metal firmware in QEMU
 
 Enter the LiteX Build Environment and then type
 ```
@@ -610,6 +610,48 @@ sudo ip addr add 192.168.100.100/24 dev enx00e04c680b24
 sudo ip link set enx00e04c680b24 up
 ```
 
+## Boot HDMI2USB bare metal firmware via tftp
+
+
+If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
+```
+(LX P=arty C=or1k) $ make tftpd_stop          # Stop any previously run tftp server
+```
+
+```
+$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+$ source ./scripts/enter-env.sh
+(LX P=arty C=or1k.linux) $ make tftpd_start         # Start the tftp server again
+(LX P=arty C=or1k.linux) $ make tftp                # Copy firmware to tftp server directory
+(LX P=arty C=or1k.linux) $ make gateware-load       # Load gateware
+(LX P=arty C=or1k.linux) $ make firmware-connect    # Connect to the serial console
+```
+
+After running **<code>make firmware-connect</code>**, if you see something like this:
+```
+    Reading value 00000000 fr MDIO PHY 00000000 REG 0000001f
+    reg 31: 0000
+    Datasync
+    Reading value 0000bc00 fr MDIO PHY 00000000 REG 00000011
+    MDIO mode: 1000Mbps / link: up
+    uIP init done with ip 192.168.100.50
+    Etherbone listening on port 1234
+    Telnet listening on port 23
+    H2U 00:00:00>
+```
+
+Then you're good to go. Now you should check that you can telnet to the firmware:
+```
+    $ telnet 192.168.100.50 23
+    Trying 192.168.100.50...
+    Connected to 192.168.100.50.
+    Escape character is '^]'.
+
+    <hit enter a couple of times>
+    H2U 00:00:42>
+```
+
+Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl-c" in the build-qemu session to exit qemu.
 
 
 ## Boot Linux via tftp
