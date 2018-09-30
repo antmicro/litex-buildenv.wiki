@@ -666,19 +666,35 @@ $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 Restart tftpd server to make sure it is running;
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+(LX P=arty C=or1k.linux F=linux) $
 
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
 ...
+...
+  AR      built-in.o
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+  LD      vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/openrisc/boot/vmlinux.bin
+  Kernel: arch/openrisc/boot/vmlinux.bin is ready
+make[1]: Leaving directory '/home/tansell/github/timvideos/HDMI2USB-litex-firmware/build/arty_net_or1k.linux/software/linux'
+
+real	1m20.355s
+user	3m35.120s
+sys	0m15.816s
++ ls -l .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
+-rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
++ ln -sf .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_or1k.linux//software/linux/firmware.bin
 (LX P=arty C=or1k.linux F=linux) $
 
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop
+(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop		# Restart tftpd_server
 (LX P=arty C=or1k.linux F=linux) $ make tftpd_start
 
-(LX P=arty C=or1k.linux F=linux) $ make tftp
-(LX P=arty C=or1k.linux F=linux) $ make gateware-load
-(LX P=arty C=or1k.linux F=linux) $ make firmware-connect
+(LX P=arty C=or1k.linux F=linux) $ make tftp			# Copy Linux firmware to tftp server
+(LX P=arty C=or1k.linux F=linux) $ make gateware-load		# Load the gateware to the FPGA
+(LX P=arty C=or1k.linux F=linux) $ make firmware-connect	# Connect to the serial console
 ```
-
 
 You should get to a `buildroot: login` prompt.  You can login as "root" with no password.
 
