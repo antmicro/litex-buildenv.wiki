@@ -452,7 +452,7 @@ Info : clock speed 10000 kHz
 Info : JTAG tap: xc7.tap tap/device found: 0x0362d093 (mfg: 0x049 (Xilinx), part: 0x362d, ver: 0x0)
 loaded file build/arty_net_or1k//gateware/top.bit to pld device 0 in 1s 838755us
 
-(LX P=arty C=or1k.linux F=linux) $ make firmware-load
+(LX P=arty C=or1k.linux) $ make firmware-load
 …
 make[1]: Leaving directory '/home/joel/dev/timvideos/HDMI2USB-litex-firmware/build/arty_net_or1k/software/firmware'
 
