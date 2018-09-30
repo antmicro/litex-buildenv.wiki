@@ -332,7 +332,7 @@ sudo zypper in git gcc ncurses-devel libopenssl-devel ctags cscope
 
 ### Doing the build of Linux
 
-Enter the environment and run the ./scripts/build-linux.sh, notice the two new exports in red!
+Enter the environment and run the `./scripts/build-linux.sh`, notice the two new exports in red!
 
 **Note:** If you already have a local Linux git checkout, you can make this step faster by doing a "`export LINUX_GITLOCAL=<.git directory of Linux checkout>`" - otherwise the script below will clone you a new Linux repo from scratch.
 
