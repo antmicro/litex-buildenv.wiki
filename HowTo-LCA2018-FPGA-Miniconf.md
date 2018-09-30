@@ -393,13 +393,19 @@ Enter the LiteX environment and run the ./scripts/build-qemu.sh script
 ```
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-qemu.sh
 ...
-Welcome to Buildroot
-buildroot login:
+[    1.050000] Freeing unused kernel memory: 3168K
+[    1.050000] This architecture does not have kernel memory protection.
+Starting logging: OK
+Initializing random number generator... done.
+Starting network: OK
+Starting dropbear sshd: OK
+
 ```
 
 
 Once at the "`buildroot login:`" screen, you should be able to login with the username "`root`";
 ```
+...
 Welcome to Buildroot
 buildroot login: root
 Jan  1 00:00:08 login[63]: root login on 'console'
@@ -660,6 +666,7 @@ Exit telnet by typing "ctrl-] q" in the telnet session to exit telnet, and "ctrl
 After you have configured your network, you should be able to boot Linux via tftp on your hardware!
 
 #### Enter the environment
+
 ```
 $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 (LX P=arty C=or1k.linux F=linux) $
@@ -732,6 +739,76 @@ sys	0m15.816s
 ```
 (LX P=arty C=or1k.linux F=linux) $ make gateware-load		# Load the gateware to the FPGA
 (LX P=arty C=or1k.linux F=linux) $ make firmware-connect	# Connect to the serial console
+
+        __   _ __      _  __
+       / /  (_) /____ | |/_/
+      / /__/ / __/ -_)>  <
+     /____/_/\__/\__/_/|_|
+ SoC BIOS / CPU: MOR1K / 100MHz
+(c) Copyright 2012-2018 Enjoy-Digital
+(c) Copyright 2007-2018 M-Labs Limited
+Built Sep 30 2018 15:46:25
+
+BIOS CRC passed (49bfb887)
+Timer with delta zero, disabling
+Timer with delta zero, disabling
+Timer with delta zero, disabling
+Initializing SDRAM...
+SDRAM now under software control
+Best read bitslip: 0
+Read delays scan:
+m0: 00000000000000000000000000000000
+m1: 00000000000000000000000000000000
+Read delays: 1:32-33  0:32-33  completed
+SDRAM now under hardware control
+Memtest OK
+Booting from serial...
+Press Q or ESC to abort boot completely.
+sL5DdSMmkekro
+Timer with delta zero, disabling
+Timeout
+Booting from network...
+Local IP : 192.168.100.50
+Remote IP: 192.168.100.100
+Fetching from: UDP/6069
+Sep 30 15:46:28 tansell-glaptop atftpd[116596.140139553613568]: socket may listen on any address, including broadcast
+Sep 30 15:46:28 tansell-glaptop atftpd[116596.140139553613568]: Serving boot.bin to 192.168.100.50:7642
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: Server thread exiting
+Successfully downloaded 7885172 bytes from boot.bin over TFTP
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: socket may listen on any address, including broadcast
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: Serving cmdline.txt to 192.168.100.50:7642
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: File build/tftpd//cmdline.txt not found
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: Server thread exiting
+Unable to download cmdline.txt over TFTP
+No command line parameters found
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: socket may listen on any address, including broadcast
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: Serving initrd.bin to 192.168.100.50:7642
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: File build/tftpd//initrd.bin not found
+Sep 30 15:46:30 tansell-glaptop atftpd[116596.140139553613568]: Server thread exiting
+Unable to download initrd.bin over TFTP
+No initial ramdisk found
+Executing booted program at 0x40000000
+[    0.000000] Compiled-in FDT at c04903c0
+[    0.000000] Linux version 4.15.0-rc1-00020-g29dad80f9179 (tansell@tansell-glaptop) (gcc version 5.4.0 (5.4.0_4334_g9310fdc97ee)) #5 Sun Sep 30 07:51:47 CDT 2018
+[    0.000000] CPU: OpenRISC-0 (revision 0) @100 MHz
+[    0.000000] -- dcache disabled
+[    0.000000] -- icache disabled
+...
+[    1.050000] Freeing unused kernel memory: 3168K
+[    1.050000] This architecture does not have kernel memory protection.
+Starting logging: OK
+Initializing random number generator... done.
+Starting network: OK
+Starting dropbear sshd: OK
+
+Welcome to Buildroot
+buildroot login: root
+Jan  1 00:00:08 login[63]: root login on 'console'
+# ls /
+bin      init     linuxrc  opt      run      tmp
+dev      lib      media    proc     sbin     usr
+etc      lib32    mnt      root     sys      var
+#
 ```
 
 You should get to a `buildroot: login` prompt.  You can login as "root" with no password.
