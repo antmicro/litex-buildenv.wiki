@@ -438,8 +438,8 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 
 If you have exited the LiteX environment, you will need to re-enter it. See "Resuming Development" above.
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-$ source ./scripts/enter-env.sh
+export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+source ./scripts/enter-env.sh
 (LX P=arty C=or1k.linux F=linux) $
 ```
 
@@ -450,8 +450,8 @@ $ source ./scripts/enter-env.sh
 **_Make sure that `FIRMWARE=firmware` for this test._**
 
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
-$ source ./scripts/enter-env.sh
+export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+source ./scripts/enter-env.sh
 (LX P=arty C=or1k.linux) $ make gateware-load
 openocd -f board/digilent_arty.cfg -c "init; pld load 0 build/arty_net_or1k//gateware/top.bit; exit"
 ...
