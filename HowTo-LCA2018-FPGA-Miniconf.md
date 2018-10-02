@@ -338,7 +338,6 @@ Enter the environment and run the `./scripts/build-linux.sh`, notice the two new
 
 ```
 (LX P=arty C=or1k) $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-(LX P=arty C=or1k.linux F=linux) $
 (LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
 ...
   AR      built-in.o
