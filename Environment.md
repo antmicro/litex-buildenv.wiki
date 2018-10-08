@@ -101,6 +101,22 @@
  * `make flash` - Permanently write firmware onto your board. After a power cycle the board will come up with your flashed configuration.
 
 
+# Updating the Environment
+
+From time to time you may need to update your environment to get the latest changes from the upstream git or conda repositories.  This is generally done by running the `./scripts/download-env.sh` script again.
+
+Running the `./scripts/download-env.sh` script on an existing environment will:
+
+ - Update python and utilities
+ - Update conda on its packages
+ - Update git submodules
+
+### Updating git submodules
+
+If you have make changes to any git submodules and are now trying to update you may find that running `./scripts/download-env.sh` or `git submodules update --init` does not pick up the latest changes as expected.
+
+To **force** an update of submodules you can do `git reset --hard` in the submodule directory.  Note, this will cause you to loose any uncommitted changes.  To avoid this it is best to develop git submodule changes on a feature branch.
+
 <br>
 <br>
 <br>
