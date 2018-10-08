@@ -113,7 +113,7 @@ Running the `./scripts/download-env.sh` script on an existing environment will:
 
 ### Updating git submodules
 
-If you have make changes to any git submodules and are now trying to update you may find that running `./scripts/download-env.sh` or `git submodules update --init` does not pick up the latest changes as expected.
+If you have made changes to any git submodules and are now trying to update you may find that running `./scripts/download-env.sh` or `git submodules update --init` does not pick up the latest changes as expected.
 
 To **force** an update of submodules you can do `git reset --hard` in the submodule directory.  Note, this will cause you to loose any uncommitted changes.  To avoid this it is best to develop git submodule changes on a feature branch.
 
