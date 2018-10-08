@@ -22,7 +22,8 @@
      - Arty
 
   * TODO: Cyclone V based boards require [[Quartus Prime]]
-    Intel Quartus Price (was Altera Quatrus II) is a propitary toolchain which *must be installed manually*.
+
+    Intel Quartus Prime (was Altera Quatrus II) is a propitary toolchain which *must be installed manually*.
 
     These boards include;
      - De0 Nano
