@@ -25,7 +25,7 @@
     Altera Quatras is a propitary toolchain which *must be installed manually*.
 
     These boards include;
-     - De Nano???
+     - De0 Nano
 
   * TODO: ICE40 based boards require [Yosys, Anancr-PNR]().
     [XXXX] is an open source toolchain which can be installed automatically.
