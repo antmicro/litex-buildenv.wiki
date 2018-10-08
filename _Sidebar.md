@@ -22,6 +22,7 @@
      * [[Xilinx Vivado]]
      * [[Xilinx ISE]] 
      * [[Project IceStorm]]
+     * [[Quartus Prime]]
    * [[Dev on Linux]]
    * [[Dev on Mac]]
    * [[Dev on Windows]]
