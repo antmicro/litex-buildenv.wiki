@@ -9,6 +9,12 @@
 
 Older devices (Spartan 3 & Spartan 6)
 
+# Intel
+
+## Quartus Prime
+
+(was Altera Quartus II) supports Cyclone IV and V
+
 # Open Source
 
 ## Project IceStorm
