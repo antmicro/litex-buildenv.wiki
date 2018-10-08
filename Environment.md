@@ -21,8 +21,8 @@
      - Nexys_Video,
      - Arty
 
-  * TODO: Cyclone V based boards require [Altera Quatras]()
-    Altera Quatras is a propitary toolchain which *must be installed manually*.
+  * TODO: Cyclone V based boards require [[Quartus Prime]]
+    Intel Quartus Price (was Altera Quatrus II) is a propitary toolchain which *must be installed manually*.
 
     These boards include;
      - De0 Nano
