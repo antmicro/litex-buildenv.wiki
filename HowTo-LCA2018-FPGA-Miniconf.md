@@ -1,5 +1,13 @@
 # Linux.conf.au 2018 FPGA Miniconf Set Up Instructions
 
+TOC: 
+ * [Aim](#aim)
+ * [Requirements](#Requirements)
+ * [Download & Install Vivado](#download--install-vivado)
+ * [Download & Install LiteX Dependencies](#download--install-litex-dependencies)
+ * [Resuming Development](#resuming-development)
+ * [Set up at the Miniconf (on fpga hardware)](#set-up-at-the-miniconf)
+
 # Aim
 
 This aim of these instructions is to get your machine prepped: packages installed, repos cloned, permissions set, firewalls configured, etc.  Learning about FPGAs and all the tools will come later.
