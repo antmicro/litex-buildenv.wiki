@@ -8,8 +8,8 @@ For Linux support an FPGA must have some type of large dynamic ram such as SDRAM
 
 Litex requires a set of openrisc linux patches available at https://github.com/timvideos/linux-litex.  These ultimately need to go upstream.  The patches include:
 
-* EVBAR support `arch/openrisc` Supporting kernel not loaded at 0x0
-* Bootvector `arch/openrisc` Support not booting from 0x0
+* EVBAR support `arch/openrisc` Supporting kernel not loaded at `0x0`
+* Bootvector `arch/openrisc` Support not booting from the openrisc default `0x100`
 * LiteUart driver `drivers` 
 * LiteEth driver `drivers`
 * LitexInfo driver `drivers`
