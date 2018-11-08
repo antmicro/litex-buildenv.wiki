@@ -105,7 +105,7 @@ To flash the gateware and the BIOS at once, use the following command:
 make gateware-flash
 ```
 
-Once the output pauses in the USB serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
+On Icebreaker, the output will be sent through the USB serial console. Currently TinyFPGA BX requires an external UART. TX should be connected to Pin 1 and RX to Pin 2 (as labeled on the TinyFPGA BX silkscreen). Either way, once the output pauses in the serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
 
 ## Building and running MicroPython (FμPy)
 
