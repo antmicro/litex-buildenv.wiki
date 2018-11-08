@@ -7,6 +7,7 @@
       * [Presentation Recording](HowTo-Presentation-Recording)
       * [LCA2018 FPGA Miniconf](HowTo-LCA2018-FPGA-Miniconf)
       * [FμPy on Arty A7](HowTo-FuPy-on-a-Digilent-Arty-A7)
+      * [FμPy on Icebreaker/TinyFPGA BX](HowTo-FuPy-on-Icebreaker-and-TinyFPGA-BX)
    * [[Help]]
 
  * [[Boards]]
