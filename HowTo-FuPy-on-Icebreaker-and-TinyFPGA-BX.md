@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This how-to guide is for people who want to get started running MicroPython on a [Icebreaker iCE40UP5k] (http://icebreaker-fpga.com) or [TinyFPGA BX](https://tinyfpga.com) using [FμPy](https://fupy.github.io/). The process for booting either board is extremely similar, so this guide combines the two.
+This how-to guide is for people who want to get started running MicroPython on a [Icebreaker iCE40UP5k](http://icebreaker-fpga.com) or [TinyFPGA BX](https://tinyfpga.com) using [FμPy](https://fupy.github.io/). The process for booting either board is extremely similar, so this guide combines the two.
 
 By the end of this guide you will have a MicroPython [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) running on the board's FPGA using a Soft CPU.
 
