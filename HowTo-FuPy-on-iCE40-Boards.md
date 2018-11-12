@@ -38,6 +38,8 @@ user buttons + LEDs and a serial UART.
 You will need;
  * A micro USB cable to connect the Icebreaker to your laptop.
 
+---
+
 ### Tier 2
 
 Tier 2 boards can be used without any physical modification but have some type
@@ -49,6 +51,8 @@ The HX8K only has limited RAM for MicroPython.
 
 You will need;
  * A mini USB cable to connect the TinyFPGA BX to your laptop.
+
+---
 
 ### Tier 3
 
@@ -86,6 +90,7 @@ You will need to do the following;
  * Solder the pin headers onto the PMOD socket.
  * Connect the Pmod USBUART Interface to the bottom row of the PMOD socket.
 
+---
 
 ## Configure USB Connection
 
