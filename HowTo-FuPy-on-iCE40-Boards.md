@@ -1,27 +1,91 @@
-# Icebreaker and TinyFPGA BX Setup
+# FuPy on iCE40 Boards
 
 ## Introduction
 
-This how-to guide is for people who want to get started running MicroPython on a [Icebreaker iCE40UP5k](http://icebreaker-fpga.com) or [TinyFPGA BX](https://tinyfpga.com) using [FμPy](https://fupy.github.io/). The process for booting either board is extremely similar, so this guide combines the two.
+This how-to guide is for people who want to get started running MicroPython on a iCE40 based development board using [FμPy](https://fupy.github.io/).
+
+The process for booting either board is extremely similar, so this guide combines the two.
 
 By the end of this guide you will have a MicroPython [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) running on the board's FPGA using a Soft CPU.
 
 You will need:
 
 * A laptop running Linux, or a Linux VM (Ubuntu 16.04 LTS is well tested)
-* An [Icebreaker board](https://www.crowdsupply.com/1bitsquared/icebreaker-fpga) _or_
-* A [TinyFPGA BX board](https://www.crowdsupply.com/tinyfpga/tinyfpga-bx)
-* A micro USB cable to connect the Icebreaker/TinyFPGA BX to your laptop
+* A USB cable to connect the FPGA board to your laptop
 
 This guide will show you how to;
 
 * Configure the FPGA to run a "[[Soft CPU]]"
-* Create an combined FPGA bitstream and Micropython image
+* Create an combined FPGA bitstream and [[MicroPython]] image
 * Use the [[MicroPython]] REPL from your laptop
 
 This guide uses Ewen McNeill's corresponding wiki page for the [Arty A7](https://github.com/timvideos/litex-buildenv/wiki/HowTo-FuPy-on-a-Digilent-Arty-A7) as a basis.
 
 All shell commands in this guide use `bash`
+
+## Supported Boards
+
+### Tier 1
+
+Tier 1 boards can be used without any physical modification to the board and
+provide a great experience.
+
+#### [Icebreaker](https://www.crowdsupply.com/1bitsquared/icebreaker-fpga)
+
+The icebreaker is an *ideal* board to play with FuPy. It has the iCE40UP5K,
+user buttons + LEDs and a serial UART.
+
+You will need;
+ * A micro USB cable to connect the Icebreaker to your laptop.
+
+### Tier 2
+
+Tier 2 boards can be used without any physical modification but have some type
+of limiting factor that prevents an awesome experience.
+
+#### [iCE40-HX8K Breakout Board](https://www.latticesemi.com/Products/DevelopmentBoardsAndKits/iCE40HX8KBreakoutBoard.aspx)
+
+The HX8K only has limited RAM for MicroPython.
+
+You will need;
+ * A mini USB cable to connect the TinyFPGA BX to your laptop.
+
+### Tier 3
+
+Tier 3 boards require extra components or modification to the board to be used.
+
+#### [TinyFPGA BX](https://www.crowdsupply.com/tinyfpga/tinyfpga-bx)
+
+The TinyFPGA BX has the USB pins directly connected to the FPGA. This means
+special functionality is required inside the FPGA design for the USB connection
+to operate. At this time, this functionality has not been integrated into the
+LiteX-BuildEnv environment thus you will require a **seperate** UART interface
+to see the MicroPython prompt.
+
+You will need;
+ * A micro USB cable to connect the TinyFPGA BX to your laptop.
+ * A [Pmod USBUART interface](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)
+
+##### Hardware Modification Needed
+
+You will need to connect the USB UART to the following pins;
+
+XXXX
+
+
+#### [iCE40 UltraPlus Breakout Board](https://www.latticesemi.com/Products/DevelopmentBoardsAndKits/iCE40UltraPlusBreakoutBoard)
+
+You will need;
+ * A mini USB cable to connect the iCE40 UltraPlus Breakout Board to your laptop.
+ * A [Pmod USBUART interface](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)
+
+##### Hardware Modification Needed
+
+You will need to do the following;
+
+ * Solder the pin headers onto the PMOD socket.
+ * Connect the Pmod USBUART Interface to the bottom row of the PMOD socket.
+
 
 ## Configure USB Connection
 
@@ -54,7 +118,7 @@ cd litex-buildenv/
 
 # Build targets
 CPU=lm32             # Soft CPU architecture
-CPU_VARIANT=minimal  # Use a resource-constrained variant to make up5k happy    
+CPU_VARIANT=minimal  # Use a resource-constrained variant to make up5k happy
 PLATFORM=icebreaker  # Target platform Icebreaker, or PLATFORM=tinyfpga_bx for TinyFPGA BX
 FIRMWARE=micropython
 TARGET=base

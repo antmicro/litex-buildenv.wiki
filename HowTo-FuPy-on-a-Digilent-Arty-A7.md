@@ -1,4 +1,4 @@
-# Digilent Arty A7 Setup
+# FuPy on Digilent Arty A7
 
 ## Introduction
 
@@ -15,7 +15,7 @@ You will need:
 This guide will show you how to;
 
 * Configure the FPGA to run a "[[Soft CPU]]"
-* Load a [[MicroPython]] interpreter onto the configured FPGA 
+* Load a [[MicroPython]] interpreter onto the configured FPGA
 * Use the [[MicroPython]] REPL from your laptop
 
 This guide was sourced from Ewen McNeill's [blog post](https://ewen.mcneill.gen.nz/blog/entry/2018-01-17-fupy-fpga-micropython-on-mimas-v2-and-arty-a7/).
