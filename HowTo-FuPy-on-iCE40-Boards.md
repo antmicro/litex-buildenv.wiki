@@ -154,7 +154,7 @@ Both the Icebreaker and TinyFPGA BX boards use a fully open source flow to build
 * [nextpnr](https://github.com/YosysHQ/nextpnr) for Place And Route (pnr)
 * [icestorm](https://github.com/cliffordwolf/icestorm) for bitstream generation
 
-For this tutorial, we will be building our own gateware. The `download-env.sh` script will have downloaded the above tools for you. To make the gateware, run the following from the root of `litex-buildenv` (_assuming you have already entered the build environment as described above):
+For this tutorial, we will be building our own gateware. The `download-env.sh` script will have downloaded the above tools for you. To make the gateware, run the following from the root of `litex-buildenv` (_assuming_ you have already entered the build environment as described above):
 
 ```bash
 make gateware
@@ -172,7 +172,13 @@ To flash the gateware and the BIOS at once, use the following command:
 make gateware-flash
 ```
 
-On Icebreaker, the output will be sent through the USB serial console. Currently TinyFPGA BX requires an external UART. TX should be connected to Pin 1 and RX to Pin 2 (as labeled on the TinyFPGA BX silkscreen). Either way, once the output pauses in the serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
+On Icebreaker, the output will be sent through the USB serial console.
+
+Currently TinyFPGA BX requires an external UART and connected as following;
+ * Data from external device to the FPGA, should be connected to **Pin 1** (as labeled on the TinyFPGA BX silkscreen).
+ * Data to external device from the FPGA should be connected to **Pin 2** (as labeled on the TinyFPGA BX silkscreen).
+
+Either way, once the output pauses in the serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
 
 ## Building and running MicroPython (FμPy)
 
