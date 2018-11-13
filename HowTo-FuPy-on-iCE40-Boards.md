@@ -122,12 +122,11 @@ git clone https://github.com/timvideos/litex-buildenv.git
 cd litex-buildenv/
 
 # Build targets
-CPU=lm32             # Soft CPU architecture
-CPU_VARIANT=minimal  # Use a resource-constrained variant to make up5k happy
-PLATFORM=icebreaker  # Target platform Icebreaker, or PLATFORM=tinyfpga_bx for TinyFPGA BX
-FIRMWARE=micropython
-TARGET=base
-export CPU CPU_VARIANT PLATFORM TARGET FIRMWARE
+export CPU=lm32             # Soft CPU architecture
+export CPU_VARIANT=minimal  # Use a resource-constrained variant to make up5k happy
+export PLATFORM=icebreaker  # Target platform Icebreaker, or PLATFORM=tinyfpga_bx for TinyFPGA BX
+export FIRMWARE=micropython
+export TARGET=base
 
 # Download dependencies for the build environment
 ./scripts/download-env.sh
@@ -138,12 +137,11 @@ export CPU CPU_VARIANT PLATFORM TARGET FIRMWARE
 Once the download is done (several minutes) you can enter your build environment.  You will need to do this every time you use the litex build tools (eg, in a new terminal window or a new login).  The environment variable settings are the same as above (substituting `PLATFORM=tinyfpga_bx` if you are using that board).
 
 ```bash
-CPU=lm32
-CPU_VARIANT=minimal
-PLATFORM=icebreaker
-TARGET=base
-FIRMWARE=micropython
-export CPU CPU_VARIANT PLATFORM TARGET FIRMWARE
+export CPU=lm32
+export CPU_VARIANT=minimal
+export PLATFORM=icebreaker
+export TARGET=base
+export FIRMWARE=micropython
 
 source scripts/enter-env.sh
 ```
