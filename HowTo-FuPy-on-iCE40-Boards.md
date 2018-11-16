@@ -68,13 +68,26 @@ to see the MicroPython prompt.
 
 You will need;
  * A micro USB cable to connect the TinyFPGA BX to your laptop.
- * A [Pmod USBUART interface](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)
+ * A [Pmod USBUART interface](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/), or
+ * An [USB-to-TTL serial cable](https://www.adafruit.com/product/954)
+
+In addition, you may wish to pick up one or more of the following items:
+ * [Jumper wires](https://www.adafruit.com/product/759)
+ * [Pmod DIP](https://store.digilentinc.com/pmod-dip-dip-to-12-pin-pmod-adapter/)
+ * [Pmod BB](https://store.digilentinc.com/pmod-bb-wire-wrap-breadboard/)
 
 ##### Hardware Modification Needed
 
-You will need to connect the USB UART to the following pins;
+You will need to connect the USB UART to the following pins (marked on TinyFPGA's silkscreen):
 
-XXXX
+|TinyFPGA|Pmod USBUART|Adafruit Cable  |
+|--------|------------|----------------|
+|G (GND) |Pin 5 (GND) |Black Wire (GND)|
+|1 (TX)  |Pin 3 (RX)  |Green Wire (RX) |
+|2 (RX)  |Pin 2 (TX)  |White Wire (TX) |
+
+Below are photos of connections in both cases:
+XXX
 
 
 #### [iCE40 UltraPlus Breakout Board](https://www.latticesemi.com/Products/DevelopmentBoardsAndKits/iCE40UltraPlusBreakoutBoard)
