@@ -87,7 +87,12 @@ You will need to connect the USB UART to the following pins (marked on TinyFPGA'
 |2 (RX)  |Pin 2 (TX)  |White Wire (TX) |
 
 Below are photos of connections in both cases:
-XXX
+
+* Pmod USB UART attached to TinyFPGA BX using Pmod BB:
+  ![Pmod USB UART attached to TinyFPGA BX using Pmod BB](https://imgur.com/5iMWIVt.png)
+
+* USB-to-Serial Cable attached to TinyFPGA via male headers and Pmod BB
+  ![USB-to-Serial Cable attached to TinyFPGA via male headers and Pmod BB](https://imgur.com/FelDSXO.png)
 
 
 #### [iCE40 UltraPlus Breakout Board](https://www.latticesemi.com/Products/DevelopmentBoardsAndKits/iCE40UltraPlusBreakoutBoard)
