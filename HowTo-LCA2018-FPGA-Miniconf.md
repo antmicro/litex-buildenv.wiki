@@ -422,6 +422,8 @@ bin      init     linuxrc  opt      run      tmp
 dev      lib      media    proc     sbin     usr
 etc      lib32    mnt      root     sys      var
 #
+# cat /proc/cpuinfo 
+cpu			: OpenRISC-0
 ```
 
 
