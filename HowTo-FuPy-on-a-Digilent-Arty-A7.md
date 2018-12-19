@@ -48,7 +48,7 @@ sudo reboot
 Next we download and setup the build environment. This environment contains the tools that we need to build the [gateware](https://github.com/timvideos/litex-buildenv/wiki/Glossary) + [firmware](https://github.com/timvideos/litex-buildenv/wiki/Glossary) and load them onto the FPGA.
 
 ```bash
-git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git"
+git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git
 cd litex-buildenv/
 
 # Build targets
