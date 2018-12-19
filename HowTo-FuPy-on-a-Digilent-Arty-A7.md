@@ -49,7 +49,7 @@ Next we download and setup the build environment. This environment contains the 
 
 ```bash
 git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git
-cd litex-buildenv/
+cd HDMI2USB-litex-firmware
 
 # Build targets
 CPU=lm32             # Soft CPU architecture
