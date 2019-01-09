@@ -203,7 +203,7 @@ For the TinyFPGA BX set `COMM_PORT` to the USB serial port of the USB serial dev
 
 Either way, once the output pauses in the serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
 
-(If you run into a problem programming the TinyFPGA BX with the gateware only, this may possibly be related to a file size length related `tinyprog` issue -- see https://discourse.tinyfpga.com/t/issues-with-tinyprog-u-on-bx/628/11 -- which should be fixed by using `tinyprog` 1.0.23 or later.)
+(If you get a "Failure!" programming the TinyFPGA BX with the gateware only, this may possibly be related to a file size length related `tinyprog` issue -- see https://discourse.tinyfpga.com/t/issues-with-tinyprog-u-on-bx/628/11 -- which should be fixed by using `tinyprog` 1.0.23 or later.  If you get told there is no active bootloader, either press the reset button on the TinyFPGA BX and wait a few seconds for the boot loader to initialise, or unplug / plug in the TinyFPGA BX to power cycle it.  The TinyFPGA BX will normally sit in the boot loader when first powered on if it is connected to a USB host; you can exit the boot loader with "`tinyprog -b`" if you want to run the previously installed application.)
 
 ## Building and running MicroPython (FμPy)
 
