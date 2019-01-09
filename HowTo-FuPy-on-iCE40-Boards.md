@@ -196,7 +196,14 @@ Currently TinyFPGA BX requires an external UART and connected as following;
  * Data from external device to the FPGA, should be connected to **Pin 1** (as labeled on the TinyFPGA BX silkscreen).
  * Data to external device from the FPGA should be connected to **Pin 2** (as labeled on the TinyFPGA BX silkscreen).
 
+For the TinyFPGA BX set `COMM_PORT` to the USB serial port of the USB serial device you are using (since this is your own USB serial device it cannot be auto-assigned), and run `make firmware-connect`, eg:
+
+    export COMM_PORT=/dev/ttyUSB0     # Or whatever your USB serial device is recognised as
+    make firmware-connect
+
 Either way, once the output pauses in the serial console, hit the enter key, you should see a `BIOS>` prompt. Type `help` and enter for a list of commands to test the BIOS out.
+
+(If you run into a problem programming the TinyFPGA BX with the gateware only, this may possibly be related to a file size length related `tinyprog` issue -- see https://discourse.tinyfpga.com/t/issues-with-tinyprog-u-on-bx/628/11 -- which should be fixed by using `tinyprog` 1.0.23 or later.)
 
 ## Building and running MicroPython (FμPy)
 
@@ -211,7 +218,14 @@ You can also use `make image` to just create the combined gateware, BIOS, and mi
 * `build/icebreaker_base_lm32.minimal/image-gateware+bios+micropython.bin` for Icebreaker, and
 * `build/tinyfpga_bx_base_lm32.minimal/image-gateware+bios+micropython.bin` for TinyFPGA BX
 
-Once the image has been flash to the boards using `make image-flash` or otherwise, the BIOS should detect a valid image and should start booting MicroPython. After approximately 20 seconds (we _are_ running a program from SPI flash on a CPU with no cache, after all) you should reach a MicroPython REPL:
+Once the image has been flash to the boards using `make image-flash` or otherwise, the BIOS should detect a valid image and should start booting MicroPython. 
+
+At this point connect to the serial console, as above, and wait.  Eg, for the TinyFPGA BX:
+
+    export COMM_PORT=/dev/ttyUSB0     # Or whatever your USB serial device is recognised as
+    make firmware-connect
+
+After approximately 20 seconds (we _are_ running a program from SPI flash on a CPU with no cache, after all) you should reach a MicroPython REPL:
 
 ```
 Booting from serial...
