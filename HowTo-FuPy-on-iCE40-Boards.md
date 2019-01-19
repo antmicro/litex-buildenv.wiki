@@ -118,7 +118,6 @@ First we need to configure how we connect with the device by creating some rules
 git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
 cd HDMI2USB-mode-switch/udev
 make install-udev
-make reload
 ```
 
 Next we ensure that your user has permission to access the relevant device files:
@@ -128,7 +127,7 @@ sudo adduser $USER video
 sudo adduser $USER dialout       # or 'uucp' group on some Linux distros
 sudo reboot
 ```
-(or on Fedora, use sudo usermod $USER -a -G video,dialout then sudo reboot)
+(or on Fedora, use `sudo usermod $USER -a -G video,dialout` then `sudo reboot`)
 
 (if you do not want to `reboot` it is sufficient to log your user out, and back in again; use `id` to check that your user is in the correct groups, particularly `dialout` or `uucp`).
 
