@@ -117,7 +117,7 @@ First we need to configure how we connect with the device by creating some rules
 ```bash
 git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
 cd HDMI2USB-mode-switch/udev
-make install
+make install-udev
 make reload
 ```
 
