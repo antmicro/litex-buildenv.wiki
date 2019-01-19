@@ -128,6 +128,7 @@ sudo adduser $USER video
 sudo adduser $USER dialout       # or 'uucp' group on some Linux distros
 sudo reboot
 ```
+(or on Fedora, use sudo usermod $USER -a -G video,dialout then sudo reboot)
 
 (if you do not want to `reboot` it is sufficient to log your user out, and back in again; use `id` to check that your user is in the correct groups, particularly `dialout` or `uucp`).
 
