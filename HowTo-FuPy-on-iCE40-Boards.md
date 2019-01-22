@@ -10,7 +10,8 @@ By the end of this guide you will have a MicroPython [REPL](https://en.wikipedia
 
 You will need:
 
-* A laptop running Linux, or a Linux VM (Ubuntu 16.04 LTS is well tested)
+* A laptop running Linux, or a Linux VM (Ubuntu 16.04 LTS is well tested).  
+Note that x86_64 is the only supported platform at present, the tooling is not compatible with ARM devices like the Raspberry Pi.
 * A USB cable to connect the FPGA board to your laptop
 
 This guide will show you how to;
