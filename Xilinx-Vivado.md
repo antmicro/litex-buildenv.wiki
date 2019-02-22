@@ -97,3 +97,6 @@ vivado
 ```
 
 Check you have a valid license: `Help -> Manage License`
+
+Maybe a CLI install option::
+https://xxoo.ws/0xdc/xilinx-fpga/blob/master/README.md
