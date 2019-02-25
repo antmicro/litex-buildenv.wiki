@@ -265,3 +265,23 @@ while True:
     l.on()
     l.off()
 ```
+
+### TinyFPGA BX
+
+With the TinyFPGA BX, if you hit the tiny reset button (far end from the USB connector), by default it will then sit in the boot loader until you tell it to boot into the currently loaded application:
+
+```
+$ tinyprog -b
+
+    TinyProg CLI
+    ------------
+    Using device id 1d50:6130
+    Only one board with active bootloader, using it.
+
+    Booting /dev/ttyACM0
+$
+```
+
+So if you hit reset, so that you can watch the MicroPython boot messages *while* connected to the console, you may need to run `tinyfpga -b` in another window (with the console session still open), to get it to *start* booting (then wait about 20 seconds to get through the boot process to the MicroPython REPL).
+
+Also on the TinyFPGA BX if you want to reprogram the `gateware` or `image`, you will first need to hit the reset button on the TinyFPGA BX, and then *leave it in the TinyFPGA BX bootloader* so that it can be found for programming (ie, hit the reset button and then do *not* run `tinyfpga -b`, but instead run `make image-flash` or similar).
