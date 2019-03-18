@@ -2,9 +2,10 @@
 
 ## Using Atlys for Presentation Recording
 
- * TODO(@CarlFK): Add stuff here
+ * Atlys has a few extra steps, otherwise it is the same as the Opsis.
+   https://github.com/timvideos/HDMI2USB/wiki/Flashing-Firmware#digilent-atlys
 
 ## Using Opsis for Presentation Recording
 
- * TODO(@CarlFK): Add stuff here
+ * https://github.com/CarlFK/veyepar/wiki/System-Stack  (look for: Want to get into this? Today: Start Here)
 
