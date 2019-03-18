@@ -3,9 +3,9 @@ Then you have a UI, C compiler, debugger and maybe even Python REPL that can wor
 
 That's the goal.  Before that can happen, someone needs to write two parts:
 
-A ridiculously simple encryption algorithm that can encode and decode data.  XOR is fine, we don't want real crypto. 
-A realistic linux module that can pass data back and forth to #1.  
-Docs written up describing these two things subtitle for someone that knows C and FPGA.  It does not need to be self contained, links to other resources is encouraged.  
+1. A ridiculously simple encryption algorithm that can encode and decode data.  XOR is fine, we don't want real crypto. 
+1. A realistic linux module that can pass data back and forth to #1.  
+1. Docs written up describing these two things subtitle for someone that knows C and FPGA.  It does not need to be self contained, links to other resources is encouraged.  
 
 The current vision is to re-use a 15 year old linux module workshop:  
 http://ozlabs.org/~rusty/lca-kernel-tutorial-2005-full.ppt
