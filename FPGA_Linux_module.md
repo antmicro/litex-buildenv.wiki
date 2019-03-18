@@ -1,4 +1,4 @@
-FPGA development is tedious.  The goal here is to bring up a linux environment in the same FPGA as you are working on.
+FPGA development is tedious.  The goal here is to bring up a Linux environment in the same FPGA [[HowTo-LCA2018-FPGA-Miniconf]]  as you are working on.
 Then you have a UI, C compiler, debugger and maybe even Python REPL that can work directly with your half baked FPGA implementation. 
 
 That's the goal.  Before that can happen, someone needs to write two parts:
