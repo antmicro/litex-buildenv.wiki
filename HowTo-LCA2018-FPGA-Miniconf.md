@@ -851,3 +851,5 @@ sudo ifconfig br0 192.168.100.100 netmask 255.255.255.0
 ```
 
 original doc:  https://j.mp/pre-fpga-lca2018
+
+coming soon:  FPGA_Linux_module
