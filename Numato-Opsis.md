@@ -10,8 +10,7 @@ FIXME: Put something here about the Opsis.
 #### Jumpers Configuration
 
 The jumpers as set on the Opsis when it ships work.
-
-FIXME: Put picture showing correct jumper configuration.
+[correct jumper configuration](https://opsis.hdmi2usb.tv/img/highlights/Jumpers.jpg)
 
 #### Cables
 
