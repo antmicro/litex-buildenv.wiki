@@ -1,5 +1,8 @@
-FPGA development is tedious.  The goal here is to bring up a Linux environment in the same FPGA [[HowTo-LCA2018-FPGA-Miniconf]]  as you are working on.
-Then you have a UI, C compiler, debugger and maybe even Python REPL that can work directly with your half baked FPGA implementation. 
+Project Summary:  Write a Linux kernel module that provides an interface to an encryption algorithm implemented in Migen.
+
+To be used as part of the  [[HowTo-LCA2018-FPGA-Miniconf]].
+
+LCA2018-FPGA-Miniconf is a day long event that walks attendees though all the building blocks to bring up a Linux environment on an FPGA.  Then you have a UI, C compiler, debugger and maybe even Python REPL that can work directly with your half baked FPGA implementation. 
 
 That's the goal.  Before that can happen, someone needs to write two parts:
 
