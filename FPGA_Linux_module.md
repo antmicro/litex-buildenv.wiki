@@ -1,14 +1,15 @@
-Project Summary:  Write a Linux kernel module that provides an interface to an encryption algorithm implemented in Migen.
+Project: Write a Linux kernel module that provides an interface to a "hardware" encryption module (with MMIO and DMA interfaces) implemented in Migen.
 
 To be used as part of the  [[HowTo-LCA2018-FPGA-Miniconf]].
 
 LCA2018-FPGA-Miniconf is a day long event that walks attendees though all the building blocks to bring up a Linux environment on an FPGA.  Then you have a UI, C compiler, debugger and maybe even Python REPL that can work directly with your half baked FPGA implementation. 
 
-That's the goal.  Before that can happen, someone needs to write two parts:
+That's the goal.  Before that can happen, someone needs to write the following:
 
 1. A ridiculously simple encryption algorithm that can encode and decode data.  XOR is fine, we don't want real crypto. 
-1. A realistic linux module that can pass data back and forth to #1.  
-1. Docs written up describing these two things subtitle for someone that knows C and FPGA.  It does not need to be self contained, links to other resources is encouraged.  
+1. MMIO and DMA interfaces to #1
+1. A realistic linux module that can pass data back and forth to #2.  
+1. Docs subtitle for someone that knows C and FPGA.  It does not need to be self contained, links to other resources is encouraged.  
 
 The current vision is to re-use a 15 year old linux module workshop:  
 http://ozlabs.org/~rusty/lca-kernel-tutorial-2005-full.ppt
