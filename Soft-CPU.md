@@ -83,6 +83,35 @@ This target enables CPU features such as MMU that are required to get Linux boot
  * or1k
  * vexriscv
 
+
+---
+
+# Soft CPU Extensions
+
+Extensions are added to the CPU variant with a `+`. For example a `minimal` variant with the `debug` extension would be `minimal+debug`.
+
+## `debug`
+
+The debug extension enables extra features useful for debugging. This normally includes things like JTAG port.
+
+### Supported CPUs
+
+ * vexriscv
+
+## `mmu`
+
+The `mmu` extension enables a memory protection unit.
+
+### Supported CPUs
+
+ * lm32 (untested)
+ * vexriscv
+ * or1k
+
+## TODO - `hmul`
+
+The `hmul` extension enables hardware multiplication acceleration.
+
 ---
 
 # Binutils + Compiler
