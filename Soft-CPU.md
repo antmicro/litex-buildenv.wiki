@@ -30,10 +30,6 @@ Minimal is the smallest possible working configuration for a given CPU type. The
  * picorv32
  * vexriscv
 
-## `minimal_debug`
-
-Same as the `minimal` configuration but includes support for debugging features like a JTAG control.
-
 ## `lite`
 
 **Aliases**: `zephyr`, `nuttx`, `light`
@@ -49,10 +45,6 @@ Lite is the configuration which should work okay for bare metal firmware and RTO
 
  * lm32
  * vexriscv
-
-### `lite_debug`
-
-Same as the `lite` configuration but includes support for JTAG debugging features.
 
 ## `standard`
 
