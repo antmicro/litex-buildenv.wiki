@@ -91,18 +91,34 @@ This target enables CPU features such as MMU that are required to get Linux boot
  * or1k
  * vexriscv
 
+---
+
 # SoftCPU options
 
 ## lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
 
-   - Currently supported under MiSoC
-   - Not upstream Linux, very old Linux port
-   - Upstream GCC
-   - Upstream Binutils
-   - Upstream NuttX
-   - No current new activity
+[LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core, small and designed for an FPGA.
+
+### Tooling support
+
+ * Upstream GCC
+ * Upstream Binutils
+
+### OS Support
+
+ * No upstream Linux, very old Linux port
+ * Upstream NuttX
+ * No Zephyr support
+
+### Community
+
+ * No current new activity
+
+---
 
 ## [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
+
+An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
 ### Tooling support
 
@@ -121,7 +137,11 @@ This target enables CPU features such as MMU that are required to get Linux boot
 
  * Reasonable amount of activity.
 
+---
+
 ## RISC-V - [VexRiscv](https://github.com/SpinalHDL/VexRiscv)
+
+A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional).
 
 ### Tooling support
 
@@ -141,6 +161,8 @@ This target enables CPU features such as MMU that are required to get Linux boot
  * Currently supported under both LiteX & MiSoC
 
 ## RISC-V - [picorv32](https://github.com/cliffordwolf/picorv32/)
+
+A [small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets).
 
 ### Tooling support
 
