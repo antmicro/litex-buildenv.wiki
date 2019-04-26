@@ -1,6 +1,6 @@
 All LiteX SoCs need some type of CPU to operate correctly. Most use an "Soft CPU" embedded in the gateware for this purpose, but in some cases a host computer is used instead (for example this can be true in the PCIe card case).
 
-# Supported Soft CPUs
+# Summary of Soft CPUs
 
 Currently the supported Soft CPUs are:
 
@@ -14,9 +14,76 @@ Currently the supported Soft CPUs are:
 
 *   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- an Minerva is a CPU core that currently implements the RISC-V RV32I instruction set and its microarchitecture is described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
+# Soft CPU Variants
+
 Most of these CPUs have multiple configuration "variants" which customize the configuration to target a specific type of firmware and performance. All these CPUs can be used with your own bare metal firmware.
 
-## Binutils + Compiler
+## `minimal`
+
+Aliases: `min`
+
+Minimal is the smallest possible working configuration for a given CPU type. These features frequently disables a large number of useful such as illegal instruction exceptions and similar. It should only be used if the absolute smallest configuration is needed.
+
+### Supported CPUs
+
+ * lm32
+ * picorv32
+ * vexriscv
+
+## `minimal_debug`
+
+Same as the `minimal` configuration but includes support for debugging features like a JTAG control.
+
+## `lite`
+
+Lite is the configuration which should work okay for bare metal firmware and RTOS like NuttX or Zephyr on small big FPGAs like the Lattice iCE40 parts. It can also be used for designs which are more resource constrained.
+
+### Recommended FPGAs
+
+ * Lattice iCE40 Series - iCE40HX, iCE40LP, iCE40UP5K
+ * Any resource constrained design.
+
+### Supported CPUs
+
+ * lm32
+ * vexriscv
+
+### `lite_debug`
+
+Same as the `lite` configuration but includes support for JTAG debugging features.
+
+## `standard`
+
+Aliases: `std`
+
+Standard is the default configuration which should work well for bare metal firmware and RTOS like NuttX or Zephyr on modern big FPGAs.
+
+### Supported CPUs
+
+ * lm32
+ * minerva
+ * picorv32
+ * or1k
+ * vexriscv
+
+### Recommended FPGAs
+
+ * Xilinx Series 7 - Artix 7, Kintex 7, Spartan 7
+ * Xilinx Spartan 6
+ * Lattice ECP5
+
+## `linux`
+
+This target enables CPU features such as MMU that are required to get Linux booting.
+
+### Supported CPUs
+
+ * or1k
+ * vexriscv
+
+---
+
+# Binutils + Compiler
 
  * lm32 support was added to upstream GCC around ~2009, no clang support.
  * or1k support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
@@ -26,71 +93,6 @@ You can compile your own compiler, download a precompiled toolchain or use an en
 
 Note: RISC-V toolchains support or require various extensions. Generally `rv32i` is used on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
 
-## CPU Variants
-
-### `minimal`
-
-Aliases: `min`
-
-Minimal is the smallest possible working configuration for a given CPU type. These features frequently disables a large number of useful such as illegal instruction exceptions and similar. It should only be used if the absolute smallest configuration is needed.
-
-#### Supported CPUs
-
- * lm32
- * picorv32
- * vexriscv
-
-#### `minimal_debug`
-
-Same as the `minimal` configuration but includes support for debugging features like a JTAG control.
-
-### `lite`
-
-Lite is the configuration which should work okay for bare metal firmware and RTOS like NuttX or Zephyr on small big FPGAs like the Lattice iCE40 parts. It can also be used for designs which are more resource constrained.
-
-#### Recommended FPGAs
-
- * Lattice iCE40 Series - iCE40HX, iCE40LP, iCE40UP5K
- * Any resource constrained design.
-
-#### Supported CPUs
-
- * lm32
- * vexriscv
-
-#### `lite_debug`
-
-Same as the `lite` configuration but includes support for JTAG debugging features.
-
-### `standard`
-
-Aliases: `std`
-
-Standard is the default configuration which should work well for bare metal firmware and RTOS like NuttX or Zephyr on modern big FPGAs.
-
-#### Supported CPUs
-
- * lm32
- * minerva
- * picorv32
- * or1k
- * vexriscv
-
-#### Recommended FPGAs
-
- * Xilinx Series 7 - Artix 7, Kintex 7, Spartan 7
- * Xilinx Spartan 6
- * Lattice ECP5
-
-### `linux`
-
-This target enables CPU features such as MMU that are required to get Linux booting.
-
-#### Supported CPUs
-
- * or1k
- * vexriscv
-
 ---
 
 # SoftCPU options
@@ -98,6 +100,12 @@ This target enables CPU features such as MMU that are required to get Linux boot
 ## lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
 
 [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core, small and designed for an FPGA.
+
+### CPU Variants
+
+ * minimal
+ * lite
+ * standard
 
 ### Tooling support
 
@@ -120,6 +128,11 @@ This target enables CPU features such as MMU that are required to get Linux boot
 
 An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
+### CPU Variants
+
+ * standard
+ * linux
+
 ### Tooling support
 
  * Upstream GCC
@@ -128,9 +141,8 @@ An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC
 
 ### OS support
 
- * Bare metal
- * No Zephyr support (?)
- * No NuttX support (?)
+ * No Zephyr support
+ * No NuttX support
  * Upstream Linux
 
 ### Community
@@ -143,6 +155,16 @@ An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC
 
 A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional).
 
+### CPU Variants
+
+ * minimal
+ * minimal_debug
+ * lite
+ * lite_debug
+ * standard
+ * standard_debug
+ * linux
+
 ### Tooling support
 
  * Upstream GCC
@@ -152,8 +174,8 @@ A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv
 ### OS support
 
  * Upstream Zephyr
- * Maybe NuttX support (?)
- * Upstream Linux
+ * Unknown NuttX support
+ * Upstream Linux (in progress)
 
 ### Community
 
@@ -164,6 +186,11 @@ A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv
 
 A [small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets).
 
+### CPU Variants
+
+ * minimal
+ * standard
+
 ### Tooling support
 
  * Upstream GCC
@@ -173,8 +200,32 @@ A [small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32)
 ### OS support
 
  * Out of tree Zephyr
- * No NuttX support (?)
+ * Unknown NuttX support
  * Too small for Linux
+
+### Community
+
+ * Some activity
+
+## RISC-V - [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva)
+
+The Minerva is a CPU core that currently implements the RISC-V RV32I instruction set and its microarchitecture is described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
+
+### CPU Variants
+
+ * standard
+
+### Tooling support
+
+ * Upstream GCC
+ * Upstream Binutils
+ * Upstream clang
+
+### OS support
+
+ * Unknown Zephyr support
+ * Unknown NuttX support
+ * Unknown Linux support
 
 ### Community
 
