@@ -83,7 +83,6 @@ This target enables CPU features such as MMU that are required to get Linux boot
  * or1k
  * vexriscv
 
-
 ---
 
 # Soft CPU Extensions
@@ -98,7 +97,7 @@ The debug extension enables extra features useful for debugging. This normally i
 
  * vexriscv
 
-## `mmu`
+## TODO - `mmu`
 
 The `mmu` extension enables a memory protection unit.
 
