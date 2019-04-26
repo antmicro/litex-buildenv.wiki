@@ -1,72 +1,159 @@
 All LiteX SoCs need some type of CPU to operate correctly. Most use an "Soft CPU" embedded in the gateware for this purpose, but in some cases a host computer is used instead (for example this can be true in the PCIe card case).
 
-## Supported Soft CPUs
+# Supported Soft CPUs
 
 Currently the supported Soft CPUs are:
 
-*   [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core (with an optional [`minimal` variant](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32/verilog/config_minimal))
+ * [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core.
 
-*   [`or1k`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC))
-
-The `lm32` is the better tested of the two (and also can be configured to be a smaller CPU core).
-
-## Pending Soft CPUs
-
-Two [RISC V](https://en.wikipedia.org/wiki/RISC-V) based soft CPUs:
+*   [`or1k`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
 *   [`picorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/picorv32) -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets)
 
 *   [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
 
-(Of these two, the `vexriscv` is slightly better tested, but both are work in progress.)
+*   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- an Minerva is a CPU core that currently implements the RISC-V RV32I instruction set and its microarchitecture is described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
-The RISC V soft CPUs support `rv32i` on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
+Most of these CPUs have multiple configuration "variants" which customize the configuration to target a specific type of firmware and performance. All these CPUs can be used with your own bare metal firmware.
 
-## Other possible Soft CPUs to consider
+## Binutils + Compiler
 
- * [J-Core Open Processor](http://j-core.org/) -- a [Hitachi SuperH](https://en.wikipedia.org/wiki/SuperH) instruction set clean room implementation
+ * lm32 support was added to upstream GCC around ~2009, no clang support.
+ * or1k support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
+ * riscv support (VexRISCV, PicoRV32 and Minerva) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
 
- * [`darkrisc`](https://github.com/darklife/darkriscv) -- a work in progress minimal RISC V instruction set CPU, implementing *most of* `rv32i`
+You can compile your own compiler, download a precompiled toolchain or use an environment like [TimVideos LiteX BuildEnv](https://github.com/timvideos/litex-buildenv/) which provides precompiled toolchain for all three architectures.
 
-## LiteX CPU cores
+Note: RISC-V toolchains support or require various extensions. Generally `rv32i` is used on smaller FPGAs, and `rv32im` on larger FPGAs -- the `rv32im` adds hardware multiplication and division (see [RISC V ISA base and extensions on Wikipedia](https://en.wikipedia.org/wiki/RISC-V#ISA_base_and_extensions) for more detail).
 
-The [LiteX CPU core definitions](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu) are the definitive list of possibly supported CPUs, but some additional support may be needed in the `litex-buildenv` in order to actually use some of those CPU cores.
+## CPU Variants
+
+### `minimal`
+
+Aliases: `min`
+
+Minimal is the smallest possible working configuration for a given CPU type. These features frequently disables a large number of useful such as illegal instruction exceptions and similar. It should only be used if the absolute smallest configuration is needed.
+
+#### Supported CPUs
+
+ * lm32
+ * picorv32
+ * vexriscv
+
+#### `minimal_debug`
+
+Same as the `minimal` configuration but includes support for debugging features like a JTAG control.
+
+### `lite`
+
+Lite is the configuration which should work okay for bare metal firmware and RTOS like NuttX or Zephyr on small big FPGAs like the Lattice iCE40 parts. It can also be used for designs which are more resource constrained.
+
+#### Recommended FPGAs
+
+ * Lattice iCE40 Series - iCE40HX, iCE40LP, iCE40UP5K
+ * Any resource constrained design.
+
+#### Supported CPUs
+
+ * lm32
+ * vexriscv
+
+#### `lite_debug`
+
+Same as the `lite` configuration but includes support for JTAG debugging features.
+
+### `standard`
+
+Aliases: `std`
+
+Standard is the default configuration which should work well for bare metal firmware and RTOS like NuttX or Zephyr on modern big FPGAs.
+
+#### Supported CPUs
+
+ * lm32
+ * minerva
+ * picorv32
+ * or1k
+ * vexriscv
+
+#### Recommended FPGAs
+
+ * Xilinx Series 7 - Artix 7, Kintex 7, Spartan 7
+ * Xilinx Spartan 6
+ * Lattice ECP5
+
+### `linux`
+
+This target enables CPU features such as MMU that are required to get Linux booting.
+
+#### Supported CPUs
+
+ * or1k
+ * vexriscv
+
 # SoftCPU options
 
- * lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
+## lm32 - [LatticeMico32](https://github.com/m-labs/lm32)
+
    - Currently supported under MiSoC
    - Not upstream Linux, very old Linux port
    - Upstream GCC
    - Upstream Binutils
+   - Upstream NuttX
    - No current new activity
 
- * [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
-   - Currently supported under MiSoC
-   - Upstream Linux
-   - No upstream GCC. Needs clean room reimplementation.
-   - Upstream Binutils
-   - (maybe) Upstream clang?
-   - Reasonable amount of activity.
+## [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
 
- * ???? - RISC-V
-   - [picorv32](https://github.com/cliffordwolf/picorv32/)
-   - [VexRiscv](https://github.com/SpinalHDL/VexRiscv)
-   - Unknown Linux?
-   - Upstream GCC
-   - Upstream Binutils
-   - Lots of current activity
+### Tooling support
 
- * J2 - J-Core / SH2
-   - Is the implementation any good?
-   - Some upstream Linux
-   - Some upstream GCC
-   - Some upstream Binutils?
-   - Some activity? 
+ * Upstream GCC
+ * Upstream Binutils
+ * Upstream clang
 
- * ZPU - 
-   - Is the implementation any good?  
-   - Unknown Linux
-   - Unknown upstream GCC
-   - Unknown upstream Binutils
-   - Not much activity
-  
+### OS support
+
+ * Bare metal
+ * No Zephyr support (?)
+ * No NuttX support (?)
+ * Upstream Linux
+
+### Community
+
+ * Reasonable amount of activity.
+
+## RISC-V - [VexRiscv](https://github.com/SpinalHDL/VexRiscv)
+
+### Tooling support
+
+ * Upstream GCC
+ * Upstream Binutils
+ * Upstream clang
+
+### OS support
+
+ * Upstream Zephyr
+ * Maybe NuttX support (?)
+ * Upstream Linux
+
+### Community
+
+ * Lots of current activity
+ * Currently supported under both LiteX & MiSoC
+
+## RISC-V - [picorv32](https://github.com/cliffordwolf/picorv32/)
+
+### Tooling support
+
+ * Upstream GCC
+ * Upstream Binutils
+ * Upstream clang
+
+### OS support
+
+ * Out of tree Zephyr
+ * No NuttX support (?)
+ * Too small for Linux
+
+### Community
+
+ * Some activity
