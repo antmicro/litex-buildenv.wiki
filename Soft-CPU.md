@@ -36,6 +36,8 @@ Same as the `minimal` configuration but includes support for debugging features 
 
 ## `lite`
 
+**Aliases**: `zephyr`, `nuttx`, `light`
+
 Lite is the configuration which should work okay for bare metal firmware and RTOS like NuttX or Zephyr on small big FPGAs like the Lattice iCE40 parts. It can also be used for designs which are more resource constrained.
 
 ### Recommended FPGAs
@@ -54,7 +56,7 @@ Same as the `lite` configuration but includes support for JTAG debugging feature
 
 ## `standard`
 
-Aliases: `std`
+**Aliases**: `std`
 
 Standard is the default configuration which should work well for bare metal firmware and RTOS like NuttX or Zephyr on modern big FPGAs.
 
