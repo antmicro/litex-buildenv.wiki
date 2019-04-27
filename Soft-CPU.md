@@ -116,6 +116,15 @@ The `mmu` extension enables a memory protection unit.
 
 The `hmul` extension enables hardware multiplication acceleration.
 
+## TODO - `fpu`
+
+The `fpu` extension enables a floating point acceleration unit.
+
+### Supported CPUs
+
+ * or1k
+
+
 ---
 
 # Binutils + Compiler
