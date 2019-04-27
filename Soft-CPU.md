@@ -66,6 +66,19 @@ Standard is the default configuration which should work well for bare metal firm
  * Xilinx Spartan 6
  * Lattice ECP5
 
+## `full`
+
+This target enables **all** features of each CPU.
+
+### Supported CPUs
+
+ * (TODO) - lm32
+ * (TODO) - minerva
+ * (TODO) - picorv32
+ * (TODO) - or1k
+ * vexriscv
+
+
 ## `linux`
 
 This target enables CPU features such as MMU that are required to get Linux booting.
