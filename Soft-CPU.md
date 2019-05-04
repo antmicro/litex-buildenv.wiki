@@ -12,6 +12,8 @@ Currently the supported Soft CPUs are:
 
 *   [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
 
+*   **WIP** [`Taiga`](https://github.com/enjoy-digital/litex/issues/177) -- an [high performance FPGA Friendly RISC V core](https://gitlab.com/sfu-rcl/Taiga), implementing the `rv32im` instruction set.
+
 *   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
 # Soft CPU Variants
@@ -58,6 +60,7 @@ Standard is the default configuration which should work well for bare metal firm
  * minerva
  * picorv32
  * or1k
+ * taiga
  * vexriscv
 
 ### Recommended FPGAs
@@ -77,7 +80,7 @@ This target enables **all** features of each CPU.
  * (TODO) - picorv32
  * (TODO) - or1k
  * vexriscv
-
+ * (TODO) - taiga
 
 ## `linux`
 
@@ -87,6 +90,7 @@ This target enables CPU features such as MMU that are required to get Linux boot
 
  * or1k
  * vexriscv
+ * (TODO) taiga
 
 ---
 
@@ -111,6 +115,7 @@ The `mmu` extension enables a memory protection unit.
  * lm32 (untested)
  * vexriscv
  * or1k
+ * (TODO) taiga
 
 ## TODO - `hmul`
 
@@ -123,7 +128,7 @@ The `fpu` extension enables a floating point acceleration unit.
 ### Supported CPUs
 
  * or1k
-
+ * (TODO) taiga
 
 ---
 
@@ -131,7 +136,7 @@ The `fpu` extension enables a floating point acceleration unit.
 
  * lm32 support was added to upstream GCC around ~2009, no clang support.
  * or1k support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
- * riscv support (VexRISCV, PicoRV32 and Minerva) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
+ * riscv support (VexRISCV, PicoRV32, Taiga and Minerva) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
 
 You can compile your own compiler, download a precompiled toolchain or use an environment like [TimVideos LiteX BuildEnv](https://github.com/timvideos/litex-buildenv/) which provides precompiled toolchain for all three architectures.
 
@@ -274,3 +279,34 @@ The Minerva is a CPU core that currently implements the RISC-V RV32I instruction
 ### Community
 
  * Some activity
+
+## (TODO) - RISC-V - [Taiga](https://gitlab.com/sfu-rcl/Taiga)
+
+From Taiga README file;
+> Taiga is a 32-bit RISC-V processor designed for FPGAs supporting the Multiply/Divide and Atomic extensions (RV32IMA).  The processor is written in SystemVerilog and has been designed to be both highly extensible and highly configurable.
+> The pipeline has been designed to support parallel, variable-latency execution units and to readily support the inclusion of new execution units.
+
+### CPU Variants
+
+ * minimal
+ * standard
+ * linux
+
+### Tooling support
+
+ * Upstream GCC
+ * Upstream Binutils
+ * Upstream clang
+
+### OS support
+
+ * Upstream Zephyr
+ * Unknown NuttX support
+ * Upstream Linux (in progress)
+
+### Community
+
+ * Lots of current activity
+ * Currently supported under LiteX
+
+
