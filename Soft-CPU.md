@@ -12,7 +12,7 @@ Currently the supported Soft CPUs are:
 
 *   [`vexriscv`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/vexriscv) -- an [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv), implementing the `rv32im` instruction set (hardware multiply optional)
 
-*   **WIP** [`Taiga`](https://github.com/enjoy-digital/litex/issues/177) -- an [high performance FPGA Friendly RISC V core](https://gitlab.com/sfu-rcl/Taiga), implementing the `rv32im` instruction set.
+*   **(TODO)** [`taiga`](https://github.com/enjoy-digital/litex/issues/177) -- an [high performance FPGA Friendly RISC V core](https://gitlab.com/sfu-rcl/Taiga), implementing the `rv32im` instruction set.
 
 *   [`minerva`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/minerva) -- a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
