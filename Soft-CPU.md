@@ -156,6 +156,13 @@ Note: RISC-V toolchains support or require various extensions. Generally `rv32i`
  * lite
  * standard
 
+### CPU Extensions
+
+ - [ ] `debug`
+ - [x] `mmu`
+ - [x] (TODO) `hmul`
+ - [ ] `fpu`
+
 ### Tooling support
 
  * Upstream GCC
@@ -181,6 +188,13 @@ An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC
 
  * standard
  * linux
+
+### CPU Extensions
+
+ - [ ] `debug`
+ - [x] `mmu`
+ - [x] (TODO) `hmul`
+ - [x] (TODO) `fpu`
 
 ### Tooling support
 
@@ -214,6 +228,13 @@ A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv
  * standard_debug
  * linux
 
+### CPU Extensions
+
+ - [x] `debug`
+ - [x] `mmu`
+ - [x] (TODO) `hmul`
+ - [ ] `fpu`
+
 ### Tooling support
 
  * Upstream GCC
@@ -235,10 +256,19 @@ A [FPGA Friendly RISC V core by SpinalHDL](https://github.com/SpinalHDL/VexRiscv
 
 A [small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets).
 
-### CPU Variants
+### CPU Config
 
- * minimal
- * standard
+#### Variants
+
+ * `minimal`
+ * `standard`
+
+#### Extensions
+
+ - [ ] `debug`
+ - [ ] `mmu`
+ - [x] (TODO) `hmul`
+ - [ ] `fpu`
 
 ### Tooling support
 
@@ -260,9 +290,18 @@ A [small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32)
 
 The Minerva is a CPU core that currently implements the RISC-V RV32I instruction set with its microarchitecture described in plain Python code using the [nMigen toolbox](https://github.com/m-labs/nmigen).
 
-### CPU Variants
+### CPU Config
 
- * standard
+#### Variants
+
+ * `standard`
+
+#### Extensions
+
+ - [ ] `debug`
+ - [ ] `mmu`
+ - [ ] `hmul`
+ - [ ] `fpu`
 
 ### Tooling support
 
@@ -286,11 +325,20 @@ From Taiga README file;
 > Taiga is a 32-bit RISC-V processor designed for FPGAs supporting the Multiply/Divide and Atomic extensions (RV32IMA).  The processor is written in SystemVerilog and has been designed to be both highly extensible and highly configurable.
 > The pipeline has been designed to support parallel, variable-latency execution units and to readily support the inclusion of new execution units.
 
-### CPU Variants
+### CPU Config
+
+#### Variants
 
  * minimal
  * standard
  * linux
+
+#### Extensions
+
+ - [ ] `debug`
+ - [x] `mmu`
+ - [x] (TODO) `hmul`
+ - [x] (TODO) `fpu`
 
 ### Tooling support
 
@@ -308,5 +356,3 @@ From Taiga README file;
 
  * Lots of current activity
  * Currently supported under LiteX
-
-
