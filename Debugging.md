@@ -14,7 +14,7 @@ Quickstart to debugging VexRiscv:
 ```sh
 git clone https://github.com/SpinalHDL/openocd_riscv.git
 cd openocd_riscv
-wget https://raw.githubusercontent.com/m-labs/VexRiscv-verilog/master/cpu0.yaml
+wget https://github.com/m-labs/VexRiscv-verilog/raw/ef0011d4ffc9ab4efe2f8499c39fc325d56667ad/cpu0.yaml
 sudo apt-get install -y libyaml-dev libtool autoconf build-essential git pkg-config pkgconf # or other equivalent command
 ./bootstrap
 ./configure --enable-dummy --disable-werror
