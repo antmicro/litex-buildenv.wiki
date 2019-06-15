@@ -21,7 +21,7 @@ These include;
 
 ## Structure
 
-![LiteX BuildEnv Structure Image](https://docs.google.com/drawings/d/e/2PACX-1vTfB_DQ3PXJWKrERnzkGoWdKsTfuI3Kk-9rF1oBDB8NM44qZefU_O_H7rdNoN5cIWZmqzfIm1ftz52B/pub?w=419&h=485)
+![LiteX BuildEnv Structure Image](https://docs.google.com/drawings/d/e/2PACX-1vTBLRTHW08kZJ87Nm_y8IDuxZR4HsUBOnfgdy-dab_3jHS_gZWhlRJEip97BqlDZKKJ9Ij4F1_MJnaW/pub?w=1222&h=747)
 
 ## [[Boards]]
 
