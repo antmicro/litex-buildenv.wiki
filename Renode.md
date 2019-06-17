@@ -10,7 +10,7 @@ Currently VexRiscv and PicoRV32 cores are supported.
 First, clone the Build Environment repository and set it up:
 
 ```bash
-git clone https://github.com/timvideos/litex-buildenv.git
+git clone --recursive https://github.com/timvideos/litex-buildenv.git
 cd litex-buildenv
 
 # configure target
