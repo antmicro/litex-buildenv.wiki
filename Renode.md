@@ -37,7 +37,7 @@ The script will:
 
 * download the latest Renode (if not present in the system) and unpack it to `build/renode`,
 * build bios and the selected firmware for the configured platform,
-* generate Renode platform based on LiteX configuration and save it in `build/arty_net_vexriscv/renode/litex_buildenv.repl`,
+* generate Renode configuration file based on LiteX configuration and save it in `build/arty_net_vexriscv/renode/litex_buildenv.repl`,
 * generate Renode script and save it in `build/arty_net_vexriscv/renode/litex_buildenv.resc`,
 * create the TAP interface (shared between the host and Renode) - might require `sudo` permissions,
 * start the tftp server on that interface.
