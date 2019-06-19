@@ -56,10 +56,18 @@ export RENODE_BIN=/path/to/my/renode/clone/output/bin/Release/Renode.exe
 
 As a result of running **<code>./scripts/build-renode.sh</code>** you should see two windows.
 
-The one with the Renode logo is called monitor and is used to manage the emulation.
+The one with the Renode logo is called monitor and is used to manage the emulation:
+
+[[screen_shots/renode_monitor.png]]
+
 For the details on how to use it, see [Renode documentation](https://renode.readthedocs.io/en/latest/introduction/using.html#monitor-renode-cli).
 
 The second one gives access to uart:
+
+[[screen_shots/renode_uart.png]]
+
+The full uart output is listed below:
+
 ```
         __   _ __      _  __
        / /  (_) /____ | |/_/
