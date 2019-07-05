@@ -67,7 +67,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 
 Enter the LiteX Build Environment and then type
 ```
-(LX P=arty C=or1k) $ ./scripts/build-qemu.sh
+(LX P=arty C=mor1kx) $ ./scripts/build-qemu.sh
 ```
 
 
@@ -75,8 +75,8 @@ This will build QEmu, and create the tap interface (shared between the host and 
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
-(LX P=arty C=or1k) $ make tftpd_stop          # Stop any previously run tftp server
-(LX P=arty C=or1k) $ make tftpd_start         # Start the tftp server again
+(LX P=arty C=mor1kx) $ make tftpd_stop          # Stop any previously run tftp server
+(LX P=arty C=mor1kx) $ make tftpd_start         # Start the tftp server again
 ```
 
 

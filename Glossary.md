@@ -77,13 +77,13 @@
 
    FOSS `SoftCPU`s are;
      - LatticeMico32 - lm32
-     - OpenRisc - mor1k
+     - OpenRisc - mor1kx
      - Clifford's Pico Risc-V
      - J-Core - sh4/sh2 implementation
      - ZPU - ???
 
-  * MiSoC supports `lm32` and `mor1k`.
-  * LiteX supports `lm32`, `mor1k` and has WIP support for `pico risc-v` and
+  * MiSoC supports `lm32` and `mor1kx`.
+  * LiteX supports `lm32`, `mor1kx` and has WIP support for `pico risc-v` and
     (maybe) soon `J-Core`.
 
 ## `Flashing` verses `Loading`

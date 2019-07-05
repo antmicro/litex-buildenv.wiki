@@ -44,7 +44,7 @@ If you are not ready when the event starts, you may be asked to leave to make ro
    * Your shell must be bash (for now)
  * Your computer must be fast enough to do the following quickly (under 10mins).
    * Compile FPGA "gateware" with Vivado
-   * Compile the or1k Linux kernel configuration from scratch
+   * Compile the openrisc Linux kernel configuration from scratch
  * **~50gb** of free disk space
  * **8gb** of RAM
  * Either
@@ -103,13 +103,13 @@ sudo reboot
 ```
 git clone https://github.com/timvideos/litex-buildenv.git
 cd litex-buildenv
-export CPU=or1k PLATFORM=arty TARGET=net
+export CPU=mor1kx PLATFORM=arty TARGET=net
 ./scripts/download-env.sh
 source ./scripts/enter-env.sh
-(LX P=arty C=or1k) $
+(LX P=arty C=mor1kx) $
 ```
 
-You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
+You should have "**<code>(LX P=arty C=mor1kx)</code>**" in your bash prompt now.
 
 **NOTE:** if you see an error like "bash: lm32-elf-ld: command not found..." you probably forgot to do the exports above.
 
@@ -119,9 +119,9 @@ You should have "**<code>(LX P=arty C=or1k)</code>**" in your bash prompt now.
 So you walked away and now need to start a new session. Here's how:
 ```
 cd litex-buildenv
-export CPU=or1k PLATFORM=arty TARGET=net
+export CPU=mor1kx PLATFORM=arty TARGET=net
 source ./scripts/enter-env.sh
-(LX P=arty C=or1k) $
+(LX P=arty C=mor1kx) $
 ```
 
 
@@ -134,7 +134,7 @@ This tests that you have Vivado successfully installed and are able to build gat
 
 Enter the LiteX Build Environment and then type;
 ```
-(LX P=arty C=or1k) $ make gateware
+(LX P=arty C=mor1kx) $ make gateware
 ...
 Creating bitstream load up from address 0x00000000
 Loading bitfile top.bit
@@ -159,7 +159,7 @@ INFO: [Common 17-206] Exiting Vivado at Tue Nov 14 23:11:28 2017...
 real    10m29.385s
 user    25m22.864s
 sys     1m47.932s
-(LX P=arty C=or1k) $
+(LX P=arty C=mor1kx) $
 ```
 
 
@@ -169,34 +169,34 @@ sys     1m47.932s
 
 **NOTE:** If you get an error about missing vers, that means your Vivado has not been installed correctly. The script checks for Vivado in /opt/Xilinx/Vivado. Either reinstall Vivado in that location or soft link your installation directory, if installed somewhere else, by doing the following:
   ```
-  (LX P=arty C=or1k) $ mkdir /opt/Xilinx
-  (LX P=arty C=or1k) $ ln -s $current_installation_dir_vivado /opt/Xilinx
+  (LX P=arty C=mor1kx) $ mkdir /opt/Xilinx
+  (LX P=arty C=mor1kx) $ ln -s $current_installation_dir_vivado /opt/Xilinx
   ```
 
 
 ```
-(LX P=arty C=or1k) $ ls -l build/arty_net_or1k/gateware/top.bin
--rw-rw-r-- 1 mithro mithro 2192111 Nov  2 05:17 build/arty_net_or1k/gateware/top.bin
-(LX P=arty C=or1k) $ make image
+(LX P=arty C=mor1kx) $ ls -l build/arty_net_mor1kx/gateware/top.bin
+-rw-rw-r-- 1 mithro mithro 2192111 Nov  2 05:17 build/arty_net_mor1kx/gateware/top.bin
+(LX P=arty C=mor1kx) $ make image
 …
-Gateware @ 0x00000000 (   2192012 bytes) build/arty_net_or1k//gateware/top.bin                        - Xilinx FPGA Bitstream
+Gateware @ 0x00000000 (   2192012 bytes) build/arty_net_mor1kx//gateware/top.bin                        - Xilinx FPGA Bitstream
 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 bb 11 22 00 44 ff ff ff ff ff ff ff ff aa 99 55 66 20 00 00 00 30 03 e0 01 00 00 02 6b
-    BIOS @ 0x00220000 (     32600 bytes) build/arty_net_or1k//software/bios/bios.bin                  - LiteX BIOS with CRC
+    BIOS @ 0x00220000 (     32600 bytes) build/arty_net_mor1kx//software/bios/bios.bin                  - LiteX BIOS with CRC
 18 00 00 00 18 20 00 00 18 40 00 00 18 60 00 00 18 80 00 00 18 a0 00 00 18 c0 00 00 18 e0 00 00 19 00 00 00 19 20 00 00 19 40 00 00 19 60 00 00 19 80 00 00 19 a0 00 00 19 c0 00 00 19 e0 00 00
-Firmware @ 0x00228000 (     74816 bytes) build/arty_net_or1k//software/firmware/firmware.fbi          - HDMI2USB Firmware in FBI format (loaded into DRAM)
+Firmware @ 0x00228000 (     74816 bytes) build/arty_net_mor1kx//software/firmware/firmware.fbi          - HDMI2USB Firmware in FBI format (loaded into DRAM)
 00 01 24 38 29 45 bc 39 18 00 00 00 18 20 00 00 18 40 00 00 18 60 00 00 18 80 00 00 18 a0 00 00 18 c0 00 00 18 e0 00 00 19 00 00 00 19 20 00 00 19 40 00 00 19 60 00 00 19 80 00 00 19 a0 00 00
 ----------------------------------------
        Remaining space   14441408 bytes (110 Megabits, 13.77 Megabytes)
            Total space   16777216 bytes (128 Megabits, 16.00 Megabytes)
 
-Flash image: build/arty_net_or1k//image-gateware+bios+firmware.bin
+Flash image: build/arty_net_mor1kx//image-gateware+bios+firmware.bin
 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 bb 11 22 00 44 ff ff ff ff ff ff ff ff aa 99 55 66 20 00 00 00 30 03 e0 01 00 00 02 6b
-(LX P=arty C=or1k) $ ls -l build/arty_net_or1k/*.bin
--rw-rw-r-- 1 mithro mithro 2334580 Nov  2 05:17 build/arty_net_or1k/image-gateware+bios+firmware.bin
+(LX P=arty C=mor1kx) $ ls -l build/arty_net_mor1kx/*.bin
+-rw-rw-r-- 1 mithro mithro 2334580 Nov  2 05:17 build/arty_net_mor1kx/image-gateware+bios+firmware.bin
 ```
 
 
-After the build has completed, you should have a **<code>image-gateware+bios+firmware.bin</code>** inside the <strong><code>build/arty_net_or1k/</code></strong> directory.
+After the build has completed, you should have a **<code>image-gateware+bios+firmware.bin</code>** inside the <strong><code>build/arty_net_mor1kx/</code></strong> directory.
 
 **Building the gateware will be run multiple times during the miniconf.** It will be impossible to complete the tasks required during the day if this process takes too long. There is also no form of "incremental" build for FPGA gateware at the moment.
 
@@ -267,7 +267,7 @@ If you needed to edit **<code>/etc/inetd.conf </code>**(or similar) then you wil
 
 Enter the LiteX Build Environment and then type
 ```
-(LX P=arty C=or1k) $ ./scripts/build-qemu.sh
+(LX P=arty C=mor1kx) $ ./scripts/build-qemu.sh
 ```
 
 
@@ -275,8 +275,8 @@ This will build QEMU, and create the tap interface (shared between the host and 
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
-(LX P=arty C=or1k) $ make tftpd_stop          # Stop any previously run tftp server
-(LX P=arty C=or1k) $ make tftpd_start         # Start the tftp server again
+(LX P=arty C=mor1kx) $ make tftpd_stop          # Stop any previously run tftp server
+(LX P=arty C=mor1kx) $ make tftpd_start         # Start the tftp server again
 ```
 
 
@@ -345,9 +345,9 @@ Enter the environment and run the `./scripts/build-linux.sh`, notice the two new
 
 
 ```
-(LX P=arty C=or1k) $ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-(LX P=arty C=or1k.linux F=linux) $
-(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
+(LX P=arty C=mor1kx) $ export CPU=mor1kx CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+(LX P=arty C=mor1kx.linux F=linux) $
+(LX P=arty C=mor1kx.linux F=linux) $ ./scripts/build-linux.sh
 ...
   AR      built-in.o
   LD      vmlinux.o
@@ -356,50 +356,50 @@ Enter the environment and run the `./scripts/build-linux.sh`, notice the two new
   SYSMAP  System.map
   OBJCOPY arch/openrisc/boot/vmlinux.bin
   Kernel: arch/openrisc/boot/vmlinux.bin is ready
-make[1]: Leaving directory '/home/tansell/github/timvideos/HDMI2USB-litex-firmware/build/arty_net_or1k.linux/software/linux'
+make[1]: Leaving directory '/home/tansell/github/timvideos/HDMI2USB-litex-firmware/build/arty_net_mor1kx.linux/software/linux'
 
 real	1m20.355s
 user	3m35.120s
 sys	0m15.816s
-+ ls -l .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
--rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
-+ ln -sf .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_or1k.linux//software/linux/firmware.bin
-(LX P=arty C=or1k.linux F=linux) $
++ ls -l .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin
+-rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin
++ ln -sf .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_mor1kx.linux//software/linux/firmware.bin
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
 
-After the build has completed, you should have a **<code>firmware.bin</code>** inside the <strong><code>build/arty_net_or1k.linux/software/linux</code></strong> directory.
+After the build has completed, you should have a **<code>firmware.bin</code>** inside the <strong><code>build/arty_net_mor1kx.linux/software/linux</code></strong> directory.
 
 **<span style="color:#ff0000;">Please make sure the number shown \
  in red <span style="text-decoration:underline;"><span style="color:#ff0000;">above<span style="color:#ff0000;"> is less than 5 minutes.</span></span></span></span>**
 
 Then try making an image by running make image like so;
 ```
-(LX P=arty C=or1k.linux F=linux) $ make image
+(LX P=arty C=mor1kx.linux F=linux) $ make image
 ...
-Gateware @ 0x00000000 (   2192012 bytes) build/arty_net_or1k.linux//gateware/top.bin                  - Xilinx FPGA Bitstream
+Gateware @ 0x00000000 (   2192012 bytes) build/arty_net_mor1kx.linux//gateware/top.bin                  - Xilinx FPGA Bitstream
 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 bb 11 22 00 44 ff ff ff ff ff ff ff ff aa 99 55 66 20 00 00 00 30 03 e0 01 00 00 02 6b
-    BIOS @ 0x00220000 (     32600 bytes) build/arty_net_or1k.linux//software/bios/bios.bin            - LiteX BIOS with CRC
+    BIOS @ 0x00220000 (     32600 bytes) build/arty_net_mor1kx.linux//software/bios/bios.bin            - LiteX BIOS with CRC
 18 00 00 00 18 20 00 00 18 40 00 00 18 60 00 00 18 80 00 00 18 a0 00 00 18 c0 00 00 18 e0 00 00 19 00 00 00 19 20 00 00 19 40 00 00 19 60 00 00 19 80 00 00 19 a0 00 00 19 c0 00 00 19 e0 00 00
-Firmware @ 0x00228000 (   3739108 bytes) build/arty_net_or1k.linux//software/linux/firmware.fbi       - HDMI2USB Firmware in FBI format (loaded into DRAM)
+Firmware @ 0x00228000 (   3739108 bytes) build/arty_net_mor1kx.linux//software/linux/firmware.fbi       - HDMI2USB Firmware in FBI format (loaded into DRAM)
 00 39 0d dc 8b a5 25 11 00 00 00 40 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 ----------------------------------------
        Remaining space   10777116 bytes (82 Megabits, 10.28 Megabytes)
            Total space   16777216 bytes (128 Megabits, 16.00 Megabytes)
 
-Flash image: build/arty_net_or1k.linux//image-gateware+bios+linux.bin
+Flash image: build/arty_net_mor1kx.linux//image-gateware+bios+linux.bin
 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 bb 11 22 00 44 ff ff ff ff ff ff ff ff aa 99 55 66 20 00 00 00 30 03 e0 01 00 00 02 6b
-(LX P=arty C=or1k.linux F=linux) $
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
-After the image creation has completed, you should have a **<code>image-gateware+bios+linux.bin</code>** inside the <strong><code>build/arty_net_or1k.linux/</code></strong> directory.
+After the image creation has completed, you should have a **<code>image-gateware+bios+linux.bin</code>** inside the <strong><code>build/arty_net_mor1kx.linux/</code></strong> directory.
 
 ## Run Linux in QEMU
 
 Enter the LiteX environment and run the ./scripts/build-qemu.sh script
 
 ```
-(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-qemu.sh
+(LX P=arty C=mor1kx.linux F=linux) $ ./scripts/build-qemu.sh
 ...
 [    1.050000] Freeing unused kernel memory: 3168K
 [    1.050000] This architecture does not have kernel memory protection.
@@ -429,8 +429,8 @@ cpu			: OpenRISC-0
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use;
 ```
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop    # Stop any previously run tftp server
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_start   # Start the tftp server again
+(LX P=arty C=mor1kx.linux F=linux) $ make tftpd_stop    # Stop any previously run tftp server
+(LX P=arty C=mor1kx.linux F=linux) $ make tftpd_start   # Start the tftp server again
 ```
 
 ---
@@ -448,9 +448,9 @@ If you need to manually stop or start the tftp server (e.g. after a reboot), the
 
 If you have exited the LiteX environment, you will need to re-enter it. See "Resuming Development" above.
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+$ export CPU=mor1kx CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
 $ source ./scripts/enter-env.sh
-(LX P=arty C=or1k.linux F=linux) $
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
 ## Test loading the gateware and HDMI2USB bare metal firmware via serial
@@ -460,23 +460,23 @@ $ source ./scripts/enter-env.sh
 **_Make sure that `FIRMWARE=firmware` for this test._**
 
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+$ export CPU=mor1kx CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
 $ source ./scripts/enter-env.sh
-(LX P=arty C=or1k.linux) $ make gateware-load
-openocd -f board/digilent_arty.cfg -c "init; pld load 0 build/arty_net_or1k//gateware/top.bit; exit"
+(LX P=arty C=mor1kx.linux) $ make gateware-load
+openocd -f board/digilent_arty.cfg -c "init; pld load 0 build/arty_net_mor1kx//gateware/top.bit; exit"
 ...
 Info : clock speed 10000 kHz
 Info : JTAG tap: xc7.tap tap/device found: 0x0362d093 (mfg: 0x049 (Xilinx), part: 0x362d, ver: 0x0)
-loaded file build/arty_net_or1k//gateware/top.bit to pld device 0 in 1s 838755us
+loaded file build/arty_net_mor1kx//gateware/top.bit to pld device 0 in 1s 838755us
 
-(LX P=arty C=or1k.linux) $ make firmware-load
+(LX P=arty C=mor1kx.linux) $ make firmware-load
 …
-make[1]: Leaving directory '/home/joel/dev/timvideos/HDMI2USB-litex-firmware/build/arty_net_or1k/software/firmware'
+make[1]: Leaving directory '/home/joel/dev/timvideos/HDMI2USB-litex-firmware/build/arty_net_mor1kx/software/firmware'
 
 real	0m1.302s
 user	0m1.228s
 sys	0m0.083s
-flterm --port=/dev/ttyUSB1 --kernel=build/arty_net_or1k//software/firmware/firmware.bin --speed=115200
+flterm --port=/dev/ttyUSB1 --kernel=build/arty_net_mor1kx//software/firmware/firmware.bin --speed=115200
 [FLTERM] Starting...
 Booting from serial...
 Press Q or ESC to abort boot completely.
@@ -632,16 +632,16 @@ sudo ip link set enx00e04c680b24 up
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use
 ```
-(LX P=arty C=or1k) $ make tftpd_stop          # Stop any previously run tftp server
+(LX P=arty C=mor1kx) $ make tftpd_stop          # Stop any previously run tftp server
 ```
 
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
+$ export CPU=mor1kx CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=firmware
 $ source ./scripts/enter-env.sh
-(LX P=arty C=or1k.linux) $ make tftpd_start         # Start the tftp server again
-(LX P=arty C=or1k.linux) $ make tftp                # Copy firmware to tftp server directory
-(LX P=arty C=or1k.linux) $ make gateware-load       # Load gateware
-(LX P=arty C=or1k.linux) $ make firmware-connect    # Connect to the serial console
+(LX P=arty C=mor1kx.linux) $ make tftpd_start         # Start the tftp server again
+(LX P=arty C=mor1kx.linux) $ make tftp                # Copy firmware to tftp server directory
+(LX P=arty C=mor1kx.linux) $ make gateware-load       # Load gateware
+(LX P=arty C=mor1kx.linux) $ make firmware-connect    # Connect to the serial console
 ```
 
 After running **<code>make firmware-connect</code>**, if you see something like this:
@@ -678,13 +678,13 @@ After you have configured your network, you should be able to boot Linux via tft
 #### Enter the environment
 
 ```
-$ export CPU=or1k CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
-(LX P=arty C=or1k.linux F=linux) $
+$ export CPU=mor1kx CPU_VARIANT=linux PLATFORM=arty TARGET=net FIRMWARE=linux
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
 #### Build the gateware
 ```
-(LX P=arty C=or1k.linux F=linux) $ make gateware
+(LX P=arty C=mor1kx.linux F=linux) $ make gateware
 ...
 Creating bitstream load up from address 0x00000000
 Loading bitfile top.bit
@@ -709,13 +709,13 @@ INFO: [Common 17-206] Exiting Vivado at Tue Nov 14 23:11:28 2017...
 real    10m29.385s
 user    25m22.864s
 sys     1m47.932s
-(LX P=arty C=or1k.linux F=linux) $
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
 #### Build the Linux kernel
 
 ```
-(LX P=arty C=or1k.linux F=linux) $ ./scripts/build-linux.sh
+(LX P=arty C=mor1kx.linux F=linux) $ ./scripts/build-linux.sh
 ...
 ...
   AR      built-in.o
@@ -725,30 +725,30 @@ sys     1m47.932s
   SYSMAP  System.map
   OBJCOPY arch/openrisc/boot/vmlinux.bin
   Kernel: arch/openrisc/boot/vmlinux.bin is ready
-make[1]: Leaving directory '/home/tansell/github/timvideos/HDMI2USB-litex-firmware/build/arty_net_or1k.linux/software/linux'
+make[1]: Leaving directory '/home/tansell/github/timvideos/HDMI2USB-litex-firmware/build/arty_net_mor1kx.linux/software/linux'
 
 real	1m20.355s
 user	3m35.120s
 sys	0m15.816s
-+ ls -l .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
--rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin
-+ ln -sf .../build/arty_net_or1k.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_or1k.linux//software/linux/firmware.bin
-(LX P=arty C=or1k.linux F=linux) $
++ ls -l .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin
+-rwxr-xr-x 1 tansell eng 3739100 Jan  3 18:12 .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin
++ ln -sf .../build/arty_net_mor1kx.linux//software/linux/arch/openrisc/boot/vmlinux.bin .../build/arty_net_mor1kx.linux//software/linux/firmware.bin
+(LX P=arty C=mor1kx.linux F=linux) $
 ```
 
 #### Restart tftpd server
 
 ```
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_stop
-(LX P=arty C=or1k.linux F=linux) $ make tftpd_start
-(LX P=arty C=or1k.linux F=linux) $ make tftp			# Copy Linux firmware to tftp server
+(LX P=arty C=mor1kx.linux F=linux) $ make tftpd_stop
+(LX P=arty C=mor1kx.linux F=linux) $ make tftpd_start
+(LX P=arty C=mor1kx.linux F=linux) $ make tftp			# Copy Linux firmware to tftp server
 ```
 
 #### Load the build
 
 ```
-(LX P=arty C=or1k.linux F=linux) $ make gateware-load		# Load the gateware to the FPGA
-(LX P=arty C=or1k.linux F=linux) $ make firmware-connect	# Connect to the serial console
+(LX P=arty C=mor1kx.linux F=linux) $ make gateware-load		# Load the gateware to the FPGA
+(LX P=arty C=mor1kx.linux F=linux) $ make firmware-connect	# Connect to the serial console
 
         __   _ __      _  __
        / /  (_) /____ | |/_/

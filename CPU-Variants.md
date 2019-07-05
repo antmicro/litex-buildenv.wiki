@@ -9,9 +9,9 @@
 
  * 
 
-### or1k
+### mor1kx
 
- * `linux` - or1k with features required for Linux enabled.
+ * `linux` - openrisc with features required for Linux enabled.
 
 
 ### Possible CPU Variants

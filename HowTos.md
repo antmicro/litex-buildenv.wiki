@@ -1,7 +1,7 @@
 # HowTos
 
  * [Presentation Recording](HowTo-Presentation-Recording)
- * [LCA2018 FPGA Miniconf - Run Linux on or1k on Digilent Arty](HowTo-LCA2018-FPGA-Miniconf)
+ * [LCA2018 FPGA Miniconf - Run Linux on OpenRISC on Digilent Arty](HowTo-LCA2018-FPGA-Miniconf)
 
 ### MicroPython
 

@@ -13,7 +13,7 @@ This firmware can either be custom bare metal C code or be built on top of an ex
 **All** Soft-CPUs let you write your own bare metal firmware.
 
  * `lm32` (any variant)
- * `or1k` (any variant)
+ * `mor1kx` (any variant)
  * `vexriscv` (any variant)
  * `picorv32` (any variant)
  * `minerva` (any variant)
@@ -38,7 +38,7 @@ MicroPython is very light on requirements;
 ## Support Soft-CPU Configurations
 
  * `lm32` (any variant), in FuPy repository
- * `or1k` (any variant), in FuPy repository
+ * `mor1kx` (any variant), in FuPy repository
  * (in progress) `vexriscv` (any variant), in FuPy repository
  * (in progress) `picorv32` (any variant), in FuPy repository
 
@@ -110,5 +110,5 @@ Linux operating support generally needs;
 
 ## Support Soft-CPU Configurations
 
- * `or1k` (`linux` variant), out of tree port being upstreamed
+ * `mor1kx` (`linux` variant), out of tree port being upstreamed
  * `vexriscv` (`linux` variant), out of tree port being upstreamed

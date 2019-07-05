@@ -40,7 +40,7 @@ Download & setup the LiteX Build Environment
 ````
 $ git clone https://github.com/timvideos/litex-buildenv.git
 $ cd litex-buildenv
-$ export CPU=or1k PLATFORM=arty TARGET=net
+$ export CPU=mor1kx PLATFORM=arty TARGET=net
 $ ./scripts/download-env.sh
 ````
 
@@ -59,9 +59,9 @@ Now you can enter the environment:
 
 ````
 $ source ./scripts/enter-env.sh
-(LX P=arty C=or1k) $
+(LX P=arty C=mor1kx) $
 ````
-You should have "(LX P=arty C=or1k)" in your bash prompt now.
+You should have "(LX P=arty C=mor1kx)" in your bash prompt now.
 NOTE: if you see an error like “bash: lm32-elf-ld: command not found...” you probably forgot to do the exports above.
 
 Resuming Development
@@ -71,9 +71,9 @@ So you walked away and now need to start a new session. Here’s how:
 
 ````
 $ cd litex-buildenv
-$ export CPU=or1k PLATFORM=arty TARGET=net
+$ export CPU=mor1kx PLATFORM=arty TARGET=net
 $ source ./scripts/enter-env.sh
-(LX P=arty C=or1k) $
+(LX P=arty C=mor1kx) $
 ````
 
 Setting up OpenOCD

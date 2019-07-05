@@ -6,7 +6,7 @@ Currently the supported Soft CPUs are:
 
  * [`lm32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/lm32) -- a [LatticeMico32](https://en.wikipedia.org/wiki/LatticeMico32) soft core.
 
-*   [`or1k`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
+*   [`mor1kx`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/mor1kx) -- an [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
 *   [`picorv32`](https://github.com/enjoy-digital/litex/tree/master/litex/soc/cores/cpu/picorv32) -- a [Small RISC V core by Clifford Wolf](https://github.com/cliffordwolf/picorv32), implementing the `rv32imc` instruction set (or configured subsets)
 
@@ -59,7 +59,7 @@ Standard is the default configuration which should work well for bare metal firm
  * lm32
  * minerva
  * picorv32
- * or1k
+ * mor1kx
  * taiga
  * vexriscv
 
@@ -78,7 +78,7 @@ This target enables **all** features of each CPU.
  * (TODO) - lm32
  * (TODO) - minerva
  * (TODO) - picorv32
- * (TODO) - or1k
+ * (TODO) - mor1kx
  * vexriscv
  * (TODO) - taiga
 
@@ -88,7 +88,7 @@ This target enables CPU features such as MMU that are required to get Linux boot
 
 ### Supported CPUs
 
- * or1k
+ * mor1kx
  * vexriscv
  * (TODO) taiga
 
@@ -114,7 +114,7 @@ The `mmu` extension enables a memory protection unit.
 
  * lm32 (untested)
  * vexriscv
- * or1k
+ * mor1kx
  * (TODO) taiga
 
 ## TODO - `hmul`
@@ -127,7 +127,7 @@ The `fpu` extension enables a floating point acceleration unit.
 
 ### Supported CPUs
 
- * or1k
+ * mor1kx
  * (TODO) taiga
 
 ---
@@ -135,7 +135,7 @@ The `fpu` extension enables a floating point acceleration unit.
 # Binutils + Compiler
 
  * lm32 support was added to upstream GCC around ~2009, no clang support.
- * or1k support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
+ * mor1kx support was added to upstream GCC in version 9.0.0, clang support was added upstream in version XXX
  * riscv support (VexRISCV, PicoRV32, Taiga and Minerva) was added to upstream GCC in version 7.1.0, clang support was added upstream in version 3.1
 
 You can compile your own compiler, download a precompiled toolchain or use an environment like [TimVideos LiteX BuildEnv](https://github.com/timvideos/litex-buildenv/) which provides precompiled toolchain for all three architectures.
@@ -180,7 +180,7 @@ Note: RISC-V toolchains support or require various extensions. Generally `rv32i`
 
 ---
 
-## [mor1k - OpenRISC](https://github.com/openrisc/mor1kx)
+## [mor1kx - OpenRISC](https://github.com/openrisc/mor1kx)
 
 An [OpenRISC 1000](https://openrisc.io/or1k.html) soft core (see also [Open RISC on Wikipedia](https://en.wikipedia.org/wiki/OpenRISC)).
 
