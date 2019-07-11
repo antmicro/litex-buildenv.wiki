@@ -1,7 +1,11 @@
 The LiteX Build Environment [provides a bootstrap script](https://github.com/timvideos/litex-buildenv/blob/master/scripts/bootstrap.sh) to download and set up the environment automatically.
 
-Run the bootstrap script to build an environment required for building the
-firmware:
+Set the platform you are building for;
+```
+export PLATFORM=opsis
+```
+
+Then run the bootstrap script to download an environment required for building the firmware:
 ```
 curl -fsS https://raw.githubusercontent.com/timvideos/litex-buildenv/master/scripts/bootstrap.sh | bash
 ```
@@ -18,9 +22,9 @@ Check that the final line of output is:
 Bootstrap: Set up complete, you're good to go!
 ```
 
-This;
+The bootstrap script;
  * clones the [litex-buildenv repository](https://github.com/timvideos/litex-buildenv),
- * adds the timvideos fpga-support PPA,
+ * creates a self contained Python environment,
  * installs packages required, then
  * downloads litex and its dependencies.
 
