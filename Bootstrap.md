@@ -1,6 +1,6 @@
 The LiteX Build Environment [provides a bootstrap script](https://github.com/timvideos/litex-buildenv/blob/master/scripts/bootstrap.sh) to download and set up the environment automatically.
 
-Set the platform you are building for;
+Set the platform you are building for, which boards are supported can be found at https://github.com/timvideos/litex-buildenv/wiki/Boards
 ```
 export PLATFORM=opsis
 ```
