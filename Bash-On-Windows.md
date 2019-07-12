@@ -5,7 +5,7 @@ Linux runs pretty well on Windows, well enough to build and use LiteX Build Envi
 
 Pre-work
 --------
-You can build Litex on Windows, using the Linux subsystem.  To start with, [Install Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+You can build Litex on Windows, using the Linux subsystem.  To start with, [Install Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10).  (Requires an *updated* Win 10.  original throws weird cryptic error messages.)
 
 You can use [Chocolatey](https://chocolatey.org/) as a package manager to install additional software, or you can manually install packages.
 
@@ -31,7 +31,7 @@ Litex uses Vivado.  You can do a console-only install, but it's usually easier t
 3. run "export DISPLAY=:0"
 4. Follow the Linux instructions.  Your Windows files are stored in /mnt/c/ in case you decide to download Vivado under Windows.
 
-The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado).
+The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado).  (Download Vivado for Linux.  You can call the Windows Vivado from the Linux bash shell, ut path resolution gets a bit weird if the path you're in isn't accessible from Windows.)
 
 Install Litex
 -------------
