@@ -1,7 +1,7 @@
 Prerequs:
 
 Install [[litex-buildenv|Bootstrap]] 
-
+```
 git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git
 cd HDMI2USB-litex-firmware
 sudo scripts/download-env-root.sh
