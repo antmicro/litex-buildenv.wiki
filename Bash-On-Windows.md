@@ -1,4 +1,4 @@
-Using Base On Windows to develop LiteX Build Environment
+Using Bash On Windows to develop LiteX Build Environment
 ===============================
 
 Linux runs pretty well on Windows, well enough to build and use LiteX Build Environment.
@@ -16,6 +16,8 @@ To install Xilinx, install an X server.  The preferred server is [MobaXTerm](htt
 You will need a terminal client.  We use [Tera Term](http://ttssh2.osdn.jp/).
 
 You will also need a tftp server.  Chocolatey has tftpd64.exe.
+
+[7-zip.exe](https://www.7-zip.org) to unzip openocd-nnn.7z.
 
 openocd is not in Chocolatey, but is required.  Download it from [GNU Toolchains](http://gnutoolchains.com/arm-eabi/openocd/) and manually extract it and set up your PATH variable to point to the bin directory.  We will assume it has been installed to C:\Program Files\OpenOCD\.
 
