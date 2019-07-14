@@ -40,6 +40,7 @@ Install Litex
 
 Download & setup the LiteX Build Environment
 ````
+$ sudo apt install git bzip2 build-essential 
 $ git clone https://github.com/timvideos/litex-buildenv.git
 $ cd litex-buildenv
 $ export CPU=mor1kx PLATFORM=arty TARGET=net
