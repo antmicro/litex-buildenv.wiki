@@ -100,3 +100,6 @@ Check you have a valid license: `Help -> Manage License`
 
 Maybe a CLI install option::
 https://xxoo.ws/0xdc/xilinx-fpga/blob/master/README.md
+
+If Java errors right at the start, 
+`sudo apt install libxrender1:amd64`
