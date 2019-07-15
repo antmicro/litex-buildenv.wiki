@@ -1,3 +1,5 @@
+(this page mostly done, possible missing steps that can be found on https://github.com/timvideos/litex-buildenv/wiki/Using )
+
 ### Install [[litex-buildenv|Bootstrap]] 
 ```
 git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git
@@ -17,6 +19,7 @@ make image
 The built gateware will be in `build/opsis_hdmi2usb_lm32/gateware/`
 
 ### Testing
+To flash to a plugged in device:
 ```
 make flash
 ```
