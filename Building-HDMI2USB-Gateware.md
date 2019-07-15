@@ -8,7 +8,7 @@ sudo scripts/download-env-root.sh
 scripts/download-env.sh
 ```
 
-### Building
+### Building HDMI2USB
 ```
 export PLATFORM=opsis
 source scripts/enter-env.sh
