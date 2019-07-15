@@ -9,3 +9,5 @@
 
  * https://github.com/CarlFK/veyepar/wiki/System-Stack  (look for: Want to get into this? Today: Start Here)
 
+## Building HDMI2USB Gateware
+  * [Building HDMI2USB Gateware](Building-HDMI2USB-Gateware)
