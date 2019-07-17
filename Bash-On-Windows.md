@@ -5,7 +5,11 @@ Linux runs pretty well on Windows, well enough to build and use LiteX Build Envi
 
 Pre-work
 --------
-You can build Litex on Windows, using the Linux subsystem.  To start with, [Install Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10).  (Requires an *updated* Win 10.  original throws weird cryptic error messages.)
+You can build Litex on Windows, using the Linux subsystem.  To start with, [Install Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10).  (Requires an *updated* Win 10.  original throws weird cryptic error messages.) Be sure to complete all three main steps.
+
+1. Enable the linux subsystem in an Administrator Level instance of Powershell
+2. Download and install a distro. The easiest way is via the Microsoft Store (requires login with any MS identity)
+3. The installer that comes from the store still needs to be run. It shouf be found at the top of the *Recently Added* column of the Start Menu
 
 You can use [Chocolatey](https://chocolatey.org/) as a package manager to install additional software, or you can manually install packages.
 
