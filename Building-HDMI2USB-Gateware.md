@@ -1,10 +1,9 @@
 (this page mostly done, possible missing steps that can be found on https://github.com/timvideos/litex-buildenv/wiki/Using )
 
-`sudo apt install build-essential`
-
 ### Install 
+1. `sudo apt install build-essential`
 1. [[litex-buildenv|Bootstrap]] (click and do, before going to the next step)
-2. get / setup the HDMI2USB-litex-firmware
+1.  get / setup the HDMI2USB-litex-firmware
 ```
 git clone https://github.com/timvideos/HDMI2USB-litex-firmware.git
 cd HDMI2USB-litex-firmware
