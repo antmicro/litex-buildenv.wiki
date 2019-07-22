@@ -33,9 +33,10 @@ Install Vivado
 Litex uses Vivado.  You can do a console-only install, but it's usually easier to use the GUI.
 
 1. Open MobaXTerm
-2. Open bash
-3. run "export DISPLAY=:0"
-4. Follow the Linux instructions.  Your Windows files are stored in /mnt/c/ in case you decide to download Vivado under Windows.
+1. Open bash
+1. `sudo apt install libxrender1:amd64 libxtst6:amd64 libxi6:amd64`
+1. `export DISPLAY=:0`
+1. Follow the Linux instructions.  Your Windows files are stored in /mnt/c/ in case you decide to download Vivado under Windows.
 
 The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado).  (Download Vivado for Linux.  You can call the Windows Vivado from the Linux bash shell, ut path resolution gets a bit weird if the path you're in isn't accessible from Windows.)
 
