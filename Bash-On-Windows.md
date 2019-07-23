@@ -8,14 +8,15 @@ Pre-work
 You can build Litex on Windows, using the Linux subsystem.  To start with, [Install Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10).  (Requires an *updated* Win 10.  original throws weird cryptic error messages.) Be sure to complete all three main steps.
 
 1. Enable the linux subsystem in an Administrator Level instance of Powershell
-2. Download and install a distro. The easiest way is via the Microsoft Store (requires login with any MS identity)
-3. The installer that comes from the store still needs to be run. It should be found at the top of the *Recently Added* column of the Start Menu
+1. Download and install a distro. The easiest way is via the Microsoft Store (requires login with any MS identity)
+1. The installer that comes from the store still needs to be run. It should be found at the top of the *Recently Added* column of the Start Menu.
+1. `sudo apt update && sudo apt upgrade`
 
 You can use [Chocolatey](https://chocolatey.org/) as a package manager to install additional software, or you can manually install packages.
 
 To use Bash, you can simply run "bash" from a command prompt, however it is recommended to use [ConEmu](https://conemu.github.io/en/Downloads.html).
 
-To install Xilinx, install an X server.  The preferred server is [MobaXTerm](https://mobaxterm.mobatek.net/).
+To run the gui Xilinx installer, you will need to install an X server.  Preferred: [MobaXTerm](https://mobaxterm.mobatek.net/).
 
 You will need a terminal client.  We use [Tera Term](http://ttssh2.osdn.jp/).
 
