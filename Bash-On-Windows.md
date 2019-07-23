@@ -23,7 +23,7 @@ You will also need a tftp server.  Chocolatey has tftpd64.exe (the package name 
 
 [7-zip.exe](https://www.7-zip.org) to unzip openocd-nnn.7z.
 
-openocd is not in Chocolatey, but is required.  Download it from [GNU Toolchains](http://gnutoolchains.com/arm-eabi/openocd/) and manually extract it and set up your PATH variable to point to the bin directory.  We will assume it has been installed to C:\Program Files\OpenOCD\.
+openocd is not in Chocolatey, but is required.  Download it from [GNU Toolchains](http://gnutoolchains.com/arm-eabi/openocd/) and manually extract it and [set up your PATH variable](https://www.java.com/en/download/help/path.xml) to point to the bin directory.  We will assume it has been installed to C:\Program Files\OpenOCD\.
 
 Finally, you will need a tool to modify the USB driver used.  Download the [Visual GDB USB Driver Tool](http://visualgdb.com/UsbDriverTool/).
 
