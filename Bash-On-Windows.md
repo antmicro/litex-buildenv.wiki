@@ -140,7 +140,7 @@ Build the tftp image by running "make tftp", and run the tftp server:
 
 ````
 make tftp
-cd build/tftp
+cd build/tftpd
 tftpd64.exe
 cd ../..
 ````
