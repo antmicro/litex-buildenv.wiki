@@ -38,7 +38,7 @@ Litex uses Vivado.  You can do a console-only install, but it's usually easier t
 1. `export DISPLAY=:0`
 1. Follow the Linux instructions.  Your Windows files are stored in /mnt/c/ in case you decide to download Vivado under Windows.
 
-The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado).  (Download Vivado for Linux.  You can call the Windows Vivado from the Linux bash shell, ut path resolution gets a bit weird if the path you're in isn't accessible from Windows.)
+The Linux instructions are at [Xilinx-Vivado](Xilinx-Vivado).  (Download Vivado for Linux.  You can call the Windows Vivado from the Linux bash shell, but path resolution gets a bit weird if the path you're in isn't accessible from Windows.)
 
 Install Litex
 -------------
