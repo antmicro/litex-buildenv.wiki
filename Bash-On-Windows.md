@@ -9,7 +9,7 @@ You can build Litex on Windows, using the Linux subsystem.  To start with, [Inst
 
 1. Enable the linux subsystem in an Administrator Level instance of Powershell
 2. Download and install a distro. The easiest way is via the Microsoft Store (requires login with any MS identity)
-3. The installer that comes from the store still needs to be run. It shouf be found at the top of the *Recently Added* column of the Start Menu
+3. The installer that comes from the store still needs to be run. It should be found at the top of the *Recently Added* column of the Start Menu
 
 You can use [Chocolatey](https://chocolatey.org/) as a package manager to install additional software, or you can manually install packages.
 
