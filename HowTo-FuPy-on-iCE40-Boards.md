@@ -278,6 +278,8 @@ while True:
     l.off()
 ```
 
+NOTE: this is an infinite loop, and there is no break / `ctrl-C` support in the MicroPython REPL at present (`flterm` will exit back to your computer console instead!).  You will need to hit the reset button on your FPGA dev board to get it to boot up again when you are done.  (Also the LED will blink quickly, so you'll see it mostly on by slightly flickering.  Unfortunately there are no delay/sleep functions built into FuPy's MicroPython build at present.)
+
 ### TinyFPGA BX
 
 With the TinyFPGA BX, if you hit the tiny reset button (far end from the USB connector), by default it will then sit in the boot loader until you tell it to boot into the currently loaded application:
