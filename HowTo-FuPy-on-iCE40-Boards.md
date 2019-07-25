@@ -20,7 +20,7 @@ This guide will show you how to;
 * Create an combined FPGA bitstream and [[MicroPython]] image
 * Use the [[MicroPython]] REPL from your laptop
 
-This guide uses Ewen McNeill's corresponding wiki page for the [Arty A7](https://github.com/timvideos/litex-buildenv/wiki/HowTo-FuPy-on-a-Digilent-Arty-A7) as a basis.
+This guide was originally based on Ewen McNeill's corresponding wiki page for the [Arty A7](https://github.com/timvideos/litex-buildenv/wiki/HowTo-FuPy-on-a-Digilent-Arty-A7).
 
 All shell commands in this guide use `bash`
 
@@ -191,11 +191,16 @@ To flash the gateware and the BIOS at once, use the following command:
 make gateware-flash
 ```
 
-On Icebreaker, the output will be sent through the USB serial console.
+On Icebreaker, the output will be sent through the USB serial console (second USB serial interface from the Icebreaker, by default, eg `/dev/ttyUSB1`).
 
 Currently TinyFPGA BX requires an external UART and connected as following;
  * Data from external device to the FPGA, should be connected to **Pin 1** (as labeled on the TinyFPGA BX silkscreen).
  * Data to external device from the FPGA should be connected to **Pin 2** (as labeled on the TinyFPGA BX silkscreen).
+
+For the Icebreaker set `COMM_PORT` to the USB serial port of the Icebreaker console, most likely `/dev/ttyUSB1` (on Linux), eg:
+
+    export COMM_PORT=/dev/ttyUSB1     # Or whatever the second USB serial port is detected as
+    make firmware-connect
 
 For the TinyFPGA BX set `COMM_PORT` to the USB serial port of the USB serial device you are using (since this is your own USB serial device it cannot be auto-assigned), and run `make firmware-connect`, eg:
 
@@ -221,7 +226,14 @@ You can also use `make image` to just create the combined gateware, BIOS, and mi
 
 Once the image has been flash to the boards using `make image-flash` or otherwise, the BIOS should detect a valid image and should start booting MicroPython. 
 
-At this point connect to the serial console, as above, and wait.  Eg, for the TinyFPGA BX:
+At this point connect to the serial console, as above, and wait.  
+
+Eg, for the IceBreaker, 
+
+    export COMM_PORT=/dev/ttyUSB1     # Or whatever the second USB serial port is detected as
+    make firmware-connect
+
+or for the TinyFPGA BX:
 
     export COMM_PORT=/dev/ttyUSB0     # Or whatever your USB serial device is recognised as
     make firmware-connect
