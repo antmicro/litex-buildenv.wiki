@@ -116,9 +116,10 @@ You will need to do the following;
 First we need to configure how we connect with the device by creating some rules for [`udev`](https://wiki.debian.org/udev):
 
 ```bash
-git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
-cd HDMI2USB-mode-switch
-make install-udev
+git clone https://github.com/litex-hub/litex-buildenv-udev.git
+cd litex-buildenv-udev
+make install
+make reload
 ```
 
 Next we ensure that your user has permission to access the relevant device files:
