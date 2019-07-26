@@ -27,8 +27,8 @@ All shell commands in this guide use `bash`
 First we need to configure how we connect with the device by creating some rules for [`udev`](https://wiki.debian.org/udev):
 
 ```bash
-git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
-cd HDMI2USB-mode-switch/udev
+git clone https://github.com/litex-hub/litex-buildenv-udev.git
+cd litex-buildenv-udev
 make install
 make reload
 ```
