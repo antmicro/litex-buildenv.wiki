@@ -500,10 +500,17 @@ gateware version info
       platform: arty
         target: net
       revision: 0611a4881c6912b761014eb696f591859f477a7c
+
+FIXME: Put the full output here.
 ```
 
+If you see no output, press 'Enter' a few times. You should see the `H2U 00:00:42>` prompt as shown below;
+```
+    <hit enter a couple of times>
+    H2U 00:00:42>
+```
 
-If you see no output, press 'Enter' a few times. You can then kick off the firmware loading process again:
+If you see the `BIOS>` prompt, you can then kick off the firmware loading process using `serialboot` like shown below:
 ```
 BIOS> serialboot
 Booting from serial...
