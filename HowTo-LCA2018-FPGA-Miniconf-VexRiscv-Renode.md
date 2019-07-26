@@ -948,11 +948,11 @@ Early memory node ranges
 Initmem setup node 0 [mem 0x00000000c0000000-0x00000000c7ffffff]
 elf_hwcap is 0x1101
 Built 1 zonelists, mobility grouping on.  Total pages: 32512
-Kernel command line: mem=128M@0x40000000 rootwait console=hvc0 root=/dev/ram0 init=/sbin/init swiotlb=32
+Kernel command line: mem=32M@0x40000000 rootwait console=hvc0 root=/dev/ram0 init=/sbin/init swiotlb=32
 Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
 Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
 Sorting __ex_table...
-Memory: 119052K/131072K available (1955K kernel code, 94K rwdata, 317K rodata, 104K init, 184K bss, 12020K reserved, 0K cma-reserved)
+Memory: 21588K/32768K available (1955K kernel code, 94K rwdata, 317K rodata, 104K init, 184K bss, 11180K reserved, 0K cma-reserved)
 SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
 NR_IRQS: 0, nr_irqs: 0, preallocated irqs: 0
 clocksource: riscv_clocksource: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 25483472618 ns
