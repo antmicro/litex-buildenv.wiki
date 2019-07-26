@@ -52,6 +52,7 @@ The HX8K only has limited RAM for MicroPython.
 
 You will need;
  * A mini USB cable to connect the TinyFPGA BX to your laptop.
+ * Jumpers - Jumpers must be in locations J7:1-2, J6:2-4, and J6:1-3.
 
 ---
 
