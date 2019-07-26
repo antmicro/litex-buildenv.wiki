@@ -189,11 +189,14 @@ Firmware @ 0x00228000 (     74816 bytes) build/arty_net_mor1kx//software/firmwar
 
 Flash image: build/arty_net_mor1kx//image-gateware+bios+firmware.bin
 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 00 00 00 bb 11 22 00 44 ff ff ff ff ff ff ff ff aa 99 55 66 20 00 00 00 30 03 e0 01 00 00 02 6b
+(LX P=arty C=mor1kx) $
+```
+
+After the build has completed, you should have a **<code>image-gateware+bios+firmware.bin</code>** inside the <strong><code>build/arty_net_mor1kx/</code></strong> directory. See example below;
+```
 (LX P=arty C=mor1kx) $ ls -l build/arty_net_mor1kx/*.bin
 -rw-rw-r-- 1 mithro mithro 2334580 Nov  2 05:17 build/arty_net_mor1kx/image-gateware+bios+firmware.bin
 ```
-
-After the build has completed, you should have a **<code>image-gateware+bios+firmware.bin</code>** inside the <strong><code>build/arty_net_mor1kx/</code></strong> directory.
 
 **Building the gateware will be run multiple times during the miniconf.** It will be impossible to complete the tasks required during the day if this process takes too long. There is also no form of "incremental" build for FPGA gateware at the moment.
 
