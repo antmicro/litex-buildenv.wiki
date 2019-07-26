@@ -78,8 +78,8 @@ Install bash, wget and realpath (part of coreutils in newer Ubuntu / Debian).
 ## Download & setup udev rules
 
 ```
-git clone https://github.com/timvideos/HDMI2USB-mode-switch.git
-cd HDMI2USB-mode-switch/udev
+git clone https://github.com/litex-hub/litex-buildenv-udev.git
+cd litex-buildenv-udev
 make install
 ```
 
