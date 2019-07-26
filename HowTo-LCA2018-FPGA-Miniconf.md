@@ -166,11 +166,15 @@ sys     1m47.932s
 (LX P=arty C=mor1kx) $
 ```
 
-
-
+After the build has completed, you should have a **<code>top.bin</code>** inside the <strong><code>build/arty_net_mor1kx/gateware</code></strong> directory. See example below;
 ```
 (LX P=arty C=mor1kx) $ ls -l build/arty_net_mor1kx/gateware/top.bin
 -rw-rw-r-- 1 mithro mithro 2192111 Nov  2 05:17 build/arty_net_mor1kx/gateware/top.bin
+```
+
+After building the gateware, now build an image using `make image`. An image includes all of the gateware + firmware + BIOS into one file which can be flashed.
+
+```
 (LX P=arty C=mor1kx) $ make image
 …
 Gateware @ 0x00000000 (   2192012 bytes) build/arty_net_mor1kx//gateware/top.bin                        - Xilinx FPGA Bitstream
@@ -188,7 +192,6 @@ ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
 (LX P=arty C=mor1kx) $ ls -l build/arty_net_mor1kx/*.bin
 -rw-rw-r-- 1 mithro mithro 2334580 Nov  2 05:17 build/arty_net_mor1kx/image-gateware+bios+firmware.bin
 ```
-
 
 After the build has completed, you should have a **<code>image-gateware+bios+firmware.bin</code>** inside the <strong><code>build/arty_net_mor1kx/</code></strong> directory.
 
