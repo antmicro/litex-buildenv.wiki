@@ -69,6 +69,11 @@ Everyone attending the tutorial must have completed this pre-work before the tut
 
 Follow the [instructions on the LiteX BuildEnv Wiki to download, install and get a license to Vivado](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado).
 
+**NOTE:** The scripts checks for Vivado in /opt/Xilinx/Vivado. Either install Vivado in that location or soft link your installation directory, if installed somewhere else, by doing the following:
+  ```
+  (LX P=arty C=mor1kx) $ mkdir /opt/Xilinx
+  (LX P=arty C=mor1kx) $ ln -s $current_installation_dir_vivado /opt/Xilinx
+  ```
 
 ## Download & Install LiteX Dependencies
 
@@ -124,7 +129,6 @@ source ./scripts/enter-env.sh
 (LX P=arty C=mor1kx) $
 ```
 
-
 **NOTE:** if you see an error like "bash: lm32-elf-ld: command not found..." you probably forgot to do the exports above.
 
 
@@ -162,16 +166,6 @@ sys     1m47.932s
 (LX P=arty C=mor1kx) $
 ```
 
-
-**NOTE:** Get a segfault? Check dmesg for mention of `vsyscall`s. If you see them, reboot with the `vsyscall=emulate` kernel option.
-
-**NOTE:** Get complaints about missing .so files, you need to install ncurses
-
-**NOTE:** If you get an error about missing vers, that means your Vivado has not been installed correctly. The script checks for Vivado in /opt/Xilinx/Vivado. Either reinstall Vivado in that location or soft link your installation directory, if installed somewhere else, by doing the following:
-  ```
-  (LX P=arty C=mor1kx) $ mkdir /opt/Xilinx
-  (LX P=arty C=mor1kx) $ ln -s $current_installation_dir_vivado /opt/Xilinx
-  ```
 
 
 ```
