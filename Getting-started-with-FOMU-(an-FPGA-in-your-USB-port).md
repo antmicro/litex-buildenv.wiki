@@ -74,3 +74,31 @@ Found DFU: [1209:5bf0] name="Fomu DFU Bootloader v1.8.1"
 $
 ```
 
+## Micropython
+
+Micropython is a work-in-progress port to Fomu.  Currently the following features exist:
+
+- Manipulate RGB LED
+- Read SPI flash ID
+
+### Required Software
+
+- dfu-util
+- terminal emulator (screen, Tera Term, picocom, etc.)
+
+### Usage
+
+To load Micropython, use `dfu-util`:
+
+```sh
+# If this is the first time loading Micropython
+$ dfu-util -D micropython-fomu.dfu
+
+# If Micropython has already been loaded
+$ dfu-util -e
+```
+
+Then access the USB serial port using your serial program of choice.
+
+> $ sudo minicom --device /dev/ttyACM0
+
