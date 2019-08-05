@@ -97,10 +97,8 @@ sudo reboot
 
 ## Download & setup the LiteX Build Environment
 
--- TODO -- change the URI after merging everything upstream -- TODO --
-
 ```
-git clone -b riscv_linux https://github.com/antmicro/litex-buildenv.git
+git clone https://github.com/timvideos/litex-buildenv.git
 cd litex-buildenv
 export CPU=vexriscv PLATFORM=arty TARGET=net
 ./scripts/download-env.sh
