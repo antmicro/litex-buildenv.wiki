@@ -1,24 +1,23 @@
-A whirlwind introduction to Fomu; a workshop in three levels
+## Introduction
 
-(Based on Sean Cross https://p.xobs.io/td19)
+This how-to guide is for people who want to get started running MicroPython on a [FOMU](https://www.crowdsupply.com/sutajio-kosagi/fomu)
 
-## What do I need to get started?
+This tutorial is for the hacker type FOMU. Find out more about the [different types of FOMUS](http://tomu.im/splash).
 
+### Requirements
 
-1. DFU utilities
-1. Serial console
-1. RISC-V toolchain
-1. FPGA Toolchain
-1. Python 3
+#### Hardware
 
-Access files at https://fomu.im/td19 and follow the instructions there. The RISC V toolchain will work.
+- A computer running Linux, Mac or Windows with a USB port
+- A FOMU of the hacker type
 
-Follow the README in the [workshop files](https://github.com/xobs/teardown2019-workshop.git)
+#### Teardown 2019 Workshop Files
 
-> Pay special attention to micropython-fomu.dfu, which will be used at the start
+The workshop files are available in the [Teardown 2019 Workshop](https://fomu.im/td19/) repository. You can clone them using git:
 
+> $ git clone https://github.com/xobs/teardown2019-workshop.git
 
+Or download a zipped version.
 
-## Working with Fomu using Python, RISC-V, and HDL
-
+Pay special attention to micropython-fomu.dfu, which will be used at the start.
 
