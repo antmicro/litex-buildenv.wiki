@@ -6,6 +6,7 @@
    * [[HowTos]]
       * [Presentation Recording](HowTo-Presentation-Recording)
       * [LCA2018 FPGA Miniconf](HowTo-LCA2018-FPGA-Miniconf)
+      * [LCA2018 FPGA Miniconf for VexRiscv and Renode](HowTo-LCA2018-FPGA-Miniconf-VexRiscv-Renode)
       * [FμPy on Arty A7](HowTo-FuPy-on-a-Digilent-Arty-A7)
       * [FμPy on iCE40 Boards](HowTo-FuPy-on-iCE40-Boards)
    * [[Help]]
