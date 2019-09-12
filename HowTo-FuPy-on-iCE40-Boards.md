@@ -56,6 +56,13 @@ You will need;
 
 [[/screen_shots/hx8K_pin_config.png|Jumpers - Jumpers must be in locations J7:1-2, J6:2-4, and J6:1]]
 
+#### [iceFUN Board](https://robot-electronics.co.uk/icefun.html)
+
+The HX8K only has limited RAM for MicroPython.
+
+You will need;
+ * FTDI usb to serial dongle for serial terminal (until Soft USB is implemented). P2 is RX, P3 is TX, remember to connect them to the opposite pins on the dongle.
+
 ---
 
 ### Tier 3
