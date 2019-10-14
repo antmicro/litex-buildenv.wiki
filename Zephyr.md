@@ -52,3 +52,35 @@ ZEPHYR_APP=hello_world ./scripts/build-zephyr.sh
 
 As a result you will find `firmware.bin` in the build directory.
 
+## Preparing FPGA
+
+Note: Steps in this section can be skipped if you are only interested in the simulation in Renode.
+
+In order to build gateware for Arty board, you will need to have the Xilinx Vivado toolchain installed in your system.
+
+Follow [the instructions on the LiteX BuildEnv Wiki](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado) to download, install and get a license to Vivado.
+
+### Building the gateware
+
+Execute the following command to build the gateware:
+
+```bash
+
+make gateware
+```
+
+Note that the above operation might take a while.
+
+### Loading the gateware onto the FPGA
+
+Once you have a synthesized gateware, load it onto the FPGA with:
+
+```bash
+
+make gateware-load
+```
+
+As a result your FPGA will contain the LiteX+VexRiscv platform together with LiteX BIOS software.
+
+The LiteX BIOS bootloader will be used in the next section to upload a binary with Zephyr image to the board.
+
