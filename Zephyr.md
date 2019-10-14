@@ -36,7 +36,7 @@ The SDK will be installed in `zephyr_sdk` folder located under `build/arty_net_v
 
 ### Enter the Build Environment and build Zephyr
 
-Once the environemnt is configured, enter it and build the firmware:
+Once the environment is configured, enter it and build the firmware:
 
 ```bash
 
