@@ -16,7 +16,7 @@ cd litex-buildenv
 
 # configure target
 export CPU=vexriscv
-export CPU_VARIANT=lite
+export CPU_VARIANT=full
 export PLATFORM=arty
 export FIRMWARE=zephyr
 export TARGET=base
@@ -25,14 +25,7 @@ export TARGET=base
 ```
 
 The script will download and install Zephyr SDK (if not detected in the system) together with all necessary python modules.
-The SDK will be installed in `zephyr_sdk` folder located under `build/arty_net_vexriscv.lite`.
-
-**NOTE**: You need to select `CPU_VARIANT` for `vexriscv`. Supported values are:
-
-* lite / lite+debug,
-* standard / standard+debug,
-* full / full+debug,
-* linux.
+The SDK will be installed in `zephyr_sdk` folder located under `build/arty_base_vexriscv.full`.
 
 ### Enter the Build Environment and build Zephyr
 
@@ -46,14 +39,14 @@ source scripts/enter-env.sh
 
 Zephyr sources, available for further modification, will be downloaded to `third_party/zephyr/zephyr`.
 
-The selected application (`shell_module` by default) will be built in `build/arty_net_vexriscv.lite/software/zephyr`.
+The selected application (`shell_module` by default) will be built in `build/arty_base_vexriscv.full/software/zephyr`.
 
 You can select another sample by setting `ZEPHYR_APP` environment variable.
 Before switching to another sample, clean the build directory:
 
 ```bash
 
-rm -rf build/arty_net_vexriscv.lite/software/zephyr
+rm -rf build/arty_base_vexriscv.full/software/zephyr
 ZEPHYR_APP=hello_world ./scripts/build-zephyr.sh
 ```
 
