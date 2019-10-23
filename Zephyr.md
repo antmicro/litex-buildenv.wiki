@@ -52,13 +52,13 @@ ZEPHYR_APP=hello_world ./scripts/build-zephyr.sh
 
 As a result you will find `firmware.bin` in the build directory.
 
-## Preparing an FPGA
+## Building the bitstream and flashing the FPGA
 
-*Note: Steps in this section can be skipped if you are only interested in the simulation in Renode.*
+*Note: Steps in this section can be skipped if you are only interested in simulation in Renode.*
 
-In order to build gateware for Arty board, you will need to have the Xilinx Vivado toolchain installed in your system.
+In order to build the gateware for an Arty board, you will need to have the Xilinx Vivado toolchain installed in your system.
 
-Follow [the instructions on the LiteX BuildEnv Wiki](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado) to download, install and get a license to Vivado.
+Follow [the instructions on the LiteX BuildEnv Wiki](https://github.com/timvideos/litex-buildenv/wiki/Xilinx-Vivado) to download, install and get a license for Vivado.
 
 ### Building the gateware
 
@@ -80,7 +80,7 @@ Once you have a synthesized gateware, load it onto the FPGA with:
 make gateware-load
 ```
 
-As a result your FPGA will contain the LiteX+VexRiscv platform preloaded with LiteX BIOS bootloader.
+As a result your FPGA will contain the LiteX+VexRiscv platform preloaded with the LiteX BIOS bootloader.
 
 ## Running Zephyr
 
@@ -99,7 +99,7 @@ The monitor, used to control the simulation:
 
 ![Monitor](screen_shots/litex_zephyr_monitor.png)
 
-And a UART analyzer displaying messages printed by the software and allowing to interact with Zephyr shell:
+And a UART analyzer displaying messages printed by the software and allowing to interact with the Zephyr shell:
 
 ![UART](screen_shots/litex_zephyr_uart.png)
 
@@ -112,9 +112,9 @@ Execute the following command:
 make firmware-load
 ```
 
-This will start an `flterm` tool that connects to the board using `/dev/ttyUSB` and uploads the binary via `serialboot` option in LiteX BIOS.
+This will start an `flterm` tool that connects to the board using `/dev/ttyUSB` and uploads the binary via the `serialboot` option in LiteX BIOS.
 
-Now, press red `reset` button on the board to reset the CPU, reboot LiteX BIOS and start the process of uploading Zephyr image.
+Now, press the red `reset` button on the board to reset the CPU, reboot LiteX BIOS and start the process of uploading the Zephyr image.
 
 Finally, you should see the prompt of Zephyr shell:
 
