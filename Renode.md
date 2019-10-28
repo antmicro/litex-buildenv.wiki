@@ -4,7 +4,7 @@ It lets you run, debug and test unmodified embedded software on your PC - from b
 
 # Running firmware in Renode
 
-You can use [Renode](http://renode.io) to simulate LiteX and run [[firmware]] without an actual hardware.
+You can use Renode to simulate LiteX and run [[firmware]] without an actual hardware.
 
 Currently supported cores are:
 * VexRiscv,
@@ -43,7 +43,8 @@ The script will:
 * download the latest Renode (if not present in the system) and unpack it to `build/renode`,
 * build bios and the selected firmware for the configured platform,
 * generate Renode configuration file based on LiteX configuration and save it in `build/arty_net_vexriscv/renode/litex_buildenv.repl`,
-* generate Renode script and save it in `build/arty_net_vexriscv/renode/litex_buildenv.resc`.
+* generate Renode script and save it in `build/arty_net_vexriscv/renode/litex_buildenv.resc`,
+* run Renode with the generated scripts.
 
 ### Boot over the network
 
@@ -53,8 +54,8 @@ By default `./scripts/build-renode.sh` will configure the simulation for `netboo
 
 If you need to manually stop or start the tftp server (e.g. after a reboot), then you can use:
 ```
-(LX P=arty C=vexriscv) $ make tftpd_stop          # Stop any previously run tftp server
-(LX P=arty C=vexriscv) $ make tftpd_start         # Start the tftp server again
+(LX P=arty C=vexriscv) $ make tftpd_stop     # Stop any previously run tftp server
+(LX P=arty C=vexriscv) $ make tftpd_start    # Start the tftp server again
 ```
 
 ### Boot from flash
