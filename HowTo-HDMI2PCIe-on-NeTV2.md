@@ -4,6 +4,8 @@
 
 This how-to guide is for people who want to run the HDMI2PCIe demo on NeTV2 boards.
 
+HDMI2PCIe demo allows user to both stream and capture raw HDMI Video frames with help of a PCIe link to host Linux PC.
+
 You will need:
 
 * a Linux PC with a NeTV2 board plugged into a PCIe slot (host PC).
