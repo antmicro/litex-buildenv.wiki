@@ -13,7 +13,7 @@ You will need:
   * get the Xilinx ISE for Windows 10 with the free Webpack license
   * get the Xilinx ISE for Linux with a regular (non-free) Xilinx license 
 
-  All of these options should come with a valid license for that part. Note that a standard Webpack ISE download for Linux will most probably not support this part (please use the VM instead). Note the large download size (e.g. the VM is 6.9 GB).
+  All of these options should come with a valid license for the FPGA part on the Pano Logic G2. Note that a standard Webpack ISE download for Linux will most probably not support this part (please use the VM instead). Note the large download size (e.g. the VM is 6.9 GB).
 
 * [JTAG adapter](https://tomverbeure.github.io/pano/logic/2018/12/03/Pano-logic-JTAG-First-Contact.html)
 * USB-UART adapter.
