@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This how-to guide is for people who want to run Linux on Pano Logic G2 devices.
+This how-to guide is for people who want to run Linux on Pano Logic G2 devices using LiteX BuildEnv.
 
 You will need:
 
@@ -22,7 +22,7 @@ All shell commands in this guide use `bash`.
 
 ## Gateware and Firmware
 
-To build [[Gateware]] for the board you need to use the `pano_logic_g2` platform and the `base` target.
+To build [[Gateware]] for the board you need to use the `pano_logic_g2` platform and the `base` target of LiteX BuildEnv.
 On top of that you should use VexRiscv [[Soft CPU]] with `CPU_VARIANT=linux` and `BUILD_BUILDROOT=1` exported.
 
 After building the [[Gateware]] you can use `./scripts/build-linux.sh` to build a custom RootFS and Linux kernel for the board.
