@@ -14,6 +14,7 @@ LiteX Build Environment comes with a helper script that configures the environme
 
 First, clone the LiteX Build Environment repository and set it up:
 
+<!-- name="setup" -->
 ```bash
 git clone https://github.com/timvideos/litex-buildenv.git
 cd litex-buildenv
@@ -33,6 +34,7 @@ Follow [the instructions in this section](https://github.com/timvideos/litex-bui
 
 Once udev rules are set up and the environment is configured, enter it:
 
+<!-- name="enter" -->
 ```bash
 
 source scripts/enter-env.sh
@@ -41,6 +43,8 @@ source scripts/enter-env.sh
 If you have linux sources already cloned you can point to them by setting `LINUX_GITLOCAL` evnironment variable to avoid (time & hard drive space consuming) cloning.
 
 Build the firmware:
+
+<!-- name="build" -->
 ```bash
 
 # optional: LINUX_GITLOCAL=/my/local/linux/clone
@@ -88,6 +92,7 @@ As a result your FPGA will contain the LiteX+VexRiscv platform preloaded with th
 
 Execute the following command to start the simulation in Renode:
 
+<!-- name="simulate" -->
 ```bash
 
 ./scripts/build-renode.sh
