@@ -1,12 +1,28 @@
+## Hardware requirements
+
+For Linux support an FPGA must have some type of large dynamic ram such as SDRAM, DDR, DDR2, DDR3, LP-DDR, etc.
+
+[LiteX Linux Support Random Notes Google Doc](https://docs.google.com/document/d/1GfWKjrcfA27qbF8F9EtvRP5mzsaBjRzADfZTb5H8irw/edit)
+
+## Linux Patches Upstreaming
+
+Litex requires a set of openrisc linux patches available at https://github.com/timvideos/linux-litex.  These ultimately need to go upstream.  The patches include:
+
+* EVBAR support `arch/openrisc` Supporting kernel not loaded at `0x0`
+* Bootvector `arch/openrisc` Support not booting from the openrisc default `0x100`
+* LiteUart driver `drivers`
+* LiteEth driver `drivers`
+* LitexInfo driver `drivers`
+
 # Running Linux on LiteX
 
 LiteX Build Environment currently supports running Linux on:
 * `mork1kx`
 * `vexriscv`
-    * using the upstream kernel (without any litex-specific drivers, uart provided by SBI emulation in VexRiscv's emulator)
-    * using a patched buildroot 5.0.13 kernel provided by [linux-on-litex-vexriscv](https://github.com/litex-hub/linux-on-litex-vexriscv) (with litex-specific drivers)
+    * using the upstream kernel (without any litex-specific drivers, UART handled by VexRiscv's emulator)
+    * using a patched buildroot 5.0.13 kernel from [linux-on-litex-vexriscv](https://github.com/litex-hub/linux-on-litex-vexriscv) (with litex-specific drivers)
 
-## Building Linux (the upstream version)
+## Building Linux
 
 LiteX Build Environment comes with a helper script that configures the environment and automatically clones and builds Linux.
 
@@ -289,25 +305,23 @@ export BUILD_BUILDROOT=1
 ./scripts/build-linux.sh
 ```
 
-Running this version of Linux on hardware and in simulation is exactly the same as for the upstream version.
-
 ### Testing network capabilities of Linux in Renode
 
-Since `linux-on-litex-vexriscv` comes with the litex-specific drivers (inlcuding `liteeth` network controller) it is possible to use network in Linux.
+Since `linux-on-litex-vexriscv` kernel comes with the litex-specific drivers (inlcuding `liteeth` network controller) it is possible to use network capabilities in Linux:
 
-First, run simulation in Renode as described in [the above section](#simulation-in-renode).
+1. First, run simulation in Renode as described in [the above section](#simulation-in-renode).
 
-Log into the Linux using `root/root` credentials.
+1. Log into Linux using `root/root` credentials.
 
-Configure simulated network interface `eth0`:
+1. Configure network interface `eth0`:
 
-```text
-# ip addr add i 192.168.100.50/24 dev eth0
-# ip link set dev eth0 up
-```
+    ```text
+    # ip addr add i 192.168.100.50/24 dev eth0
+    # ip link set dev eth0 up
+    ```
 
-Ping the host `tap0` interface (automatically configured when starting Renode) from the simulated Linux:
+1. Ping the host `tap0` interface (automatically configured when starting Renode) from the simulated Linux:
 
-```text
-# ping 192.168.100.100
-```
+    ```text
+    # ping 192.168.100.100
+    ```
